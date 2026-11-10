@@ -56,3 +56,5 @@ data/backups/
 /doclinika-deploy-*.zip
 /doclinika-deploy-*.tar.gz
 /doclinika-timeline-update-*.zip
+/doclinika-update-*.tar.gz
+/tmp/

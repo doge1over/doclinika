@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import ScrollToTop from '@/components/ScrollToTop'
-import LanguageSwitcher from '@/translations/LanguageSwitcher'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
@@ -21,7 +20,7 @@ type Branch = {
 }
 
 const BRANCHES: Branch[] = [
-    { id: 'tox', title: 'Токсикология', color: '#F28F20', items: [{ title: 'Острая токсичность' }, { title: 'Субхроническая токсичность' }, { title: 'Хроническая токсичность' }, { title: 'Генотоксичность' }] },
+    { id: 'tox', title: 'Токсикология', color: '#F28F20', href: '/toksikologiya', items: [{ title: 'Острая токсичность' }, { title: 'Субхроническая токсичность' }, { title: 'Хроническая токсичность' }, { title: 'Генотоксичность' }] },
     { id: 'safety', title: 'Фармакобезопасность', color: '#E91E63', items: [{ title: 'Сердечно-сосудистая система' }, { title: 'Дыхательная система' }, { title: 'Центральная нервная система' }] },
     {
         id: 'immuno',
@@ -313,7 +312,7 @@ function CircleMapSVG() {
 }
 
 export default function DoklinicheskieIssledovaniya() {
-    const [lang, setLang] = useState<Language>('ru')
+    const lang: Language = 'ru'
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const t = translations[lang]
 
@@ -336,14 +335,14 @@ export default function DoklinicheskieIssledovaniya() {
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
                                 <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
                             </div>
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <div className="text-right">
                                 <a href={`tel:${t.phone}`} className="block text-sm font-semibold text-gray-900 hover:text-[#F28F20] transition">{t.phone}</a>
                                 <a href={`mailto:${t.email}`} className="block text-xs text-gray-500 hover:text-[#F28F20] transition">{t.email}</a>
                             </div>
                         </div>
                         <div className="flex md:hidden items-center gap-2">
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
                                 {mobileMenuOpen ? <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg> : <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>}
                             </button>
@@ -386,7 +385,7 @@ export default function DoklinicheskieIssledovaniya() {
             {/* Основные направления */}
             <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-                    <div className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#F28F20]">
+                    <Link href="/farmakologicheskie-issledovaniya" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#F28F20]">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#F28F20] to-[#e07d10] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                         <svg className="w-12 h-12 text-[#F28F20] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
@@ -394,9 +393,9 @@ export default function DoklinicheskieIssledovaniya() {
                         <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#F28F20] transition-colors">Фармакологические исследования</h2>
                         <p className="text-sm text-gray-600 leading-relaxed">Изучение специфической активности, фармакодинамики, дозозависимых эффектов и безопасности лекарственных средств.</p>
                         <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F28F20]">Подробнее <span aria-hidden="true">→</span></span>
-                    </div>
+                    </Link>
 
-                    <div className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#14B7E0]">
+                    <Link href="/toksikologiya" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#14B7E0]">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#14B7E0] to-[#0ea5cc] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                         <svg className="w-12 h-12 text-[#14B7E0] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
@@ -404,7 +403,7 @@ export default function DoklinicheskieIssledovaniya() {
                         <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#14B7E0] transition-colors">Токсикология</h2>
                         <p className="text-sm text-gray-600 leading-relaxed">Исследования острой, субхронической и хронической токсичности, генотоксичности и фармакологической безопасности.</p>
                         <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#14B7E0]">Подробнее <span aria-hidden="true">→</span></span>
-                    </div>
+                    </Link>
 
                     <Link href="/farmakokinetika" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#146FA8]">
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#146FA8] to-[#0d5a8a] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />

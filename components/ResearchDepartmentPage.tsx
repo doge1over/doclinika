@@ -4,34 +4,42 @@ import { useState } from 'react'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
 import ScrollToTop from '@/components/ScrollToTop'
-import LanguageSwitcher from '@/translations/LanguageSwitcher'
 import { translations, Language } from '@/translations/translations'
+import ResearchDocumentContent from './ResearchDocumentContent'
+import PublicationLinks from './PublicationLinks'
+import PharmacologicalSafetyFlow from './PharmacologicalSafetyFlow'
 
 export type ResearchBlock =
+    | { kind: 'pharmacological-safety-flow' }
+    | { kind: 'document-html'; html: string }
+    | { kind: 'toxicology-services'; items: string[] }
     | { kind: 'heading'; text: string }
     | { kind: 'paragraph'; text: string }
     | { kind: 'external-link'; text: string; href: string }
     | { kind: 'list'; items: string[] }
-    | { kind: 'publications'; title: string; items: string[] }
+    | { kind: 'publications'; title: string; items: string[]; anchorPrefix?: string }
     | { kind: 'diagnostics-services'; title: string; items: string[] }
     | { kind: 'immuno-overview' }
     | { kind: 'histology-flow' }
     | { kind: 'pharmacokinetics-flow'; sections: { title: string; blocks: ResearchBlock[] }[] }
-    | { kind: 'pharmacokinetics-services'; items: { title: string; details?: string[] }[] }
+    | { kind: 'pharmacokinetics-services'; label?: string; items: { title: string; details?: string[] }[] }
     | { kind: 'regulations'; title: string; items: string[] }
     | { kind: 'image'; src: string; alt: string; caption: string }
 
 type Props = {
-    active: 'development' | 'pharmacokinetics' | 'immunogenicity' | 'diagnostics' | 'histology'
+    active: 'development' | 'pharmacokinetics' | 'immunogenicity' | 'diagnostics' | 'histology' | 'toxicology' | 'pharmacology'
     title: string
     blocks: ResearchBlock[]
     note?: string
+    parent?: { href: string; title: string }
 }
 
 const menuItems = [
     { href: '/o-nas', title: 'О нас' },
     { href: '/vakansii', title: 'Вакансии' },
     { href: '/doklinicheskie-issledovaniya', title: 'Доклинические исследования' },
+    { href: '/farmakologicheskie-issledovaniya', title: 'Фармакологические исследования', id: 'pharmacology' },
+    { href: '/toksikologiya', title: 'Токсикология', id: 'toxicology' },
     { href: '/immunogennost-aktivnost', title: 'Иммуноактивность', id: 'immunogenicity' },
     { href: '/gruppa-gistologii-i-patomorfologii', title: 'Отдел гистологии и патоморфологии', id: 'histology' },
     { href: '/mikrobiologicheskaya-laboratoriya', title: 'Отдел микробиологии' },
@@ -50,8 +58,8 @@ const menuItems = [
     { href: '/kontakty', title: 'Контакты' },
 ]
 
-export default function ResearchDepartmentPage({ active, title, blocks, note }: Props) {
-    const [lang, setLang] = useState<Language>('ru')
+export default function ResearchDepartmentPage({ active, title, blocks, note, parent }: Props) {
+    const lang: Language = 'ru'
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const [museumSlide, setMuseumSlide] = useState(0)
@@ -137,14 +145,14 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
                                 <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
                             </div>
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <div className="text-right">
                                 <a href={`tel:${t.phone}`} className="block text-sm font-semibold text-gray-900 hover:text-[#F28F20] transition">{t.phone}</a>
                                 <a href={`mailto:${t.email}`} className="block text-xs text-gray-500 hover:text-[#F28F20] transition">{t.email}</a>
                             </div>
                         </div>
                         <div className="flex md:hidden items-center gap-2">
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
                                 {mobileMenuOpen ? (
                                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
@@ -171,9 +179,10 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
 
             <div className="bg-white border-b border-[#F28F20]/20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-                    <nav className="flex items-center text-sm text-gray-500">
+                    <nav className="flex flex-wrap items-center gap-y-2 text-sm text-gray-500">
                         <Link href="/" className="hover:text-[#F28F20] transition">Главная</Link>
                         <svg className="w-4 h-4 mx-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+                        {parent && <><Link href={parent.href} className="hover:text-[#F28F20] transition">{parent.title}</Link><span className="mx-2 text-gray-400" aria-hidden="true">/</span></>}
                         <span className="text-gray-900 font-medium">{title}</span>
                     </nav>
                 </div>
@@ -199,6 +208,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
                     </aside>
 
                     <article className="flex-1 min-w-0">
+                        {parent && <Link href={parent.href} className="mb-5 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm text-gray-500 transition hover:border-[#F28F20]/40 hover:text-[#F28F20]"><span aria-hidden="true">←</span> {parent.title}</Link>}
                         <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
                             <div className="px-6 sm:px-8 py-6 sm:py-8" style={{ background: 'linear-gradient(to right, #F28F20, #e07d10)' }}>
                                 <h1 className="text-2xl sm:text-3xl font-bold text-white">{title}</h1>
@@ -207,6 +217,33 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
                             <div className="px-6 sm:px-8 py-6 sm:py-8 text-gray-700">
                                 <div className="space-y-8">
                                     {blocks.map((block, index) => {
+                                        if (block.kind === 'pharmacological-safety-flow') return <PharmacologicalSafetyFlow key={index} />
+                                        if (block.kind === 'document-html') return <ResearchDocumentContent key={index} html={block.html} />
+                                        if (block.kind === 'toxicology-services') {
+                                            const colors = ['#F28F20', '#14B7E0', '#146FA8']
+                                            const icons = [
+                                                'M12 3v9m-4-5 4-4 4 4M5 14a7 7 0 0014 0',
+                                                'M4 10a8 8 0 0113.66-5.66L20 7m0-4v4h-4M20 14a8 8 0 01-13.66 5.66L4 17m0 4v-4h4',
+                                                'M12 3 4 7v5c0 5 8 9 8 9s8-4 8-9V7l-8-4zm-3 9 2 2 4-4',
+                                                'M8 3c0 8 8 10 8 18M16 3c0 8-8 10-8 18M9 6h6M9 18h6M10 10h4M10 14h4',
+                                                'M12 8v8m-4-4h8M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+                                                'M12 21s-9-5.5-9-12a5 5 0 019-3 5 5 0 019 3c0 6.5-9 12-9 12z',
+                                                'M12 3 4 7v5c0 5 8 9 8 9s8-4 8-9V7l-8-4zm0 5v8m-4-4h8',
+                                            ]
+                                            return (
+                                                <div key={index} className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+                                                    {block.items.map((item, itemIndex) => (
+                                                        <div key={item} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-5 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl sm:p-6">
+                                                            <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform group-hover:scale-x-100" style={{ backgroundColor: colors[itemIndex % colors.length] }} />
+                                                            <svg className="mb-4 h-10 w-10 shrink-0 transition-transform group-hover:scale-110 sm:h-12 sm:w-12" style={{ color: colors[itemIndex % colors.length] }} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={icons[itemIndex % icons.length]} />
+                                                            </svg>
+                                                            <h2 className="text-base font-bold leading-snug text-gray-900 sm:text-lg">{item}</h2>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )
+                                        }
                                         if (block.kind === 'heading') {
                                             return <h2 key={index} className={`text-xl font-bold text-gray-900 mb-4 ${active === 'immunogenicity' ? 'immuno-document-heading' : ''}`}>{block.text}</h2>
                                         }
@@ -270,7 +307,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
                                                         {block.title} ({block.items.length})
                                                     </summary>
                                                     <ol className="list-decimal space-y-3 border-t border-gray-100 px-8 py-5 text-sm leading-relaxed">
-                                                        {block.items.map((item, itemIndex) => <li key={itemIndex} className="pl-1">{item}</li>)}
+                                                        {block.items.map((item, itemIndex) => <li key={itemIndex} id={block.anchorPrefix ? `${block.anchorPrefix}-${itemIndex + 1}` : undefined} style={block.anchorPrefix ? { scrollMarginTop: '110px' } : undefined} className="pl-1">{block.anchorPrefix ? <PublicationLinks text={item} /> : item}</li>)}
                                                     </ol>
                                                 </details>
                                             )
@@ -439,7 +476,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
                                         }
                                         if (block.kind === 'pharmacokinetics-services') {
                                             return (
-                                                <section key={index} className="space-y-5" aria-label="Направления фармакокинетических исследований">
+                                                <section key={index} className="space-y-5" aria-label={block.label ?? 'Направления фармакокинетических исследований'}>
                                                     {block.items.map((item) => (
                                                         <article key={item.title} className="group overflow-hidden rounded-2xl border border-[#F28F20]/40 bg-white shadow-md">
                                                             <div className="block bg-gradient-to-r from-[#F28F20] to-[#e07d10] px-5 py-4 text-white">
@@ -448,7 +485,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note }: 
                                                             {item.details && (
                                                                 <div className="pharmacokinetics-card__details bg-white">
                                                                     <div className="pharmacokinetics-card__details-inner overflow-hidden">
-                                                                        <ul className="list-disc space-y-4 p-5 pl-10 text-sm leading-relaxed text-gray-700 marker:text-[#F28F20] sm:p-6 sm:pl-11">
+                                                                        <ul className="list-disc space-y-4 p-5 pl-10 text-sm leading-relaxed text-black marker:text-[#F28F20] sm:p-6 sm:pl-11">
                                                                             {item.details.map((detail) => <li key={detail} className="pl-1">{detail}</li>)}
                                                                         </ul>
                                                                     </div>

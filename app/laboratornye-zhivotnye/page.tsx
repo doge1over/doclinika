@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import ScrollToTop from '@/components/ScrollToTop'
-import LanguageSwitcher from '@/translations/LanguageSwitcher'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
@@ -12,6 +11,8 @@ const menuItems = [
     { href: '/o-nas', title: 'О нас' },
     { href: '/vakansii', title: 'Вакансии' },
     { href: '/doklinicheskie-issledovaniya', title: 'Доклинические исследования' },
+    { href: '/farmakologicheskie-issledovaniya', title: 'Фармакологические исследования' },
+    { href: '/toksikologiya', title: 'Токсикология' },
     { href: '/immunogennost-aktivnost', title: 'Иммуноактивность' },
     { href: '/gruppa-gistologii-i-patomorfologii', title: 'Отдел гистологии и патоморфологии' },
     { href: '/mikrobiologicheskaya-laboratoriya', title: 'Отдел микробиологии' },
@@ -197,7 +198,7 @@ export default function LaboratoryAnimals() {
     ])
     const managedAnimals = managed.filter(x => x._group === 'animals') as typeof animals
     const managedFacilities = managed.filter(x => x._group === 'facilities') as typeof facilities
-    const [lang, setLang] = useState<Language>('ru')
+    const lang: Language = 'ru'
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const [pubsOpen, setPubsOpen] = useState(false)
@@ -221,14 +222,14 @@ export default function LaboratoryAnimals() {
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
                                 <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
                             </div>
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <div className="text-right">
                                 <a href={`tel:${t.phone}`} className="block text-sm font-semibold text-gray-900 hover:text-[#F28F20] transition">{t.phone}</a>
                                 <a href={`mailto:${t.email}`} className="block text-xs text-gray-500 hover:text-[#F28F20] transition">{t.email}</a>
                             </div>
                         </div>
                         <div className="flex md:hidden items-center gap-2">
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
                                 {mobileMenuOpen ? (
                                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>

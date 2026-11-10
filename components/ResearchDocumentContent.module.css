@@ -1,0 +1,134 @@
+.document {
+    color: #000;
+    font-size: 1rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.document > * + * { margin-top: 1.5rem; }
+.document p { white-space: pre-wrap; }
+.document :global(.document-introduction) { color: #000; font-size: 1rem; font-weight: 400; line-height: 1.625; text-align: justify; }
+.document h2, .document h3 {
+    color: #000;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: 2rem;
+    text-align: left;
+}
+.document h2 {
+    border-left: 4px solid #14b7e0;
+    padding-left: 1rem;
+}
+.document h2 strong, .document h3 strong { font-weight: inherit; }
+.document ul, .document ol { padding-left: 1.5rem; }
+.document ul { list-style-type: disc; }
+.document ol { list-style-type: decimal; }
+.document li + li { margin-top: .75rem; }
+.document li::marker { color: #146fa8; font-weight: 600; }
+.document a { color: #146fa8; text-decoration: underline; text-underline-offset: 3px; }
+.document img { display: block; height: auto; max-width: 100%; margin: 1.5rem auto; border-radius: .75rem; }
+.document :global(.document-table) { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.document table { width: 100%; border-collapse: collapse; font-size: .9rem; line-height: 1.65; }
+.document td, .document th { border: 1px solid #e5e7eb; padding: .9rem 1rem; vertical-align: top; }
+.document td p + p { margin-top: .5rem; }
+.document tr:nth-child(even) { background: #f8fafc; }
+.document th { background: linear-gradient(to right, #146fa8, #14b7e0); color: white; text-align: left; font-weight: 700; }
+.document :global(.document-table-blue) th { background: #14b7e0; }
+.document :global(.document-table-dark-blue) th { background: #146fa8; }
+.document :global(.document-publications) { overflow: hidden; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.document summary {
+    cursor: pointer;
+    background: linear-gradient(to right, #f28f200d, #14b7e00d);
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.6;
+}
+.document :global(.document-publications-body) { border-top: 1px solid #f3f4f6; padding: 1.25rem 1.5rem; font-size: .875rem; }
+.document :global(.document-publications-body) > * + * { margin-top: 1rem; }
+.document :global(.document-flow) { padding: 1.25rem; border: 1px solid #14b7e04d; border-radius: 1rem; background: #f8fcfd; }
+.document :global(.document-flow-title) { background: #146fa8; color: white; border-radius: .75rem; padding: 1rem; text-align: center; }
+.document :global(.document-flow-title) h2 { color: white; margin: 0; border: 0; padding: 0; font-size: 1rem; text-align: center; }
+.document :global(.document-flow-tests) { margin: 1rem 0; padding: 1rem; background: white; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.document :global(.document-flow-branches) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.document :global(.document-flow-branch) { text-align: center; padding: 1rem; background: white; border: 1px solid #e5e7eb; border-radius: .75rem; }
+.document :global(.document-flow-branch) h2 { margin: .5rem 0; padding: 0; border: 0; font-size: .95rem; text-align: center; }
+.document :global(.document-flow-branch) span { display: block; color: #f28f20; font-size: 1.75rem; }
+.document :global(.genotoxicity-figure) { border-radius: 1.5rem; background: linear-gradient(to bottom, #eef8fb, white); padding: 1rem; }
+.document :global(.genotoxicity-layout) { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; align-items: stretch; }
+.document :global(.genotoxicity-track) { display: flex; flex-direction: column; min-width: 0; border: 1px solid #14b7e066; border-radius: 1rem; background: white; overflow: hidden; box-shadow: 0 4px 12px #1118270a; }
+.document :global(.genotoxicity-track-domestic) { border-color: #f28f2066; }
+.document :global(.genotoxicity-title) { margin: 0; padding: 1rem; font-size: 1rem; font-weight: 700; text-align: center; background: #14b7e0; color: white; }
+.document :global(.genotoxicity-track-domestic .genotoxicity-title) { background: #f28f20; }
+.document :global(.genotoxicity-body) { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: .75rem; padding: 1rem; }
+.document :global(.genotoxicity-card) { border: 1px solid #14b7e066; background: #14b7e008; padding: 1rem .75rem; border-radius: .75rem; text-align: center; font-size: .85rem; line-height: 1.65; }
+.document :global(.genotoxicity-track-domestic .genotoxicity-card) { border-color: #f28f2066; background: #f28f2008; }
+.document :global(.genotoxicity-card + .genotoxicity-card) { margin-top: .75rem; }
+.document :global(.genotoxicity-batteries) { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.document :global(.genotoxicity-battery) { display: flex; flex-direction: column; min-width: 0; }
+.document :global(.genotoxicity-battery h4) { margin: 0 0 .75rem; font-size: 1rem; font-weight: 700; color: #146fa8; text-align: center; }
+.document :global(.genotoxicity-battery .genotoxicity-card:last-child) { flex: 1; }
+.document :global(.genotoxicity-second-stage .genotoxicity-card) { margin: 0; }
+.document :global(.genotoxicity-arrow) { display: flex; justify-content: center; margin: .75rem 0; color: #14b7e0; }
+.document :global(.genotoxicity-arrow svg) { width: 28px; height: 42px; }
+.document :global(.genotoxicity-track-international .genotoxicity-arrow) { position: relative; flex: 1; min-height: 60px; }
+.document :global(.genotoxicity-track-international .genotoxicity-arrow)::before { content: ''; position: absolute; top: 2px; bottom: 6px; left: 50%; width: 3px; border-radius: 2px; background: currentColor; transform: translateX(-50%); }
+.document :global(.genotoxicity-track-international .genotoxicity-arrow)::after { content: ''; position: absolute; bottom: 7px; left: 50%; width: 13px; height: 13px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; border-radius: 1px; transform: translateX(-50%) rotate(45deg); }
+.document :global(.genotoxicity-track-international .genotoxicity-arrow svg) { display: none; }
+.document :global(.genotoxicity-track-international .genotoxicity-arrow:nth-last-child(2)) { flex: 0 0 42px; min-height: 42px; }
+.document :global(.genotoxicity-track-domestic .genotoxicity-arrow) { color: #f28f20; }
+.document :global(.genotoxicity-phase) { color: #146fa8; background: #14b7e012; border-radius: .75rem; padding: .65rem; text-align: center; font-size: 1rem; margin-bottom: .75rem; }
+.document :global(.genotoxicity-track-domestic .genotoxicity-phase) { color: #ad580f; background: #f28f2012; }
+.document :global(.genotoxicity-figure figcaption) { margin-top: 1rem; color: #6b7280; font-size: .75rem; line-height: 1.7; }
+.document :global(.carcinogenicity-scheme) { padding: 1rem; border-radius: 1.5rem; background: linear-gradient(to bottom, #eef8fb, white); }
+.document :global(.carcinogenicity-title) { margin: 0 0 1.25rem; text-align: center; font-size: 1.1rem; font-weight: 700; }
+.document :global(.carcinogenicity-legend) { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.document :global(.carcinogenicity-legend > div) { display: flex; align-items: center; justify-content: center; gap: .5rem; border-radius: .75rem; padding: .9rem; color: white; background: #f28f20; text-align: center; line-height: 1.5; }
+.document :global(.carcinogenicity-legend > div:last-child) { background: #14b7e0; }
+.document :global(.carcinogenicity-legend span) { font-size: 1.5rem; }
+.document :global(.carcinogenicity-rows) { display: grid; gap: 1rem; }
+.document :global(.carcinogenicity-row) { display: grid; grid-template-columns: 1fr .9fr 1fr; gap: .75rem; align-items: stretch; padding: .75rem; background: white; border: 1px solid #e5e7eb; border-radius: 1rem; box-shadow: 0 4px 12px #11182708; }
+.document :global(.carcinogenicity-row h4) { display: flex; align-items: center; justify-content: center; grid-column: 2; grid-row: 1; margin: 0; border-radius: .75rem; background: #f1f5f9; color: #146fa8; padding: 1rem .75rem; text-align: center; font-size: .95rem; line-height: 1.6; font-weight: 700; }
+.document :global(.carcinogenicity-more), .document :global(.carcinogenicity-less) { display: flex; align-items: center; justify-content: center; grid-row: 1; border: 1px solid #f28f204d; border-radius: .75rem; padding: 1rem .75rem; text-align: center; font-size: .875rem; line-height: 1.7; background: #f28f2008; }
+.document :global(.carcinogenicity-more) { grid-column: 1; }
+.document :global(.carcinogenicity-less) { grid-column: 3; border-color: #14b7e04d; background: #14b7e008; }
+.document :global(.reproductive-scheme) { margin-inline: 0; padding: 1rem; border: 1px solid #14b7e04d; border-radius: 1.5rem; background: linear-gradient(to bottom, #eef8fb, white); box-shadow: 0 4px 12px #11182708; }
+.document :global(.reproductive-research-block) { overflow: hidden; border: 1px solid #14b7e066; border-radius: 1rem; background: white; box-shadow: 0 4px 12px #1118270d; }
+.document :global(.reproductive-research-block > h3) { margin: 0; padding: 1rem 1.25rem; background: #146fa8; color: white; font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+.document :global(.reproductive-research-image) { padding: 1.25rem; }
+.document :global(.reproductive-research-image img) { display: block; width: 100%; margin: 0; border-radius: 0; }
+.document :global(.reproductive-scroll) { overflow-x: auto; padding: .5rem 0; border-radius: .75rem; }
+.document :global(.reproductive-scroll:focus-visible) { outline: 2px solid #14b7e0; outline-offset: 4px; }
+.document :global(.reproductive-timeline) { min-width: calc(var(--stage-count) * 120px); padding: .5rem 0; }
+.document :global(.reproductive-medication) { display: grid; grid-template-columns: repeat(calc(var(--stage-count) - 1), minmax(0, 1fr)); margin-inline: calc(50% / var(--stage-count)); min-height: 72px; align-items: end; }
+.document :global(.reproductive-medication > div) { padding: .65rem .5rem; border-radius: .75rem .75rem 0 0; background: #f28f20; color: white; text-align: center; font-size: .85rem; line-height: 1.5; }
+.document :global(.reproductive-intervals) { display: grid; grid-template-columns: repeat(calc(var(--stage-count) - 1), minmax(0, 1fr)); margin-inline: calc(50% / var(--stage-count)); border-top: 4px solid #14b7e0; }
+.document :global(.reproductive-intervals > div) { display: flex; min-height: 68px; flex-direction: column; align-items: center; justify-content: center; padding: .5rem .25rem; gap: .3rem; color: #146fa8; font-size: 1.15rem; font-weight: 700; }
+.document :global(.reproductive-note) { font-size: .8rem; font-weight: 400; line-height: 1.5; }
+.document :global(.reproductive-stages) { display: grid; grid-template-columns: repeat(var(--stage-count), minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.document :global(.reproductive-stages li) { position: relative; margin: 0; padding: 0 .3rem; text-align: center; font-size: .8rem; line-height: 1.65; }
+.document :global(.reproductive-marker) { position: absolute; left: 50%; top: -74px; width: 12px; height: 12px; border: 3px solid white; border-radius: 50%; background: #14b7e0; box-shadow: 0 0 0 2px #14b7e0; transform: translateX(-50%); }
+.document :global(.reproductive-stages li > div) { height: 100%; padding: .75rem .5rem; border: 1px solid #14b7e04d; border-radius: .75rem; background: white; color: #374151; }
+@media (max-width: 767px) {
+    .document :global(.carcinogenicity-scheme) { padding: .75rem; }
+    .document :global(.carcinogenicity-row) { grid-template-columns: 1fr 1fr; gap: .5rem; padding: .5rem; }
+    .document :global(.carcinogenicity-row h4) { grid-column: 1 / -1; grid-row: 1; }
+    .document :global(.carcinogenicity-more) { grid-column: 1; grid-row: 2; }
+    .document :global(.carcinogenicity-less) { grid-column: 2; grid-row: 2; }
+    .document :global(.carcinogenicity-legend) { gap: .5rem; }
+    .document :global(.carcinogenicity-legend > div) { padding: .65rem .4rem; font-size: .8rem; }
+    .document :global(.carcinogenicity-more), .document :global(.carcinogenicity-less) { padding: .75rem .5rem; font-size: .8rem; }
+}
+@media (max-width: 767px) {
+    .document :global(.genotoxicity-layout) { grid-template-columns: 1fr; }
+    .document :global(.genotoxicity-figure) { padding: .75rem; }
+    .document :global(.genotoxicity-body) { padding: .75rem; }
+    .document :global(.genotoxicity-card) { padding: .75rem .5rem; font-size: .8rem; }
+}
+@media (max-width: 640px) {
+    .document { font-size: .9rem; }
+    .document td, .document th { padding: .65rem; }
+    .document :global(.document-publications-body) { padding: 1rem; }
+    .document :global(.document-flow-branches) { grid-template-columns: 1fr; }
+}

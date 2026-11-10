@@ -4,18 +4,17 @@ import { useState } from 'react'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
 import ScrollToTop from '@/components/ScrollToTop'
-import LanguageSwitcher from '@/translations/LanguageSwitcher'
 import PartnersCarousel from '@/components/PartnersCarousel'
 import { translations, Language } from '@/translations/translations'
 
 export default function Home() {
-    const [lang, setLang] = useState<Language>('ru')
+    const lang: Language = 'ru'
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [videoModalOpen, setVideoModalOpen] = useState(false)
     const t = translations[lang]
     const serviceCards = [
-        { href: '/doklinicheskie-issledovaniya', title: 'Фармакологические исследования', description: 'Изучение активности и безопасности препаратов', color: '#F28F20', icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' },
-        { href: '/doklinicheskie-issledovaniya', title: 'Токсикология', description: 'Комплексная оценка токсичности и безопасности', color: '#14B7E0', icon: 'M12 3.5S6 10 6 14a6 6 0 0012 0c0-4-6-10.5-6-10.5zM12 9v4m0 3h.01' },
+        { href: '/farmakologicheskie-issledovaniya', title: 'Фармакологические исследования', description: 'Изучение активности и безопасности препаратов', color: '#F28F20', icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' },
+        { href: '/toksikologiya', title: 'Токсикология', description: 'Комплексная оценка токсичности и безопасности', color: '#14B7E0', icon: 'M12 3.5S6 10 6 14a6 6 0 0012 0c0-4-6-10.5-6-10.5zM12 9v4m0 3h.01' },
         { href: '/farmakokinetika', title: 'Фармакокинетика', description: 'Фармакокинетика, токсикокинетика и ADME', color: '#146FA8', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
         { href: '/farmacevticheskaya-razrabotka', title: t.card6Title, description: t.card6Desc, color: '#F28F20', icon: 'M12 3l8 4-8 4-8-4 8-4zm-8 8l8 4 8-4m-16 4l8 4 8-4' },
         { href: '/immunogennost-aktivnost', title: t.card5Title, description: t.card5Desc, color: '#14B7E0', icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z' },
@@ -37,14 +36,14 @@ export default function Home() {
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
                                 <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
                             </div>
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <div className="text-right">
                                 <a href={`tel:${t.phone}`} className="block text-sm font-semibold text-gray-900 hover:text-[#F28F20] transition">{t.phone}</a>
                                 <a href={`mailto:${t.email}`} className="block text-xs text-gray-500 hover:text-[#F28F20] transition">{t.email}</a>
                             </div>
                         </div>
                         <div className="flex md:hidden items-center gap-2">
-                            <LanguageSwitcher currentLang={lang} onLanguageChange={setLang} />
+                            
                             <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
                                 {mobileMenuOpen ? (
                                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
@@ -109,7 +108,7 @@ export default function Home() {
             <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col gap-10 sm:gap-16">
                 <section className="order-1">
                     <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
-                        <div className="w-1 h-6 sm:h-8 rounded-full bg-gradient-to-b from-[#F28F20] to-[#14B7E0]" />
+                        <div className="w-1 h-6 sm:h-8 rounded-full bg-gradient-to-b from-[#146FA8] to-[#14B7E0]" />
                         <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Наши услуги</h2>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -126,7 +125,7 @@ export default function Home() {
                     </div>
                 </section>
 
-                <section className="hidden">
+                <section className="order-3">
                     <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
                         <div className="w-1 h-6 sm:h-8 bg-gradient-to-b from-[#146FA8] to-[#14B7E0] rounded-full"></div>
                         <h2 className="text-xl sm:text-2xl font-bold text-gray-900">О компании</h2>
@@ -286,7 +285,7 @@ export default function Home() {
                                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">{t.card14Desc}</p>
                             </div>
                         </Link>
-                        <a href="http://labanimalsjournal.ru/contents/2018/2" target="_blank" rel="noopener noreferrer" className="order-12 sm:col-span-2 lg:col-span-4 group relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col h-full border-2 border-[#F28F20]/60 hover:border-[#F28F20]">
+                        <a href="http://labanimalsjournal.ru/ru/contents/2018/2" target="_blank" rel="noopener noreferrer" className="order-12 sm:col-span-2 lg:col-span-4 group relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col h-full border-2 border-[#F28F20]/60 hover:border-[#F28F20]">
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#F28F20] to-[#e07d10] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                             <div className="relative z-10 flex flex-1 flex-col sm:flex-row sm:items-center sm:gap-5">
                                 <svg className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 text-[#F28F20] mb-3 sm:mb-0 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
@@ -306,7 +305,7 @@ export default function Home() {
                         </Link>
                     </div>
                 </section>
-                <div className="order-3">
+                <div className="order-5">
                     <PartnersCarousel lang={lang} />
                 </div>
             </main>
