@@ -1,0 +1,19 @@
+.publications a {
+  color: #146fa8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.publications a:hover {
+  color: #f28f20;
+}
+
+.publications li {
+  overflow-wrap: anywhere;
+}
+
+.selected {
+  outline: 2px solid #146fa8;
+  outline-offset: 5px;
+  border-radius: 4px;
+}

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createBackup, deleteBackup, ensureDailyBackup, listBackups, restoreBackup } from '@/lib/backups'
 import { getClientIP, getSession, getTokenFromHeaders } from '@/lib/auth'
 import { writeAudit } from '@/lib/audit'
+import { captureContentAuditState, diffContentAuditState } from '@/lib/audit-content'
+import { auditChangeSummary } from '@/lib/audit-diff'
 
 function requireAdmin(req: NextRequest) {
   const user = getSession(getTokenFromHeaders(req.headers))
@@ -28,8 +30,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, backup })
     }
     if (body.action === 'restore' && body.id) {
+      const before = captureContentAuditState()
       const restored = restoreBackup(body.id, user.username)
-      writeAudit(user, 'backup_restored', 'backups', getClientIP(req.headers), restored.id, restored.createdAt)
+      const changes = diffContentAuditState(before, captureContentAuditState())
+      writeAudit(user, 'backup_restored', 'backups', getClientIP(req.headers), restored.id, `${restored.createdAt}; ${auditChangeSummary(changes)}`, changes)
       return NextResponse.json({ success: true, restored: { id: restored.id, createdAt: restored.createdAt } })
     }
     return NextResponse.json({ error: 'Неизвестное действие' }, { status: 400 })

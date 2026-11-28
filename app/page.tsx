@@ -1,5 +1,6 @@
 'use client'
 
+import MobileNavigation from '@/components/MobileNavigation'
 import { useState } from 'react'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
@@ -9,13 +10,12 @@ import { translations, Language } from '@/translations/translations'
 
 export default function Home() {
     const lang: Language = 'ru'
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [videoModalOpen, setVideoModalOpen] = useState(false)
     const t = translations[lang]
     const serviceCards = [
-        { href: '/farmakologicheskie-issledovaniya', title: 'Фармакологические исследования', description: 'Изучение активности и безопасности препаратов', color: '#F28F20', icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' },
-        { href: '/toksikologiya', title: 'Токсикология', description: 'Комплексная оценка токсичности и безопасности', color: '#14B7E0', icon: 'M12 3.5S6 10 6 14a6 6 0 0012 0c0-4-6-10.5-6-10.5zM12 9v4m0 3h.01' },
-        { href: '/farmakokinetika', title: 'Фармакокинетика', description: 'Фармакокинетика, токсикокинетика и ADME', color: '#146FA8', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
+        { href: '/farmakologicheskie-issledovaniya', title: 'Фармакологические исследования', description: 'Изучение эффективности и фармакологической безопасности', color: '#F28F20', icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z' },
+        { href: '/toksikologiya', title: 'Токсикология', description: 'Комплексная оценка токсикологических свойств', color: '#14B7E0', icon: 'M12 3.5S6 10 6 14a6 6 0 0012 0c0-4-6-10.5-6-10.5zM12 9v4m0 3h.01' },
+        { href: '/farmakokinetika', title: 'Фармакокинетика', description: 'Фармакокинетика, токсикокинетика', color: '#146FA8', icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z' },
         { href: '/farmacevticheskaya-razrabotka', title: t.card6Title, description: t.card6Desc, color: '#F28F20', icon: 'M12 3l8 4-8 4-8-4 8-4zm-8 8l8 4 8-4m-16 4l8 4 8-4' },
         { href: '/immunogennost-aktivnost', title: t.card5Title, description: t.card5Desc, color: '#14B7E0', icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z' },
     ]
@@ -34,7 +34,7 @@ export default function Home() {
                         <div className="hidden md:flex items-center gap-4">
                             <div className="hidden lg:flex items-center gap-3">
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
-                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
+                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на фармразработку</Link>
                             </div>
                             
                             <div className="text-right">
@@ -44,34 +44,11 @@ export default function Home() {
                         </div>
                         <div className="flex md:hidden items-center gap-2">
                             
-                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
-                                {mobileMenuOpen ? (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                                ) : (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                                )}
-                            </button>
+                            <MobileNavigation phone={t.phone} email={t.email} />
                         </div>
                     </div>
                 </div>
-                {mobileMenuOpen && (
-                    <div className="md:hidden bg-white border-t border-gray-100 shadow-lg">
-                        <div className="px-4 py-4 space-y-3">
-                            <Link href="/zayavka-doklinicheskie" className="block w-full px-4 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white text-center font-medium rounded-lg transition-all">Заявка на доклинические исследования</Link>
-                            <Link href="/zayavka-nir" className="block w-full px-4 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-center font-medium rounded-lg transition-all">Заявка на НИР</Link>
-                            <div className="border-t border-gray-100 my-3"></div>
-                            <Link href="/o-nas" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">О нас</Link>
-                            <Link href="/kontakty" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">Контакты</Link>
-                            <Link href="/category/news" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">Новости</Link>
-                            <Link href="/vakansii" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">Вакансии</Link>
-                            <div className="border-t border-gray-100 my-3"></div>
-                            <div className="px-4 py-2 space-y-2">
-                                <a href={`tel:${t.phone}`} className="flex items-center gap-2 text-gray-700"><span className="text-[#F28F20]">📞</span><span className="font-medium">{t.phone}</span></a>
-                                <a href={`mailto:${t.email}`} className="flex items-center gap-2 text-gray-500 text-sm"><span className="text-[#14B7E0]">✉️</span><span>{t.email}</span></a>
-                            </div>
-                        </div>
-                    </div>
-                )}
+                
             </header>
 
             <section className="relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #F28F20 0%, #F28F20 40%, #5BC0C4 70%, #14B7E0 100%)' }}>
@@ -253,7 +230,7 @@ export default function Home() {
                                 <p className="text-xs sm:text-sm text-gray-600 leading-relaxed flex-1">{t.card7Desc}</p>
                             </div>
                         </Link>
-                        <Link href="/laboratornye-zhivotnye" className="order-4 group relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col h-full border border-gray-100 hover:border-[#146FA8]">
+                        <Link href="/laboratornye-zhivotnye" className="order-0 group relative bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col h-full border border-gray-100 hover:border-[#146FA8]">
                             <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#146FA8] to-[#0d5a8a] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                             <div className="relative z-10 flex-1 flex flex-col">
                                 <svg className="w-10 h-10 sm:w-12 sm:h-12 text-[#146FA8] mb-3 sm:mb-4 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>

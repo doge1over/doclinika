@@ -2,17 +2,21 @@ import fs from 'fs'
 import path from 'path'
 import ts from 'typescript'
 import type { Permission } from './auth'
+import { educationSourceDefaults } from './education-source'
+import { normalizeEducationRecords } from './education-migration'
+import publicationDefaults from '@/data/publication-defaults.json'
 
 export type ManagedSection = Exclude<Permission, 'news'>
 export type ContentItem = Record<string, unknown> & { id: string; title?: string }
 const FILE = path.join(process.cwd(), 'data', 'managed-content.json')
-const SECTIONS: ManagedSection[] = ['education', 'documents', 'specialists', 'animals', 'about']
+const SECTIONS: ManagedSection[] = ['education', 'documents', 'specialists', 'animals', 'about', 'publications']
 const sources: Record<ManagedSection, { file: string; variables: string[] }> = {
   documents: { file: 'app/litsenzii-sertifikaty-udostovereniya/page.tsx', variables: ['documents'] },
   specialists: { file: 'app/spetsialisty/page.tsx', variables: ['leadership','vetService','departmentHeads','supportServices'] },
   animals: { file: 'app/laboratornye-zhivotnye/page.tsx', variables: ['animals','facilities'] },
   about: { file: 'app/o-nas/page.tsx', variables: ['events'] },
   education: { file: 'app/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii/page.tsx', variables: [] },
+  publications: { file: 'data/publication-defaults.json', variables: [] },
 }
 
 export function isSection(value: string): value is ManagedSection { return SECTIONS.includes(value as ManagedSection) }
@@ -33,13 +37,8 @@ function literal(node: ts.Expression): unknown {
   return node.getText()
 }
 function seed(section: ManagedSection): ContentItem[] {
-  if (section === 'education') {
-    const files=['app/glavnaya/page.tsx','app/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii/page.tsx']; const items:ContentItem[]=[]; const seen=new Set<string>()
-    for(const relative of files) { const source=fs.readFileSync(path.join(process.cwd(),relative),'utf8'); const pattern=/<a\s+href="(https:\/\/doclinika\.ru\/wp-content\/uploads\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g; let match:RegExpExecArray|null
-      while((match=pattern.exec(source))) { const url=match[1]; if(seen.has(url)) continue; seen.add(url); const title=match[2].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(); items.push({id:`seed-education-${items.length}`,title,url,originalUrl:url}) }
-    }
-    return items
-  }
+  if(section==='publications')return publicationDefaults
+  if (section === 'education') return educationSourceDefaults(fs.readFileSync(path.join(process.cwd(),'app/glavnaya/page.tsx'),'utf8'), fs.readFileSync(path.join(process.cwd(),'app/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii/page.tsx'),'utf8'))
   const configs = section === 'documents' ? [sources.documents, {file:'app/policy/page.tsx',variables:['policies','laborProtectionDocs']}] : [sources[section]]
   try {
     const items: ContentItem[] = []
@@ -62,7 +61,13 @@ function seed(section: ManagedSection): ContentItem[] {
   } catch { return [] }
 }
 export function readStored(): Partial<Record<ManagedSection, ContentItem[]>> { try { return JSON.parse(fs.readFileSync(FILE,'utf8')) } catch { return {} } }
-export function readSection(section: ManagedSection) { const stored=readStored(); return Object.prototype.hasOwnProperty.call(stored,section) ? stored[section] || [] : seed(section) }
+export function readSection(section: ManagedSection) {
+  const stored = readStored()
+  if (!Object.prototype.hasOwnProperty.call(stored, section)) return seed(section)
+  const items = stored[section] || []
+  if (section !== 'education') return items
+  return normalizeEducationRecords(items, seed('education'))
+}
 export function saveSection(section: ManagedSection, items: ContentItem[]) {
   const all=readStored(); all[section]=items; fs.mkdirSync(path.dirname(FILE),{recursive:true})
   const temp=`${FILE}.${process.pid}.tmp`; fs.writeFileSync(temp,JSON.stringify(all,null,2),'utf8'); fs.renameSync(temp,FILE)

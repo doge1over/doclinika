@@ -25,6 +25,21 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.application-form {
+  color: #171717;
+  color-scheme: light;
+}
+
+.application-form :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select) {
+  color: #171717;
+  background-color: #fff;
+}
+
+.application-form :is(input, textarea)::placeholder {
+  color: #526173;
+  opacity: 1;
+}
+
 .development-stages {
   position: relative;
   display: flex;

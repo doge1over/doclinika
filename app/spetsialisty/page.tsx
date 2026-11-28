@@ -1,6 +1,8 @@
 'use client'
 
+import MobileNavigation from '@/components/MobileNavigation'
 import { useState } from 'react'
+import styles from '@/components/ProfileLayout.module.css'
 import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
@@ -69,18 +71,18 @@ function StaffModal({ person, onClose }: { person: Staff; onClose: () => void })
     return (
         <div style={{ position: 'fixed', inset: 0, zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }} onClick={onClose}>
             <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }} />
-            <div style={{ position: 'relative', background: 'white', borderRadius: '16px', maxWidth: '750px', width: '100%', maxHeight: '90vh', overflow: 'auto', boxShadow: '0 25px 50px rgba(0,0,0,0.25)', display: 'flex', flexDirection: 'row' }} onClick={e => e.stopPropagation()}>
-                <button onClick={onClose} style={{ position: 'absolute', top: '12px', right: '12px', width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(0,0,0,0.5)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
+            <div className={styles.dialog} role="dialog" aria-modal="true" aria-label="Подробная информация" onClick={e => e.stopPropagation()}>
+                <button aria-label="Закрыть" onClick={onClose} style={{ position: 'absolute', top: '12px', right: '12px', width: '32px', height: '32px', borderRadius: '50%', background: 'rgba(0,0,0,0.5)', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
                     <svg width="16" height="16" fill="none" stroke="white" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
                 </button>
 
                 {/* Photo left — same 2:3 aspect as cards */}
-                <div style={{ width: '240px', minHeight: '360px', flexShrink: 0, overflow: 'hidden', borderRadius: '16px 0 0 16px', background: '#f9fafb' }}>
+                <div className={styles.photo}>
                     <img src={person.img} alt={person.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} />
                 </div>
 
                 {/* Info right */}
-                <div style={{ flex: 1, padding: '24px', overflowY: 'auto', maxHeight: '90vh' }}>
+                <div className={styles.info}>
                     <p style={{ fontSize: '12px', color: '#146FA8', fontWeight: 600, margin: '0 0 4px' }}>{person.position}</p>
                     <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#111827', margin: '0 0 16px' }}>{person.name}</h2>
 
@@ -142,7 +144,7 @@ function StaffCard({ person, onClick }: { person: Staff; onClick: () => void }) 
     )
 }
 
-function SectionBlock({ title, staff, columns = 3 }: { title: string; staff: Staff[]; columns?: number }) {
+function SectionBlock({ title, staff }: { title: string; staff: Staff[] }) {
     const [selected, setSelected] = useState<Staff | null>(null)
     return (
         <div>
@@ -150,7 +152,7 @@ function SectionBlock({ title, staff, columns = 3 }: { title: string; staff: Sta
                 <span className="w-1 h-6 bg-[#F28F20] rounded-full"></span>
                 {title}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: '16px' }}>
+            <div className={styles.grid}>
                 {staff.map((p, i) => <StaffCard key={i} person={p} onClick={() => setSelected(p)} />)}
             </div>
             {selected && <StaffModal person={selected} onClose={() => setSelected(null)} />}
@@ -165,7 +167,6 @@ export default function Spetsialisty() {
     ])
     const staffGroup = (group: string) => managedStaff.filter(x => x._group === group)
     const lang: Language = 'ru'
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const t = translations[lang]
 
@@ -183,7 +184,7 @@ export default function Spetsialisty() {
                         <div className="hidden md:flex items-center gap-4">
                             <div className="hidden lg:flex items-center gap-3">
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
-                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
+                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на фармразработку</Link>
                             </div>
                             
                             <div className="text-right">
@@ -193,20 +194,11 @@ export default function Spetsialisty() {
                         </div>
                         <div className="flex md:hidden items-center gap-2">
                             
-                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
-                                {mobileMenuOpen ? <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg> : <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>}
-                            </button>
+                            <MobileNavigation phone={t.phone} email={t.email} />
                         </div>
                     </div>
                 </div>
-                {mobileMenuOpen && (
-                    <div className="md:hidden bg-white border-t border-gray-100 shadow-lg max-h-[70vh] overflow-y-auto">
-                        <div className="px-4 py-4 space-y-3">
-                            <Link href="/zayavka-doklinicheskie" className="block w-full px-4 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white text-center font-medium rounded-lg transition-all">Заявка на доклинические исследования</Link>
-                            <Link href="/zayavka-nir" className="block w-full px-4 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-center font-medium rounded-lg transition-all">Заявка на НИР</Link>
-                        </div>
-                    </div>
-                )}
+                
             </header>
 
             <div className="bg-white border-b border-[#F28F20]/20">
@@ -260,10 +252,10 @@ export default function Spetsialisty() {
                                 <h1 className="text-2xl sm:text-3xl font-bold text-white">Специалисты</h1>
                             </div>
                             <div className="px-6 sm:px-8 py-6 sm:py-8 space-y-10">
-                                <SectionBlock title="Руководство" staff={staffGroup('leadership')} columns={3} />
-                                <SectionBlock title="Руководитель ветеринарной службы" staff={staffGroup('vetService')} columns={3} />
-                                <SectionBlock title="Руководители отделов и лабораторий" staff={staffGroup('departmentHeads')} columns={3} />
-                                <SectionBlock title="Вспомогательные службы" staff={staffGroup('supportServices')} columns={3} />
+                                <SectionBlock title="Руководство" staff={staffGroup('leadership')} />
+                                <SectionBlock title="Руководитель ветеринарной службы" staff={staffGroup('vetService')} />
+                                <SectionBlock title="Руководители отделов и лабораторий" staff={staffGroup('departmentHeads')} />
+                                <SectionBlock title="Вспомогательные службы" staff={staffGroup('supportServices')} />
                             </div>
                         </div>
                     </article>

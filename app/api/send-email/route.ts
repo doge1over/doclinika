@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
             return response(422, 'Необходимо подтвердить согласие на обработку персональных данных.')
         }
 
-        const formType = body.formType === 'nir' ? 'Заявка на НИР' : body.formType === 'doklinicheskie' ? 'Заявка на доклинические исследования' : ''
+        const formType = body.formType === 'nir' ? 'Заявка на фармразработку' : body.formType === 'doklinicheskie' ? 'Заявка на доклинические исследования' : ''
         const source = body.data && typeof body.data === 'object' && !Array.isArray(body.data) ? body.data as Record<string, unknown> : null
         if (!formType || !source) return response(400, 'Некорректный формат заявки.')
 

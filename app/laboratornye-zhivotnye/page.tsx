@@ -1,6 +1,9 @@
 'use client'
 
+import MobileNavigation from '@/components/MobileNavigation'
+import RelatedPublications from '@/components/RelatedPublications'
 import { useState } from 'react'
+import styles from '@/components/ProfileLayout.module.css'
 import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
@@ -139,7 +142,7 @@ function AnimalModal({ animal, onClose }: { animal: typeof animals[0]; onClose: 
 
             {/* Modal — horizontal */}
             <div
-                style={{ position: 'relative', background: 'white', borderRadius: '16px', maxWidth: '750px', width: '100%', maxHeight: '90vh', overflow: 'auto', boxShadow: '0 25px 50px rgba(0,0,0,0.25)', display: 'flex', flexDirection: 'row' }}
+                className={styles.dialog} role="dialog" aria-modal="true" aria-label="Подробная информация"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close button */}
@@ -151,12 +154,12 @@ function AnimalModal({ animal, onClose }: { animal: typeof animals[0]; onClose: 
                 </button>
 
                 {/* Photo left */}
-                <div style={{ width: '260px', aspectRatio: '4/5', flexShrink: 0, overflow: 'hidden', borderRadius: '16px 0 0 16px', background: '#f9fafb' }}>
+                <div className={styles.photo}>
                     <img src={animal.img} alt={animal.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 30%' }} />
                 </div>
 
                 {/* Info right */}
-                <div style={{ flex: 1, padding: '24px', overflowY: 'auto', maxHeight: '90vh' }}>
+                <div className={styles.info}>
                     <h2 style={{ fontSize: '20px', fontWeight: 700, color: '#111827', margin: '0 0 4px' }}>{animal.name}</h2>
                     <p style={{ fontSize: '14px', color: '#9ca3af', fontStyle: 'italic', margin: '0 0 16px' }}>{animal.latin}</p>
 
@@ -199,9 +202,7 @@ export default function LaboratoryAnimals() {
     const managedAnimals = managed.filter(x => x._group === 'animals') as typeof animals
     const managedFacilities = managed.filter(x => x._group === 'facilities') as typeof facilities
     const lang: Language = 'ru'
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
-    const [pubsOpen, setPubsOpen] = useState(false)
     const [selectedAnimal, setSelectedAnimal] = useState<typeof animals[0] | null>(null)
     const t = translations[lang]
 
@@ -220,7 +221,7 @@ export default function LaboratoryAnimals() {
                         <div className="hidden md:flex items-center gap-4">
                             <div className="hidden lg:flex items-center gap-3">
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
-                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
+                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на фармразработку</Link>
                             </div>
                             
                             <div className="text-right">
@@ -230,24 +231,11 @@ export default function LaboratoryAnimals() {
                         </div>
                         <div className="flex md:hidden items-center gap-2">
                             
-                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
-                                {mobileMenuOpen ? (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                                ) : (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                                )}
-                            </button>
+                            <MobileNavigation phone={t.phone} email={t.email} />
                         </div>
                     </div>
                 </div>
-                {mobileMenuOpen && (
-                    <div className="md:hidden bg-white border-t border-gray-100 shadow-lg max-h-[70vh] overflow-y-auto">
-                        <div className="px-4 py-4 space-y-3">
-                            <Link href="/zayavka-doklinicheskie" className="block w-full px-4 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white text-center font-medium rounded-lg transition-all">Заявка на доклинические исследования</Link>
-                            <Link href="/zayavka-nir" className="block w-full px-4 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-center font-medium rounded-lg transition-all">Заявка на НИР</Link>
-                        </div>
-                    </div>
-                )}
+                
             </header>
 
             {/* Breadcrumbs */}
@@ -314,28 +302,15 @@ export default function LaboratoryAnimals() {
                             <div className="px-6 sm:px-8 py-6 sm:py-8 space-y-8">
 
                                 {/* Publications — top */}
-                                <div>
-                                    <button
-                                        onClick={() => setPubsOpen(!pubsOpen)}
-                                        className="w-full flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#F28F20]/5 to-[#14B7E0]/5 hover:from-[#F28F20]/10 hover:to-[#14B7E0]/10 rounded-xl border border-gray-200 transition"
-                                    >
-                                        <span className="font-semibold text-gray-900">Публикации по теме:</span>
-                                        <svg className={`w-5 h-5 text-gray-500 transition-transform ${pubsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                                    </button>
-                                    {pubsOpen && (
-                                        <div className="mt-4 space-y-4 pl-4 border-l-4 border-[#F28F20]">
-                                            <p className="text-sm text-gray-600 leading-relaxed">1. Бондарева Е.Д. и др. Разработка системы идентификации качества лабораторных животных. Контроль окружающей среды (сообщение 2) // 2025. № 2. <a href="https://labanimalsjournal.ru/index.php/ru/2618723x-2025-02-01" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">2. Бондарева Е.Д. и др. Идентификация уровня барьеров (сообщение 1) // 2025. № 1. <a href="https://labanimalsjournal.ru/ru/2618723x-2025-01-01" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">3. Бармина Т.Г. и др. Зоотехния лабораторных яванских макак (Macaca fascicularis) // 2024, № 4. <a href="https://labanimalsjournal.ru/ru/2618723x-2024-04-06" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">4. Веснина Е.В. и др. Зоотехния лабораторных хомяков // 2024, № 3. <a href="https://labanimalsjournal.ru/index.php/ru/2618723x-2024-03-02" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">5. Бармина Т.Г. и др. Зоотехния морских свинок // 2024, № 2. <a href="https://labanimalsjournal.ru/ru/2618723x-2024-02-02" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">6. Бармина Т.Г. и др. Зоотехния лабораторных песчанок // 2024, № 1. <a href="https://labanimalsjournal.ru/index.php/ru/2618723x-2024-01-02" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">7. Рекомендации по проведению некропсии лабораторных животных: монография. НПО «ДОМ ФАРМАЦИИ», 2023. <a href="https://cdn.doclinika.ru/books/Rekomendacii_po_provedeniyu_nekropsii_laboratornyh_zhivotnyh.pdf" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">8. Рыбакова А.В., Макарова М.Н. Методы эвтаназии лабораторных животных в соответствии с европейской директивой 2010/63 // 2015, №2. С. 96-107.</p>
-                                            <p className="text-sm text-gray-600 leading-relaxed">9. Справочник «Физиологические, биохимические и биометрические показатели нормы экспериментальных животных» / Под ред. В.Г. Макарова, М.Н. Макаровой. СПб: «ЛЕМА», 2013. — 116 с.</p>
-                                        </div>
-                                    )}
-                                </div>
+                                <RelatedPublications items={[<>Бондарева Е.Д. и др. Разработка системы идентификации качества лабораторных животных. Контроль окружающей среды (сообщение 2) // 2025. № 2. <a href="https://labanimalsjournal.ru/index.php/ru/2618723x-2025-02-01" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Бондарева Е.Д. и др. Идентификация уровня барьеров (сообщение 1) // 2025. № 1. <a href="https://labanimalsjournal.ru/ru/2618723x-2025-01-01" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Бармина Т.Г. и др. Зоотехния лабораторных яванских макак (Macaca fascicularis) // 2024, № 4. <a href="https://labanimalsjournal.ru/ru/2618723x-2024-04-06" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Веснина Е.В. и др. Зоотехния лабораторных хомяков // 2024, № 3. <a href="https://labanimalsjournal.ru/index.php/ru/2618723x-2024-03-02" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Бармина Т.Г. и др. Зоотехния морских свинок // 2024, № 2. <a href="https://labanimalsjournal.ru/ru/2618723x-2024-02-02" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Бармина Т.Г. и др. Зоотехния лабораторных песчанок // 2024, № 1. <a href="https://labanimalsjournal.ru/index.php/ru/2618723x-2024-01-02" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Рекомендации по проведению некропсии лабораторных животных: монография. НПО «ДОМ ФАРМАЦИИ», 2023. <a href="https://cdn.doclinika.ru/books/Rekomendacii_po_provedeniyu_nekropsii_laboratornyh_zhivotnyh.pdf" target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline">[Ссылка]</a></>,
+<>Рыбакова А.В., Макарова М.Н. Методы эвтаназии лабораторных животных в соответствии с европейской директивой 2010/63 // 2015, №2. С. 96-107.</>,
+<>Справочник «Физиологические, биохимические и биометрические показатели нормы экспериментальных животных» / Под ред. В.Г. Макарова, М.Н. Макаровой. СПб: «ЛЕМА», 2013. — 116 с.</>]} />
 
                                 {/* Intro */}
                                 <div className="text-gray-700 leading-relaxed space-y-4">
@@ -363,7 +338,7 @@ export default function LaboratoryAnimals() {
                                         <svg className="w-5 h-5 text-[#146FA8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
                                         Наши помещения
                                     </h3>
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px' }}>
+                                    <div className={styles.facilities}>
                                         {managedFacilities.map((f, i) => (
                                             <div key={i} className="border border-gray-200 rounded-xl p-3 text-center hover:border-[#14B7E0] hover:shadow-md transition-all">
                                                 <p className="text-lg font-bold text-[#146FA8]">{f.area}</p>
@@ -376,7 +351,7 @@ export default function LaboratoryAnimals() {
                                 {/* Animals grid */}
                                 <div>
                                     <h2 className="text-lg font-bold text-gray-900 mb-4">На сегодняшний день для научных исследований мы располагаем:</h2>
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+                                    <div className={styles.grid}>
                                         {managedAnimals.map((animal, i) => (
                                             <div
                                                 key={i}

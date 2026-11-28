@@ -1,12 +1,13 @@
 'use client'
 
+import MobileNavigation from '@/components/MobileNavigation'
 import { useState } from 'react'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
 import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import ResearchDocumentContent from './ResearchDocumentContent'
-import PublicationLinks from './PublicationLinks'
+import RelatedPublications from './RelatedPublications'
 import PharmacologicalSafetyFlow from './PharmacologicalSafetyFlow'
 
 export type ResearchBlock =
@@ -60,7 +61,6 @@ const menuItems = [
 
 export default function ResearchDepartmentPage({ active, title, blocks, note, parent }: Props) {
     const lang: Language = 'ru'
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const [museumSlide, setMuseumSlide] = useState(0)
     const [museumPhotoVisible, setMuseumPhotoVisible] = useState(false)
@@ -143,7 +143,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note, pa
                         <div className="hidden md:flex items-center gap-4">
                             <div className="hidden lg:flex items-center gap-3">
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
-                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
+                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на фармразработку</Link>
                             </div>
                             
                             <div className="text-right">
@@ -153,28 +153,11 @@ export default function ResearchDepartmentPage({ active, title, blocks, note, pa
                         </div>
                         <div className="flex md:hidden items-center gap-2">
                             
-                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
-                                {mobileMenuOpen ? (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                                ) : (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                                )}
-                            </button>
+                            <MobileNavigation phone={t.phone} email={t.email} />
                         </div>
                     </div>
                 </div>
-                {mobileMenuOpen && (
-                    <div className="md:hidden bg-white border-t border-gray-100 shadow-lg max-h-[70vh] overflow-y-auto">
-                        <div className="px-4 py-4 space-y-3">
-                            <Link href="/zayavka-doklinicheskie" className="block w-full px-4 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white text-center font-medium rounded-lg transition-all">Заявка на доклинические исследования</Link>
-                            <Link href="/zayavka-nir" className="block w-full px-4 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-center font-medium rounded-lg transition-all">Заявка на НИР</Link>
-                            <div className="border-t border-gray-100 my-3" />
-                            <Link href="/" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">Главная</Link>
-                            <Link href="/o-nas" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">О нас</Link>
-                            <Link href="/kontakty" className="block px-4 py-2 text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20] rounded-lg transition">Контакты</Link>
-                        </div>
-                    </div>
-                )}
+                
             </header>
 
             <div className="bg-white border-b border-[#F28F20]/20">
@@ -301,16 +284,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note, pa
                                             )
                                         }
                                         if (block.kind === 'publications') {
-                                            return (
-                                                <details key={index} className="border border-gray-200 rounded-xl overflow-hidden">
-                                                    <summary className="cursor-pointer px-5 py-4 bg-gradient-to-r from-[#F28F20]/5 to-[#14B7E0]/5 font-semibold text-gray-900">
-                                                        {block.title} ({block.items.length})
-                                                    </summary>
-                                                    <ol className="list-decimal space-y-3 border-t border-gray-100 px-8 py-5 text-sm leading-relaxed">
-                                                        {block.items.map((item, itemIndex) => <li key={itemIndex} id={block.anchorPrefix ? `${block.anchorPrefix}-${itemIndex + 1}` : undefined} style={block.anchorPrefix ? { scrollMarginTop: '110px' } : undefined} className="pl-1">{block.anchorPrefix ? <PublicationLinks text={item} /> : item}</li>)}
-                                                    </ol>
-                                                </details>
-                                            )
+                                            return <RelatedPublications key={index} title={block.title} items={block.items} anchorPrefix={block.anchorPrefix} />
                                         }
                                         if (block.kind === 'diagnostics-services') {
                                             return (

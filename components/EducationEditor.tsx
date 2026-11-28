@@ -1,0 +1,146 @@
+'use client'
+import { useCallback, useState, type Dispatch, type SetStateAction } from 'react'
+import EducationPagePreview from './EducationPagePreview'
+import EducationFileEditor from './EducationFileEditor'
+import EducationRichEditor from './EducationRichEditor'
+import { useDragAutoScroll } from '@/lib/useDragAutoScroll'
+import { matchesAdminTitle } from '@/lib/admin-content-filters'
+import { withEducationAttachments } from '@/lib/education-rich-document'
+
+type Item = { id: string; [key: string]: any }
+const validUrl = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|\/(?!\/))/.test(value)
+export default function EducationEditor({ items, setItems }: { items: Item[]; setItems: Dispatch<SetStateAction<Item[]>> }) {
+  const [tab, setTab] = useState<'organization' | 'center'>('organization')
+  const [editing, setEditing] = useState<string | null>(null)
+  const [program, setProgram] = useState('intro')
+  const [busy, setBusy] = useState(false)
+  const [message, setMessage] = useState('')
+  const [titleQuery, setTitleQuery] = useState('')
+  const editPanel = useDragAutoScroll()
+  const blocks = items.filter(item => item._group === 'education-section')
+  const sectionDocuments = (id: string) => items.filter(item => item.parentId === id || (Array.isArray(item.sectionIds) && item.sectionIds.includes(id)))
+  const matchingBlocks = blocks.filter(block => matchesAdminTitle(block, titleQuery) || sectionDocuments(block.id).some(doc => matchesAdminTitle(doc, titleQuery)))
+  const selectedBlock = matchingBlocks.find(item => item.id === editing) || matchingBlocks[0]
+  const programFiles = [ ['Programma_perepodgotovka', 'Dogovor-oferta-perepodgotovka'], ['Programma-Specialist', 'Dogovor-oferta-kurs'], ['Programma-Auditor'], ['Programma-ARRIVE'] ]
+  const selectedTexts = items.filter(item => item._group === 'education-text' && (program === 'intro' ? ['education-greeting', 'education-introduction'].includes(item.id) : [ `education-hours-${program}`, `education-description-${program}` ].includes(item.id)))
+  const selectedFiles = items.filter(item => item.page === 'center' && item.url && (item.programId === program || programFiles[Number(program)]?.some(key => String(item.originalUrl || item.url).includes(key))))
+  const selectDesign = useCallback((selection: { id?: string; program?: string }) => {
+    setTitleQuery('')
+    if (selection.id) setEditing(selection.id)
+    if (selection.program !== undefined) setProgram(selection.program)
+  }, [])
+  const change = (id: string, field: string, value: unknown) => setItems(current => current.map(item => item.id === id ? { ...item, [field]: value } : item))
+  const richEditor = (item: Item, documents: Item[]) => <EducationRichEditor key={item.id} inline={item._group==='education-text'} label={item._group === 'education-section' ? 'Текст раздела' : item.title} value={item._group==='education-section'?JSON.stringify(withEducationAttachments(item.richText,item.text || '',documents.filter(doc=>!doc.originalUrl))):item.richText} text={item.text || ''} documents={documents.map(doc => ({ id: doc.id, title: String(doc.title || 'Документ'), url: doc.url }))} disabled={busy} onChange={value => setItems(current => current.map(record => record.id === item.id ? { ...record, ...value } : record))} onFiles={files => uploadInline(files, item)} />
+  const uploadInline = async (files: File[], owner: Item) => {
+    setBusy(true)
+    const uploaded: { id: string; title: string; url: string }[] = []
+    try {
+      for (const file of files) {
+        setMessage(`Загрузка «${file.name}»…`)
+        const form = new FormData(); form.append('file', file); form.append('permission', 'education')
+        const response = await fetch('/api/upload', { method: 'POST', body: form })
+        const data = await response.json()
+        if (!response.ok) throw new Error(data.error || 'Ошибка загрузки')
+        const doc = { id: crypto.randomUUID(), title: file.name.replace(/\.[^.]+$/, ''), url: String(data.url) }
+        uploaded.push(doc)
+        setItems(current => [...current, { ...doc, fileName: file.name, inlineOnly:true, _group: 'education-document', page: owner.page, ...(owner._group === 'education-section' ? { parentId: owner.id } : { programId: program }) }])
+      }
+      setMessage('Документы вставлены в текст. Нажмите «Сохранить всё» для публикации.')
+      return uploaded
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Ошибка загрузки')
+      if (uploaded.length) return uploaded
+      throw error
+    } finally { setBusy(false) }
+  }
+  const addSection = () => {
+    setTitleQuery('')
+    const id = crypto.randomUUID()
+    setItems(current => [...current, { id, _group: 'education-section', page: 'organization', title: 'Новый раздел', text: '' }])
+    setEditing(id)
+  }
+  const addDocument = (parentId: string) => setItems(current => [...current, { id: crypto.randomUUID(), _group: 'education-document', page: 'organization', parentId, title: '', url: '' }])
+  const remove = (item: Item) => {
+    if (!confirm(`Удалить «${item.title || 'Новый файл'}»? Изменение будет опубликовано после сохранения.`)) return
+    setItems(current => current.flatMap(value => {
+      if (value.id === item.id) return []
+      if (item._group !== 'education-section' || (value.parentId !== item.id && !value.sectionIds?.includes(item.id))) return [value]
+      const remaining = (Array.isArray(value.sectionIds) ? value.sectionIds : []).filter((id: string) => id !== item.id)
+      return remaining.length ? [{ ...value, parentId: remaining[0], sectionIds: remaining }] : []
+    }))
+  }
+  const move = (id: string, offset: number) => setItems(current => {
+    const ordered = current.filter(item => item._group === 'education-section')
+    const index = ordered.findIndex(item => item.id === id)
+    const other = ordered[index + offset]
+    if (!other) return current
+    const result = [...current], a = result.findIndex(item => item.id === id), b = result.findIndex(item => item.id === other.id)
+    ;[result[a], result[b]] = [result[b], result[a]]
+    return result
+  })
+  const upload = async (id: string, file: File) => {
+    setBusy(true); setMessage(`Загрузка «${file.name}»…`)
+    try {
+      const form = new FormData(); form.append('file', file); form.append('permission', 'education')
+      const response = await fetch('/api/upload', { method: 'POST', body: form })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || 'Ошибка загрузки')
+      setItems(current => current.map(item => item.id === id ? { ...item, url: data.url, fileName: file.name, title: String(item.title || '').trim() || file.name.replace(/\.[^.]+$/, '') } : item))
+      setMessage('Файл загружен. Нажмите «Сохранить всё», чтобы опубликовать изменения.')
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Ошибка загрузки') }
+    finally { setBusy(false) }
+  }
+  const save = async () => {
+    if (items.some(item => item._group !== 'education-settings' && !String(item.title || '').trim())) return setMessage('Укажите заголовки разделов и названия файлов.')
+    if (items.some(item => !['education-settings', 'education-section', 'education-text'].includes(item._group) && !validUrl(item.url))) return setMessage('Загрузите файл или укажите корректную ссылку у каждого документа.')
+    setBusy(true)
+    try {
+      const response = await fetch('/api/content/education', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(items) })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || 'Ошибка сохранения')
+      setMessage('Изменения сохранены и опубликованы.')
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Ошибка сохранения') }
+    finally { setBusy(false) }
+  }
+  const documentEditor = (item: Item, removable: boolean) => <EducationFileEditor key={item.id} item={item} busy={busy} onChange={(field, value) => change(item.id, field, value)} onUpload={file => { void upload(item.id, file) }} onRemove={removable ? () => remove(item) : undefined} />
+  return <div className="education-editor">
+    <header><div><h1>Учебный центр</h1><p>Редактирование двух страниц учебного центра</p></div><button type="button" className="primary" disabled={busy || !items.length} onClick={save}>Сохранить всё</button></header>
+    <nav aria-label="Страницы учебного центра"><button type="button" className={tab === 'organization' ? 'active' : ''} onClick={() => setTab('organization')}>Сведения об образовательной организации</button><button type="button" className={tab === 'center' ? 'active' : ''} onClick={() => setTab('center')}>Программы для обучения:</button></nav>
+    {message && <p role="status" className="message">{message}</p>}
+    <section className="design-card">
+      <div className="design-card-heading">
+        <div><h2>{tab === 'center' ? 'Программы обучения' : 'Сведения об образовательной организации'}</h2><p>Выберите блок в готовом дизайне или в списке. Правки видны сразу.</p></div>
+        {tab === 'organization' && <button type="button" disabled={busy} className="primary" onClick={addSection}>+ Добавить раздел</button>}
+      </div>
+      <div className="design-workspace">
+        <EducationPagePreview key={tab} items={items} embedded onSelect={selectDesign} selectedId={tab === 'organization' ? selectedBlock?.id : undefined} selectedProgram={tab === 'center' ? program : undefined} initialPage={tab === 'center' ? '/glavnaya' : '/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii'} />
+        <div ref={editPanel} className="edit-panel">
+          <div className="panel-label">Редактирование</div>
+          {tab === 'center' ? <>
+            <div className="program-selector" aria-label="Выбор программы">
+              {['intro', '0', '1', '2', '3'].map(value => <button type="button" className={program === value ? 'active' : ''} key={value} onClick={() => setProgram(value)}>{value === 'intro' ? 'Приветствие' : `Программа ${Number(value) + 1}`}</button>)}
+            </div>
+            <h3>{program === 'intro' ? 'Приветствие и вводный текст' : `Программа ${Number(program) + 1}`}</h3>
+            {selectedTexts.map(item => item.id.includes('hours') ? <label key={item.id}>{item.title}<textarea aria-label={item.title} rows={1} value={item.text || ''} onChange={event => change(item.id, 'text', event.target.value)} /></label> : richEditor(item, selectedFiles))}
+            {selectedFiles.length > 0 && <h3>Файлы программы</h3>}
+            {selectedFiles.map(item => documentEditor(item, false))}
+          </> : <>
+            <label>Поиск по названию<input type="search" aria-label="Поиск раздела или документа" placeholder="Раздел или название файла…" value={titleQuery} onChange={event => setTitleQuery(event.target.value)} /></label>
+            <label>Раздел<select aria-label="Выбрать раздел для редактирования" value={selectedBlock?.id || ''} onChange={event => setEditing(event.target.value)}>{matchingBlocks.map(block => <option key={block.id} value={block.id}>{block.title || 'Без заголовка'}</option>)}</select></label>
+            {selectedBlock ? <>
+              <label>Заголовок раздела<input value={selectedBlock.title || ''} onChange={event => change(selectedBlock.id, 'title', event.target.value)} /></label>
+              {richEditor(selectedBlock, sectionDocuments(selectedBlock.id).filter(item => item.url))}
+              <h3>Файлы раздела</h3>
+              {sectionDocuments(selectedBlock.id).filter(item => item._group !== 'education-section').map(item => documentEditor(item, true))}
+              <button type="button" disabled={busy} onClick={() => addDocument(selectedBlock.id)}>+ Добавить файл в раздел</button>
+              <div className="actions"><button type="button" disabled={busy || blocks[0]?.id === selectedBlock.id} onClick={() => move(selectedBlock.id, -1)}>Выше</button><button type="button" disabled={busy || blocks.at(-1)?.id === selectedBlock.id} onClick={() => move(selectedBlock.id, 1)}>Ниже</button><button type="button" className="danger" disabled={busy} onClick={() => remove(selectedBlock)}>Удалить раздел</button></div>
+            </> : <p>{titleQuery ? 'Разделы и документы не найдены. Измените поисковый запрос.' : 'Добавьте первый раздел с заголовком и текстом.'}</p>}
+          </>}
+          <small>Изменения публикуются кнопкой «Сохранить всё».</small>
+        </div>
+      </div>
+    </section>
+
+    <style jsx>{`.education-editor{color:#172033;container-type:inline-size;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:26px;margin:0}h2{font-size:21px;margin:22px 0 10px}h3{font-size:16px}p,small{color:#526173;line-height:1.5}nav,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}button{padding:10px 14px;border:1px solid #d8dee8;border-radius:8px;background:white;color:#172033;cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}.primary,nav .active{background:#146fa8;color:white;border-color:#146fa8}.danger{color:#b91c1c;border-color:#fecaca;background:#fff7f7}article{margin:14px 0;border:1px solid #d8dee8;border-radius:12px;background:white;overflow:hidden}.section-title{display:flex;width:100%;justify-content:space-between;text-align:left;border:0;border-radius:0;padding:18px;background:#fff8ef;font-size:15px}.section-body{padding:20px}.document{padding:18px;margin:14px 0;border:1px solid #e0e5ec;border-radius:10px;background:white}label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}input,textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white;color:#172033}textarea{resize:vertical;line-height:1.6}a{color:#146fa8;font-weight:600}.message{padding:14px;border-radius:8px;background:#e8f7ef}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{flex-direction:column}}.design-card{margin-top:20px;border:1px solid #d8dee8;border-radius:16px;background:white;overflow:hidden}.design-card-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid #e2e8f0}.design-card-heading h2{margin:0;font-size:19px}.design-card-heading p{margin:5px 0 0;font-size:12px}.design-workspace{display:grid;grid-template-columns:minmax(680px,1fr) minmax(480px,560px);align-items:start}.edit-panel{padding:18px;background:#f8fafc;border-left:1px solid #e2e8f0;height:850px;overflow:auto;box-sizing:border-box}.panel-label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#526173;font-weight:700;margin-bottom:14px}.program-selector{display:flex;flex-wrap:wrap;gap:5px}.program-selector button{font-size:11px;padding:7px 9px}.program-selector .active{background:#146fa8;color:white;border-color:#146fa8}.edit-panel h3{margin:18px 0 12px}.edit-panel .document{padding:12px;margin:10px 0}.edit-panel input,.edit-panel textarea,.edit-panel select{font-size:12px}.edit-panel select{display:block;max-width:100%;width:100%;background:white;color:#172033;padding:10px;border:1px solid #cbd5e1;border-radius:7px;margin-top:6px}.edit-panel input[type=file]{font-size:11px;padding:7px}.edit-panel .actions{gap:6px;font-size:12px}.edit-panel .actions button{padding:8px}.file-url{font-size:11px;margin-bottom:12px;color:#526173}.file-url summary{cursor:pointer;margin-bottom:8px}.edit-panel>small{display:block;font-size:11px;margin-top:18px}.design-card-heading button{flex-shrink:0}@media(max-width:1200px){.design-workspace{grid-template-columns:1fr}.edit-panel{height:auto;max-height:650px;border-left:0;border-top:1px solid #e2e8f0}}@container(max-width:1159px){.design-workspace{grid-template-columns:1fr}.edit-panel{height:auto;max-height:650px;border-left:0;border-top:1px solid #e2e8f0}}@media(max-width:650px){.design-card-heading{align-items:stretch;flex-direction:column}}`}</style>
+  </div>
+}

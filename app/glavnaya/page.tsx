@@ -1,11 +1,12 @@
 'use client'
 
+import MobileNavigation from '@/components/MobileNavigation'
 import { useState, useEffect } from 'react'
 import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
-import EducationContentBridge from '@/components/EducationContentBridge'
+import { EducationContentProvider, EducationDocumentLink, EducationText } from '@/components/EducationContentBridge'
 
 const menuItems = [
     { href: '/o-nas', title: 'О нас' },
@@ -33,7 +34,6 @@ const menuItems = [
 
 export default function Glavnaya() {
     const lang: Language = 'ru'
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const [accessibilityMode, setAccessibilityMode] = useState(false)
     const [fontSize, setFontSize] = useState(16)
@@ -56,6 +56,7 @@ export default function Glavnaya() {
     }, [accessibilityMode, fontSize, highContrast])
 
     return (
+        <EducationContentProvider page="center">
         <div className={`min-h-screen ${accessibilityMode && highContrast ? 'bg-black text-yellow-300' : 'bg-white'}`}>
 
             {/* Панель доступности */}
@@ -113,7 +114,7 @@ export default function Glavnaya() {
                         <div className="hidden md:flex items-center gap-4">
                             <div className="hidden lg:flex items-center gap-3">
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
-                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
+                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на фармразработку</Link>
                             </div>
                             
                             <div className="text-right">
@@ -123,28 +124,11 @@ export default function Glavnaya() {
                         </div>
                         <div className="flex md:hidden items-center gap-2">
                             
-                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className={`p-2 rounded-lg transition ${accessibilityMode && highContrast ? 'text-yellow-300 hover:bg-yellow-900' : 'text-gray-700 hover:bg-[#F28F20]/10'}`} aria-label="Меню">
-                                {mobileMenuOpen ? (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-                                ) : (
-                                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
-                                )}
-                            </button>
+                            <MobileNavigation phone={t.phone} email={t.email} highContrast={accessibilityMode && highContrast} />
                         </div>
                     </div>
                 </div>
-                {mobileMenuOpen && (
-                    <div className={`md:hidden border-t shadow-lg max-h-[70vh] overflow-y-auto ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100'}`}>
-                        <div className="px-4 py-4 space-y-3">
-                            <Link href="/zayavka-doklinicheskie" className="block w-full px-4 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white text-center font-medium rounded-lg transition-all">Заявка на доклинические исследования</Link>
-                            <Link href="/zayavka-nir" className="block w-full px-4 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-center font-medium rounded-lg transition-all">Заявка на НИР</Link>
-                            <div className={`border-t my-3 ${accessibilityMode && highContrast ? 'border-yellow-400' : 'border-gray-100'}`}></div>
-                            <Link href="/" className={`block px-4 py-2 rounded-lg transition ${accessibilityMode && highContrast ? 'text-yellow-300 hover:bg-yellow-900' : 'text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20]'}`}>Главная</Link>
-                            <Link href="/o-nas" className={`block px-4 py-2 rounded-lg transition ${accessibilityMode && highContrast ? 'text-yellow-300 hover:bg-yellow-900' : 'text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20]'}`}>О нас</Link>
-                            <Link href="/kontakty" className={`block px-4 py-2 rounded-lg transition ${accessibilityMode && highContrast ? 'text-yellow-300 hover:bg-yellow-900' : 'text-gray-700 hover:bg-[#F28F20]/10 hover:text-[#F28F20]'}`}>Контакты</Link>
-                        </div>
-                    </div>
-                )}
+                
             </header>
 
             {/* Breadcrumbs */}
@@ -213,16 +197,16 @@ export default function Glavnaya() {
                             <div className="px-6 sm:px-8 py-6 sm:py-8 space-y-8">
 
                                 {/* Приветствие */}
-                                <div className="text-center space-y-2">
-                                    <h2 className={`text-xl sm:text-2xl font-bold ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-900'}`}>Уважаемые коллеги!</h2>
-                                    <p className={`text-lg ${accessibilityMode && highContrast ? 'text-yellow-400' : 'text-gray-700'}`}>Предлагаем Вам <strong className="text-[#F28F20]">программы</strong> для обучения:</p>
+                                <div data-education-program="intro" className="text-center space-y-2">
+                                    <h2 className={`text-xl sm:text-2xl font-bold ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-900'}`}><EducationText originalId="education-greeting" label="Приветствие">Уважаемые коллеги!</EducationText></h2>
+                                    <p className={`text-lg ${accessibilityMode && highContrast ? 'text-yellow-400' : 'text-gray-700'}`}><EducationText originalId="education-introduction" label="Вводный текст">Предлагаем Вам <strong className="text-[#F28F20]">программы</strong> для обучения:</EducationText></p>
                                 </div>
 
                                 {/* Программы */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
 
                                     {/* Программа [id] */}
-                                    <div className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#F28F20]'}`}>
+                                    <div data-education-program="0" className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#F28F20]'}`}>
                                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#F28F20] to-[#e07d10] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                                         <div className="flex items-start gap-4">
                                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${accessibilityMode && highContrast ? 'bg-yellow-900/30' : 'bg-[#F28F20]/10'}`}>
@@ -230,23 +214,21 @@ export default function Glavnaya() {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex items-center justify-between mb-2">
-                                                    <a href="https://doclinika.ru/wp-content/uploads/2026/01/Programma_perepodgotovka-dlya-sajta-2026.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#F28F20] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
+                                                    <EducationDocumentLink originalUrl="https://doclinika.ru/wp-content/uploads/2026/01/Programma_perepodgotovka-dlya-sajta-2026.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#F28F20] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
                                                         Программа профессиональной переподготовки
-                                                    </a>
-                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#F28F20]'}`}>540 ч.</span>
+                                                    </EducationDocumentLink>
+                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#F28F20]'}`}><EducationText originalId="education-hours-0" label="Длительность программы 1">540 ч.</EducationText></span>
                                                 </div>
-                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}>
-                                                    «Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)»
-                                                </p>
-                                                <a href="https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-perepodgotovka-2024-s-EP.pdf" target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-[#F28F20] hover:underline">
+                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}><EducationText originalId="education-description-0" label="Описание программы 1">«Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)»</EducationText></p>
+                                                <EducationDocumentLink originalUrl="https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-perepodgotovka-2024-s-EP.pdf" target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-[#F28F20] hover:underline">
                                                     ДОГОВОР-ОФЕРТА →
-                                                </a>
+                                                </EducationDocumentLink>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Программа 2 */}
-                                    <div className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#14B7E0]'}`}>
+                                    <div data-education-program="1" className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#14B7E0]'}`}>
                                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#14B7E0] to-[#0ea5cc] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                                         <div className="flex items-start gap-4">
                                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${accessibilityMode && highContrast ? 'bg-yellow-900/30' : 'bg-[#14B7E0]/10'}`}>
@@ -254,23 +236,21 @@ export default function Glavnaya() {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex items-center justify-between mb-2">
-                                                    <a href="https://doclinika.ru/wp-content/uploads/2025/12/Programma-Specialist-dlya-sajta-2026.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#14B7E0] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
+                                                    <EducationDocumentLink originalUrl="https://doclinika.ru/wp-content/uploads/2025/12/Programma-Specialist-dlya-sajta-2026.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#14B7E0] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
                                                         Программа повышения квалификации
-                                                    </a>
-                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#14B7E0]'}`}>122 ч.</span>
+                                                    </EducationDocumentLink>
+                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#14B7E0]'}`}><EducationText originalId="education-hours-1" label="Длительность программы 2">122 ч.</EducationText></span>
                                                 </div>
-                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}>
-                                                    «Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)»
-                                                </p>
-                                                <a href="https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-kurs-soglasovannyj.pdf" target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-[#14B7E0] hover:underline">
+                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}><EducationText originalId="education-description-1" label="Описание программы 2">«Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)»</EducationText></p>
+                                                <EducationDocumentLink originalUrl="https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-kurs-soglasovannyj.pdf" target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-[#14B7E0] hover:underline">
                                                     ДОГОВОР-ОФЕРТА →
-                                                </a>
+                                                </EducationDocumentLink>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Программа 3 */}
-                                    <div className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#146FA8]'}`}>
+                                    <div data-education-program="2" className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#146FA8]'}`}>
                                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#146FA8] to-[#0d5a8a] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                                         <div className="flex items-start gap-4">
                                             <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 bg-blue-900/10">
@@ -278,20 +258,18 @@ export default function Glavnaya() {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex items-center justify-between mb-2">
-                                                    <a href="https://doclinika.ru/wp-content/uploads/2025/12/Programma-Auditor-dlya-sajta.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#146FA8] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
+                                                    <EducationDocumentLink originalUrl="https://doclinika.ru/wp-content/uploads/2025/12/Programma-Auditor-dlya-sajta.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#146FA8] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
                                                         Программа повышения квалификации
-                                                    </a>
-                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#146FA8]'}`}>42 ч.</span>
+                                                    </EducationDocumentLink>
+                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#146FA8]'}`}><EducationText originalId="education-hours-2" label="Длительность программы 3">42 ч.</EducationText></span>
                                                 </div>
-                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}>
-                                                    «Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)»
-                                                </p>
+                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}><EducationText originalId="education-description-2" label="Описание программы 3">«Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)»</EducationText></p>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Программа 4 */}
-                                    <div className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#F28F20]'}`}>
+                                    <div data-education-program="3" className={`group relative rounded-2xl p-5 sm:p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden border ${accessibilityMode && highContrast ? 'bg-black border-yellow-400' : 'bg-white border-gray-100 hover:border-[#F28F20]'}`}>
                                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#F28F20] to-[#e07d10] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
                                         <div className="flex items-start gap-4">
                                             <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${accessibilityMode && highContrast ? 'bg-yellow-900/30' : 'bg-[#F28F20]/10'}`}>
@@ -299,14 +277,12 @@ export default function Glavnaya() {
                                             </div>
                                             <div className="flex-1">
                                                 <div className="flex items-center justify-between mb-2">
-                                                    <a href="https://doclinika.ru/wp-content/uploads/2025/12/Programma-ARRIVE-dlya-sajta-2026.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#F28F20] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
+                                                    <EducationDocumentLink originalUrl="https://doclinika.ru/wp-content/uploads/2025/12/Programma-ARRIVE-dlya-sajta-2026.pdf" target="_blank" rel="noopener noreferrer" className={`font-bold hover:text-[#F28F20] transition-colors ${accessibilityMode && highContrast ? 'text-yellow-200' : 'text-gray-900'}`}>
                                                         Программа повышения квалификации
-                                                    </a>
-                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#F28F20]'}`}>28 ч.</span>
+                                                    </EducationDocumentLink>
+                                                    <span className={`text-xs font-bold ml-2 flex-shrink-0 ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-[#F28F20]'}`}><EducationText originalId="education-hours-3" label="Длительность программы 4">28 ч.</EducationText></span>
                                                 </div>
-                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}>
-                                                    «Дизайн эксперимента в соответствии с принципами ARRIVE»
-                                                </p>
+                                                <p className={`text-sm leading-relaxed ${accessibilityMode && highContrast ? 'text-yellow-300' : 'text-gray-600'}`}><EducationText originalId="education-description-3" label="Описание программы 4">«Дизайн эксперимента в соответствии с принципами ARRIVE»</EducationText></p>
                                             </div>
                                         </div>
                                     </div>
@@ -352,15 +328,16 @@ export default function Glavnaya() {
 
                             </div>
                         </div>
+
                     </article>
                 </div>
             </main>
 
             {/* Footer */}
-            <EducationContentBridge />
             <SiteFooter lang={lang} />
 
             <ScrollToTop />
         </div>
+        </EducationContentProvider>
     )
 }

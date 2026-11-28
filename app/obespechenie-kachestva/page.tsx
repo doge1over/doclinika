@@ -1,5 +1,7 @@
 'use client'
 
+import MobileNavigation from '@/components/MobileNavigation'
+import RelatedPublications from '@/components/RelatedPublications'
 import React, { useState } from 'react'
 import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
@@ -132,9 +134,7 @@ function QualityScheme() {
 
 export default function ObespechenieKachestva() {
     const lang: Language = 'ru'
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
     const [sidebarOpen, setSidebarOpen] = useState(false)
-    const [pubsOpen, setPubsOpen] = useState(false)
     const t = translations[lang]
 
     return (
@@ -151,7 +151,7 @@ export default function ObespechenieKachestva() {
                         <div className="hidden md:flex items-center gap-4">
                             <div className="hidden lg:flex items-center gap-3">
                                 <Link href="/zayavka-doklinicheskie" className="px-4 py-2 bg-[#F28F20] hover:bg-[#e07d10] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на доклинические исследования</Link>
-                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на НИР</Link>
+                                <Link href="/zayavka-nir" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">Заявка на фармразработку</Link>
                             </div>
                             
                             <div className="text-right">
@@ -161,20 +161,11 @@ export default function ObespechenieKachestva() {
                         </div>
                         <div className="flex md:hidden items-center gap-2">
                             
-                            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-2 text-gray-700 hover:bg-[#F28F20]/10 rounded-lg transition" aria-label="Меню">
-                                {mobileMenuOpen ? <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg> : <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>}
-                            </button>
+                            <MobileNavigation phone={t.phone} email={t.email} />
                         </div>
                     </div>
                 </div>
-                {mobileMenuOpen && (
-                    <div className="md:hidden bg-white border-t border-gray-100 shadow-lg max-h-[70vh] overflow-y-auto">
-                        <div className="px-4 py-4 space-y-3">
-                            <Link href="/zayavka-doklinicheskie" className="block w-full px-4 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white text-center font-medium rounded-lg transition-all">Заявка на доклинические исследования</Link>
-                            <Link href="/zayavka-nir" className="block w-full px-4 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-center font-medium rounded-lg transition-all">Заявка на НИР</Link>
-                        </div>
-                    </div>
-                )}
+                
             </header>
 
             <div className="bg-white border-b border-[#F28F20]/20">
@@ -231,22 +222,7 @@ export default function ObespechenieKachestva() {
                             <div className="px-6 sm:px-8 py-6 sm:py-8 space-y-8">
 
                                 {/* Publications */}
-                                <div>
-                                    <button onClick={() => setPubsOpen(!pubsOpen)} className="w-full flex items-center justify-between px-5 py-4 bg-gradient-to-r from-[#F28F20]/5 to-[#14B7E0]/5 hover:from-[#F28F20]/10 hover:to-[#14B7E0]/10 rounded-xl border border-gray-200 transition">
-                                        <span className="font-semibold text-gray-900">Публикации по теме:</span>
-                                        <svg className={`w-5 h-5 text-gray-500 transition-transform ${pubsOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                                    </button>
-                                    {pubsOpen && (
-                                        <div className="mt-4 space-y-4 pl-4 border-l-4 border-[#F28F20]">
-                                            {publications.map((pub, i) => (
-                                                <p key={i} className="text-sm text-gray-600 leading-relaxed">
-                                                    {i + 1}. <span className="font-medium text-gray-700">{pub.authors}</span> {pub.title} // {pub.journal}
-                                                    {pub.link && <a href={pub.link} target="_blank" rel="noopener noreferrer" className="text-[#F28F20] hover:underline ml-1">[Ссылка]</a>}
-                                                </p>
-                                            ))}
-                                        </div>
-                                    )}
-                                </div>
+                                <RelatedPublications items={publications.map(pub => <>{pub.authors} {pub.title} // {pub.journal}{pub.link && <a href={pub.link} target="_blank" rel="noopener noreferrer" className="ml-1">[Ссылка]</a>}</>)} />
 
                                 {/* Scheme */}
                                 <div>

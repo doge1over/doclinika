@@ -4,6 +4,7 @@ import path from 'path'
 import { getSession, getTokenFromHeaders, hasPermission } from '@/lib/auth'
 import { writeAudit } from '@/lib/audit'
 import { createBackup, ensureDailyBackup } from '@/lib/backups'
+import { diffAuditRecords } from '@/lib/audit-diff'
 
 const NEWS_FILE = path.join(process.cwd(), 'data', 'news.json')
 
@@ -87,7 +88,7 @@ export async function POST(req: NextRequest) {
     createBackup('change', getSession(getTokenFromHeaders(req.headers))?.username || 'editor')
     news.unshift(newItem)
     saveNews(news)
-    writeAudit(getSession(getTokenFromHeaders(req.headers)),'news_created','news',req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'127.0.0.1',newItem.id,newItem.title)
+    writeAudit(getSession(getTokenFromHeaders(req.headers)),'news_created','news',req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'127.0.0.1',newItem.id,newItem.title,diffAuditRecords([], [newItem], 'news'))
     return NextResponse.json({ success: true, item: newItem })
 }
 
@@ -101,6 +102,7 @@ export async function PUT(req: NextRequest) {
     const news = getNews()
     const index = news.findIndex(n => n.id === body.id)
     if (index === -1) return NextResponse.json({ error: 'Новость не найдена' }, { status: 404 })
+    const previous = { ...news[index] }
 
     ensureDailyBackup()
     createBackup('change', getSession(getTokenFromHeaders(req.headers))?.username || 'editor')
@@ -110,9 +112,10 @@ export async function PUT(req: NextRequest) {
         news[index].excerpt = body.excerpt || news[index].content.replace(/<[^>]*>/g, '').slice(0, 200) + '...'
     }
     if (body.date !== undefined) news[index].date = body.date
+    const updated = news[index]
     saveNews(news)
-    writeAudit(getSession(getTokenFromHeaders(req.headers)),'news_updated','news',req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'127.0.0.1',String(body.id),news[index].title)
-    return NextResponse.json({ success: true, item: news[index] })
+    writeAudit(getSession(getTokenFromHeaders(req.headers)),'news_updated','news',req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'127.0.0.1',String(body.id),updated.title,diffAuditRecords([previous], [updated], 'news'))
+    return NextResponse.json({ success: true, item: updated })
 }
 
 export async function DELETE(req: NextRequest) {
@@ -121,10 +124,12 @@ export async function DELETE(req: NextRequest) {
 
     const body = await req.json()
     const news = getNews()
+    const removed = news.find(item => item.id === body.id)
+    if (!removed) return NextResponse.json({ error: 'Новость не найдена' }, { status: 404 })
     ensureDailyBackup()
     createBackup('change', getSession(getTokenFromHeaders(req.headers))?.username || 'editor')
     const filtered = news.filter(n => n.id !== body.id)
     saveNews(filtered)
-    writeAudit(getSession(getTokenFromHeaders(req.headers)),'news_deleted','news',req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'127.0.0.1',String(body.id))
+    writeAudit(getSession(getTokenFromHeaders(req.headers)),'news_deleted','news',req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()||'127.0.0.1',String(body.id),removed.title,diffAuditRecords([removed], [], 'news'))
     return NextResponse.json({ success: true })
 }

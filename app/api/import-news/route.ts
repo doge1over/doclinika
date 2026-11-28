@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from 'next/server'
 import fs from 'fs'
 import path from 'path'
+import { getClientIP, getSession, getTokenFromHeaders } from '@/lib/auth'
+import { writeAudit } from '@/lib/audit'
+import { diffAuditRecords, auditChangeSummary } from '@/lib/audit-diff'
+import { createBackup, ensureDailyBackup } from '@/lib/backups'
 
 const NEWS_FILE = path.join(process.cwd(), 'data', 'news.json')
 
 export async function POST(req: NextRequest) {
     const secret = req.headers.get('x-import-secret')
-    if (secret !== process.env.SESSION_SECRET) {
+    if (!secret || secret !== process.env.SESSION_SECRET) {
         return NextResponse.json({ error: 'Не авторизован' }, { status: 401 })
     }
 
@@ -34,11 +38,16 @@ export async function POST(req: NextRequest) {
             newItems.push({ ...n, id })
         }
         const merged = [...existing, ...newItems]
+        const user = getSession(getTokenFromHeaders(req.headers)) || { id: 'system-import', username: 'system-import', name: 'Импорт по ключу', role: 'admin' as const, permissions: ['news' as const] }
+        ensureDailyBackup()
+        createBackup('change', user.username)
 
         // Сохраняем
         const dir = path.dirname(NEWS_FILE)
         if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
         fs.writeFileSync(NEWS_FILE, JSON.stringify(merged, null, 2), 'utf-8')
+        const changes = diffAuditRecords(existing as object[], merged, 'news')
+        writeAudit(user, 'news_imported', 'news', getClientIP(req.headers), undefined, auditChangeSummary(changes), changes)
 
         return NextResponse.json({
             success: true,

@@ -14,6 +14,9 @@
   },
   "dependencies": {
     "@types/nodemailer": "^8.0.0",
+    "jszip": "^3.10.2",
+    "linkedom": "^0.18.15",
+    "mammoth": "^1.13.0",
     "next": "16.1.3",
     "nodemailer": "^8.0.10",
     "react": "19.2.3",
