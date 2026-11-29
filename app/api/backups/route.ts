@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createBackup, deleteBackup, ensureDailyBackup, listBackups, restoreBackup } from '@/lib/backups'
-import { getClientIP, getSession, getTokenFromHeaders } from '@/lib/auth'
+import { getClientIP, getSession, getTokenFromHeaders, hasPermission } from '@/lib/auth'
 import { writeAudit } from '@/lib/audit'
 import { captureContentAuditState, diffContentAuditState } from '@/lib/audit-content'
 import { auditChangeSummary } from '@/lib/audit-diff'
 
 function requireAdmin(req: NextRequest) {
   const user = getSession(getTokenFromHeaders(req.headers))
-  return user?.role === 'admin' ? user : null
+  return hasPermission(user, 'backups') ? user : null
 }
 
 export async function GET(req: NextRequest) {

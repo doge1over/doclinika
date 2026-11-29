@@ -2,7 +2,7 @@ import crypto from 'crypto'
 import fs from 'fs'
 import path from 'path'
 
-export const PERMISSIONS = ['education', 'documents', 'specialists', 'animals', 'about', 'news', 'publications'] as const
+export const PERMISSIONS = ['education', 'documents', 'specialists', 'animals', 'about', 'news', 'publications', 'audit', 'backups'] as const
 export type Permission = typeof PERMISSIONS[number]
 export type Role = 'admin' | 'editor'
 

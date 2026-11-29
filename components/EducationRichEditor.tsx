@@ -125,13 +125,18 @@ export default function EducationRichEditor({ label, value, text = '', documents
   }
   const insertFiles = async (files: File[]) => {
     setError('')
+    const selectedText = savedRange.current && !savedRange.current.collapsed ? savedRange.current.toString() : ''
     try {
       if (!onFiles) return
       const docs = await onFiles(files)
-      insertNodes(legacyEducationNodes(docs.flatMap((doc, index) => [...(index ? [{ text: '\n' }] : []), { text: doc.title, url: doc.url, documentId: doc.id }])),docs)
+      const links = docs.flatMap((doc, index) => {
+        const text = index === 0 && selectedText ? selectedText : doc.title
+        return [...(index ? [{ text: '\n' }] : []), { text, url: doc.url, documentId: doc.id }]
+      })
+      insertNodes(legacyEducationNodes(links),docs)
     } catch (error) { setError(error instanceof Error ? error.message : 'Не удалось загрузить файл') }
   }
-  return <div className="rich-editor">
+  return <div className={`rich-editor ${inline ? 'is-inline' : 'is-section'}`}>
     {selectionTools&&!linkOpen&&!disabled&&<button type="button" style={{position:'fixed',left:selectionTools.left,top:selectionTools.top,zIndex:1000,boxShadow:'0 3px 15px #0003',background:'#146fa8',color:'white'}} onMouseDown={event=>event.preventDefault()} onClick={openLink}>Привязать ссылку</button>}
     <div className="label">{label}</div>
     <div className="toolbar"><button type="button" aria-label="Жирный" title="Ctrl+B" aria-pressed={boldActive} disabled={disabled} onMouseDown={event => event.preventDefault()} onClick={toggleBold}><strong>Ж</strong></button><button type="button" aria-label="Курсив" title="Ctrl+I" aria-pressed={italicActive} disabled={disabled} onMouseDown={event=>event.preventDefault()} onClick={()=>applyFormat('italic')}><em>К</em></button>
@@ -170,6 +175,8 @@ export default function EducationRichEditor({ label, value, text = '', documents
     <small>Перетащите файл с компьютера или документ из списка ниже в нужное место текста. Можно выделить слова и вставить в них ссылку.</small>
     {documents.length > 0 && <div className="documents">{documents.filter(doc => safeEducationUrl(doc.url)).map(doc => <button type="button" key={doc.id} disabled={disabled} draggable onMouseDown={remember} onDragStart={event => { event.dataTransfer.setData(documentDragType, doc.id); event.dataTransfer.setData('text/plain', doc.url!); event.dataTransfer.effectAllowed = 'copy' }} onClick={() => insertDocument(doc)}>↗ {doc.title}</button>)}</div>}
     {error && <p role="alert">{error}</p>}
+    <style jsx>{`.is-section .editable{min-height:360px;max-height:680px}`}</style>
     <style jsx>{`.rich-editor{margin:14px 0;color:#172033}.label{font-size:12px;font-weight:600;margin-bottom:6px}.toolbar{display:flex;flex-wrap:wrap;gap:6px;padding:7px;background:#edf3f8;border:1px solid #cbd5e1;border-bottom:0;border-radius:8px 8px 0 0}button,.upload{font:inherit;font-size:11px;padding:7px 9px;background:white;color:#146fa8;border:1px solid #c6dce9;border-radius:6px;cursor:pointer}.upload{position:relative;overflow:hidden;margin:0}.upload input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.editable{min-height:150px;max-height:380px;overflow:auto;padding:12px;border:1px solid #cbd5e1;border-radius:0 0 8px 8px;background:white;font-size:16px;line-height:1.5;color:#374151;white-space:pre-wrap;overflow-wrap:anywhere;outline:none}.editable:focus{border-color:#146fa8;box-shadow:0 0 0 2px #146fa81a}.editable :global(ul){list-style-type:disc;padding-left:24px}.editable :global(ol){list-style-type:decimal;padding-left:24px}.editable :global(h2){font-size:24px;font-weight:700;margin:16px 0 10px}.editable :global(h3){font-size:20px;font-weight:700;margin:14px 0 8px}.editable :global(h4){font-size:18px;font-weight:700;margin:12px 0 8px}.toolbar select{min-width:0;width:auto;max-width:100%;font-size:11px;padding:6px;border:1px solid #c6dce9;border-radius:6px;background:white;color:#172033}.color-picker{display:flex;align-items:center;gap:5px;font-size:11px;padding:4px;margin:0}.color-picker input{width:25px;height:25px;padding:0;border:0;background:none}.toolbar button[aria-pressed=true]{background:#146fa8;color:white;border-color:#146fa8}.editable :global(strong),.editable :global(b){font-weight:700}.editable :global(a:not([class])){color:#146fa8;text-decoration:underline}.editable[contenteditable=false]{opacity:.6}.link-tools{display:flex;gap:6px;background:#edf3f8;padding:8px;border:1px solid #cbd5e1}.link-tools input{min-width:0;width:100%;padding:7px;border:1px solid #cbd5e1;border-radius:6px;background:white;color:#172033}small{display:block;font-size:10px;line-height:1.5;color:#526173;margin-top:8px}.documents{display:flex;flex-direction:column;gap:6px;margin-top:10px}.documents button{text-align:left;cursor:grab;overflow-wrap:anywhere}.documents button:active{cursor:grabbing}button:disabled{opacity:.5;cursor:default}p[role=alert]{font-size:12px;color:#b91c1c}`}</style>
+    <style jsx>{`.editable :global(a:not([class])){text-decoration:inherit}`}</style>
   </div>
 }

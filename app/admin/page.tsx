@@ -4,7 +4,7 @@ import EducationEditor from '@/components/EducationEditor';
 import AdminSidebar, { adminSectionHref } from '@/components/AdminSidebar';
 import AdminContentFilter from '@/components/AdminContentFilter';
 import { adminGroupLabels, matchesAdminTitle } from '@/lib/admin-content-filters';
-type Permission = 'education' | 'documents' | 'specialists' | 'animals' | 'about' | 'news' | 'publications';
+type Permission = 'education' | 'documents' | 'specialists' | 'animals' | 'about' | 'news' | 'publications' | 'audit' | 'backups';
 type User = {
     id: string;
     username: string;
@@ -40,6 +40,8 @@ const sections: {
     { id: 'about', title: 'О нас', hint: 'События, тексты и фотографии животных' },
     { id: 'publications', title: 'Публикации', hint: 'Библиография по страницам' },
     { id: 'news', title: 'Новости', hint: 'Отдельный редактор новостей' },
+    { id: 'audit', title: 'Журнал действий', hint: 'История изменений и входов' },
+    { id: 'backups', title: 'Резервные копии', hint: 'Создание и восстановление' },
 ];
 export default function AdminPage() {
     const [me, setMe] = useState<User | null>(null);

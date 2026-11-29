@@ -6,7 +6,7 @@ import { educationSourceDefaults } from './education-source'
 import { normalizeEducationRecords } from './education-migration'
 import publicationDefaults from '@/data/publication-defaults.json'
 
-export type ManagedSection = Exclude<Permission, 'news'>
+export type ManagedSection = Exclude<Permission, 'news' | 'audit' | 'backups'>
 export type ContentItem = Record<string, unknown> & { id: string; title?: string }
 const FILE = path.join(process.cwd(), 'data', 'managed-content.json')
 const SECTIONS: ManagedSection[] = ['education', 'documents', 'specialists', 'animals', 'about', 'publications']

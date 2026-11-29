@@ -10,8 +10,8 @@ const sections = [
   { id:'news',title:'Новости',hint:'Отдельный редактор новостей' },
   { id:'publications',title:'Публикации',hint:'Библиография по страницам и импорт из Word' },
   { id:'users',title:'Пользователи',hint:'Учётные записи и права',admin:true },
-  { id:'backups',title:'Резервные копии',hint:'Создание и восстановление',admin:true },
-  { id:'audit',title:'Журнал действий',hint:'История изменений и входов',admin:true },
+  { id:'backups',title:'Резервные копии',hint:'Создание и восстановление' },
+  { id:'audit',title:'Журнал действий',hint:'История изменений и входов' },
 ]
 export function adminSectionHref(id: string) {
   return ['news','backups','audit','publications'].includes(id) ? `/admin/${id}` : id==='education' ? '/admin' : `/admin?section=${id}`
