@@ -81,7 +81,6 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
     setItems(current => [...current, { id, _group: 'education-section', page: 'organization', title: 'Новый раздел', text: '' }])
     setEditing(id)
   }
-  const addDocument = (parentId: string) => setItems(current => [...current, { id: crypto.randomUUID(), _group: 'education-document', page: 'organization', parentId, title: '', url: '' }])
   const remove = (item: Item) => {
     if (!confirm(`Удалить «${item.title || 'Новый файл'}»? Изменение будет опубликовано после сохранения.`)) return
     setItems(current => current.flatMap(value => {
@@ -91,15 +90,6 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
       return remaining.length ? [{ ...value, parentId: remaining[0], sectionIds: remaining }] : []
     }))
   }
-  const move = (id: string, offset: number) => setItems(current => {
-    const ordered = current.filter(item => item._group === 'education-section')
-    const index = ordered.findIndex(item => item.id === id)
-    const other = ordered[index + offset]
-    if (!other) return current
-    const result = [...current], a = result.findIndex(item => item.id === id), b = result.findIndex(item => item.id === other.id)
-    ;[result[a], result[b]] = [result[b], result[a]]
-    return result
-  })
   const upload = async (id: string, file: File) => {
     setBusy(true); setMessage(`Загрузка «${file.name}»…`)
     try {
@@ -153,8 +143,7 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
               {richEditor(selectedBlock, selectedSectionFiles.filter(item => safeEducationUrl(item.url)))}
               <h3>Файлы раздела</h3>
               {selectedSectionFiles.map(item => documentEditor(item, true))}
-              <button type="button" disabled={busy} onClick={() => addDocument(selectedBlock.id)}>+ Добавить файл в раздел</button>
-              <div className="actions"><button type="button" disabled={busy || blocks[0]?.id === selectedBlock.id} onClick={() => move(selectedBlock.id, -1)}>Выше</button><button type="button" disabled={busy || blocks.at(-1)?.id === selectedBlock.id} onClick={() => move(selectedBlock.id, 1)}>Ниже</button><button type="button" className="danger" disabled={busy} onClick={() => remove(selectedBlock)}>Удалить раздел</button></div>
+              <div className="actions"><button type="button" className="danger" disabled={busy} onClick={() => remove(selectedBlock)}>Удалить раздел</button></div>
             </> : <p>{titleQuery ? 'Разделы и документы не найдены. Измените поисковый запрос.' : 'Добавьте первый раздел с заголовком и текстом.'}</p>}
           </>}
           <small>Изменения публикуются кнопкой «Сохранить всё».</small>
