@@ -1,11 +1,13 @@
 'use client'
-import { useCallback, useState, type Dispatch, type SetStateAction } from 'react'
+import { useCallback, useEffect, useMemo, useState, type Dispatch, type SetStateAction } from 'react'
+import { createPortal } from 'react-dom'
 import EducationPagePreview from './EducationPagePreview'
 import EducationFileEditor from './EducationFileEditor'
 import EducationRichEditor from './EducationRichEditor'
 import { useDragAutoScroll } from '@/lib/useDragAutoScroll'
 import { matchesAdminTitle } from '@/lib/admin-content-filters'
 import { withEducationAttachments } from '@/lib/education-rich-document'
+import { safeEducationUrl } from '@/lib/education-rich-text'
 
 type Item = { id: string; [key: string]: any }
 const validUrl = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|\/(?!\/))/.test(value)
@@ -17,11 +19,30 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
   const [message, setMessage] = useState('')
   const [titleQuery, setTitleQuery] = useState('')
   const [previewOpen, setPreviewOpen] = useState(false)
+  const availableFiles = useMemo(() => items.filter(item => safeEducationUrl(item.url)).map(item => ({
+    id: item.id,
+    title: String(item.title || 'Документ'),
+    url: item.url as string,
+  })), [items])
+  useEffect(() => {
+    if (!previewOpen) return
+
+    const pageStyle = document.documentElement.style
+    const previousOverflow = pageStyle.overflow
+    pageStyle.overflow = 'hidden'
+
+    return () => {
+      pageStyle.overflow = previousOverflow
+    }
+  }, [previewOpen])
   const editPanel = useDragAutoScroll()
   const blocks = items.filter(item => item._group === 'education-section')
   const sectionDocuments = (id: string) => items.filter(item => item.parentId === id || (Array.isArray(item.sectionIds) && item.sectionIds.includes(id)))
   const matchingBlocks = blocks.filter(block => matchesAdminTitle(block, titleQuery) || sectionDocuments(block.id).some(doc => matchesAdminTitle(doc, titleQuery)))
   const selectedBlock = matchingBlocks.find(item => item.id === editing) || matchingBlocks[0]
+  const selectedSectionFiles = selectedBlock
+    ? sectionDocuments(selectedBlock.id).filter(item => item._group !== 'education-section')
+    : []
   const programFiles = [ ['Programma_perepodgotovka', 'Dogovor-oferta-perepodgotovka'], ['Programma-Specialist', 'Dogovor-oferta-kurs'], ['Programma-Auditor'], ['Programma-ARRIVE'] ]
   const selectedTexts = items.filter(item => item._group === 'education-text' && (program === 'intro' ? ['education-greeting', 'education-introduction'].includes(item.id) : [ `education-hours-${program}`, `education-description-${program}` ].includes(item.id)))
   const selectedFiles = items.filter(item => item.page === 'center' && item.url && (item.programId === program || programFiles[Number(program)]?.some(key => String(item.originalUrl || item.url).includes(key))))
@@ -31,7 +52,7 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
     if (selection.program !== undefined) setProgram(selection.program)
   }, [])
   const change = (id: string, field: string, value: unknown) => setItems(current => current.map(item => item.id === id ? { ...item, [field]: value } : item))
-  const richEditor = (item: Item, documents: Item[]) => <EducationRichEditor key={item.id} inline={item._group==='education-text'} label={item._group === 'education-section' ? 'Текст раздела' : item.title} value={item._group==='education-section'?JSON.stringify(withEducationAttachments(item.richText,item.text || '',documents.filter(doc=>!doc.originalUrl))):item.richText} text={item.text || ''} documents={documents.map(doc => ({ id: doc.id, title: String(doc.title || 'Документ'), url: doc.url }))} disabled={busy} onChange={value => setItems(current => current.map(record => record.id === item.id ? { ...record, ...value } : record))} onFiles={files => uploadInline(files, item)} />
+  const richEditor = (item: Item, documents: Item[]) => <EducationRichEditor key={item.id} inline={item._group==='education-text'} label={item._group === 'education-section' ? 'Текст раздела' : item.title} value={item._group==='education-section'?JSON.stringify(withEducationAttachments(item.richText,item.text || '',documents.filter(doc=>!doc.originalUrl))):item.richText} text={item.text || ''} documents={documents.map(doc => ({ id: doc.id, title: String(doc.title || 'Документ'), url: doc.url }))} availableFiles={availableFiles} disabled={busy} onChange={value => setItems(current => current.map(record => record.id === item.id ? { ...record, ...value } : record))} onFiles={files => uploadInline(files, item)} />
   const uploadInline = async (files: File[], owner: Item) => {
     setBusy(true)
     const uploaded: { id: string; title: string; url: string }[] = []
@@ -129,9 +150,9 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
             <label>Раздел<select aria-label="Выбрать раздел для редактирования" value={selectedBlock?.id || ''} onChange={event => setEditing(event.target.value)}>{matchingBlocks.map(block => <option key={block.id} value={block.id}>{block.title || 'Без заголовка'}</option>)}</select></label>
             {selectedBlock ? <>
               <label>Заголовок раздела<input value={selectedBlock.title || ''} onChange={event => change(selectedBlock.id, 'title', event.target.value)} /></label>
-              {richEditor(selectedBlock, sectionDocuments(selectedBlock.id).filter(item => item.url))}
+              {richEditor(selectedBlock, selectedSectionFiles.filter(item => safeEducationUrl(item.url)))}
               <h3>Файлы раздела</h3>
-              {sectionDocuments(selectedBlock.id).filter(item => item._group !== 'education-section').map(item => documentEditor(item, true))}
+              {selectedSectionFiles.map(item => documentEditor(item, true))}
               <button type="button" disabled={busy} onClick={() => addDocument(selectedBlock.id)}>+ Добавить файл в раздел</button>
               <div className="actions"><button type="button" disabled={busy || blocks[0]?.id === selectedBlock.id} onClick={() => move(selectedBlock.id, -1)}>Выше</button><button type="button" disabled={busy || blocks.at(-1)?.id === selectedBlock.id} onClick={() => move(selectedBlock.id, 1)}>Ниже</button><button type="button" className="danger" disabled={busy} onClick={() => remove(selectedBlock)}>Удалить раздел</button></div>
             </> : <p>{titleQuery ? 'Разделы и документы не найдены. Измените поисковый запрос.' : 'Добавьте первый раздел с заголовком и текстом.'}</p>}
@@ -141,13 +162,15 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
       </div>
     </section>
 
-    {previewOpen && <div className="preview-modal" role="dialog" aria-modal="true" aria-label="Предпросмотр страниц учебного центра" onMouseDown={event => { if (event.target === event.currentTarget) setPreviewOpen(false) }}>
+    {previewOpen && createPortal(<div className="preview-modal" role="dialog" aria-modal="true" aria-label="Предпросмотр страниц учебного центра" onMouseDown={event => { if (event.target === event.currentTarget) setPreviewOpen(false) }}>
       <div className="preview-modal-window">
         <div className="preview-modal-heading"><div><strong>Предпросмотр страницы</strong><span>Изменения отображаются до сохранения</span></div><button type="button" aria-label="Закрыть предпросмотр" onClick={() => setPreviewOpen(false)}>Закрыть ×</button></div>
-        <EducationPagePreview key={`${tab}-${previewOpen}`} items={items} embedded onSelect={selectDesign} selectedId={tab === 'organization' ? selectedBlock?.id : undefined} selectedProgram={tab === 'center' ? program : undefined} initialPage={tab === 'center' ? '/glavnaya' : '/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii'} />
+        <div className="preview-modal-body">
+          <EducationPagePreview key={`${tab}-${previewOpen}`} items={items} embedded onSelect={selectDesign} selectedId={tab === 'organization' ? selectedBlock?.id : undefined} selectedProgram={tab === 'center' ? program : undefined} initialPage={tab === 'center' ? '/glavnaya' : '/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii'} />
+        </div>
       </div>
-    </div>}
+    </div>, document.body)}
 
-    <style jsx>{`.education-editor{color:#172033;container-type:inline-size;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:16px}.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:26px;margin:0}h2{font-size:21px;margin:22px 0 10px}h3{font-size:16px}p,small{color:#526173;line-height:1.5}nav,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}button{padding:10px 14px;border:1px solid #d8dee8;border-radius:8px;background:white;color:#172033;cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}.primary,nav .active{background:#146fa8;color:white;border-color:#146fa8}.danger{color:#b91c1c;border-color:#fecaca;background:#fff7f7}article{margin:14px 0;border:1px solid #d8dee8;border-radius:12px;background:white;overflow:hidden}.section-title{display:flex;width:100%;justify-content:space-between;text-align:left;border:0;border-radius:0;padding:18px;background:#fff8ef;font-size:15px}.section-body{padding:20px}.document{padding:18px;margin:14px 0;border:1px solid #e0e5ec;border-radius:10px;background:white}label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}input,textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white;color:#172033}textarea{resize:vertical;line-height:1.6}a{color:#146fa8;font-weight:600}.message{padding:14px;border-radius:8px;background:#e8f7ef}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{flex-direction:column}}.design-card{margin-top:20px;border:1px solid #d8dee8;border-radius:16px;background:white;overflow:hidden}.design-card-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid #e2e8f0}.design-card-heading h2{margin:0;font-size:19px}.design-card-heading p{margin:5px 0 0;font-size:12px}.design-workspace{display:block}.edit-panel{padding:24px;background:#f8fafc;box-sizing:border-box;width:100%;min-width:0}.panel-label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#526173;font-weight:700;margin-bottom:14px}.program-selector{display:flex;flex-wrap:wrap;gap:5px}.program-selector button{font-size:11px;padding:7px 9px}.program-selector .active{background:#146fa8;color:white;border-color:#146fa8}.edit-panel h3{margin:18px 0 12px}.edit-panel .document{padding:16px;margin:12px 0}.edit-panel input,.edit-panel textarea,.edit-panel select{font-size:14px}.edit-panel select{display:block;max-width:100%;width:100%;background:white;color:#172033;padding:10px;border:1px solid #cbd5e1;border-radius:7px;margin-top:6px}.edit-panel input[type=file]{font-size:12px;padding:8px}.edit-panel .actions{gap:8px;font-size:13px}.edit-panel .actions button{padding:9px 12px}.file-url{font-size:11px;margin-bottom:12px;color:#526173}.file-url summary{cursor:pointer;margin-bottom:8px}.edit-panel>small{display:block;font-size:11px;margin-top:18px}.design-card-heading button{flex-shrink:0}.preview-modal{position:fixed;inset:0;z-index:1000;padding:24px;background:rgba(15,23,42,.72);display:grid;place-items:center}.preview-modal-window{width:min(1480px,100%);height:min(940px,calc(100vh - 48px));overflow:hidden;background:white;border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}.preview-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid #e2e8f0}.preview-modal-heading strong,.preview-modal-heading span{display:block}.preview-modal-heading span{font-size:12px;color:#526173;margin-top:3px}.preview-modal-heading+section{flex:1;min-height:0;overflow:auto}@media(max-width:650px){.design-card-heading{align-items:stretch;flex-direction:column}.header-actions{width:100%}.header-actions button{flex:1}.edit-panel{padding:16px}.preview-modal{padding:0}.preview-modal-window{height:100vh;border-radius:0}.preview-modal-heading{align-items:flex-start}}`}</style>
+    <style jsx>{`.education-editor{color:#172033;container-type:inline-size;min-width:0}header{display:flex;justify-content:space-between;align-items:center;gap:16px}.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:26px;margin:0}h2{font-size:21px;margin:22px 0 10px}h3{font-size:16px}p,small{color:#526173;line-height:1.5}nav,.actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}button{padding:10px 14px;border:1px solid #d8dee8;border-radius:8px;background:white;color:#172033;cursor:pointer;font-weight:600}button:disabled{opacity:.5;cursor:default}.primary,nav .active{background:#146fa8;color:white;border-color:#146fa8}.danger{color:#b91c1c;border-color:#fecaca;background:#fff7f7}article{margin:14px 0;border:1px solid #d8dee8;border-radius:12px;background:white;overflow:hidden}.section-title{display:flex;width:100%;justify-content:space-between;text-align:left;border:0;border-radius:0;padding:18px;background:#fff8ef;font-size:15px}.section-body{padding:20px}.document{padding:18px;margin:14px 0;border:1px solid #e0e5ec;border-radius:10px;background:white}label{display:block;font-size:13px;font-weight:600;margin-bottom:14px}input,textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font:inherit;background:white;color:#172033}textarea{resize:vertical;line-height:1.6}a{color:#146fa8;font-weight:600}.message{padding:14px;border-radius:8px;background:#e8f7ef}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}nav{flex-direction:column}}.design-card{margin-top:20px;border:1px solid #d8dee8;border-radius:16px;background:white;overflow:hidden}.design-card-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid #e2e8f0}.design-card-heading h2{margin:0;font-size:19px}.design-card-heading p{margin:5px 0 0;font-size:12px}.design-workspace{display:block}.edit-panel{padding:24px;background:#f8fafc;box-sizing:border-box;width:100%;min-width:0}.panel-label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#526173;font-weight:700;margin-bottom:14px}.program-selector{display:flex;flex-wrap:wrap;gap:5px}.program-selector button{font-size:11px;padding:7px 9px}.program-selector .active{background:#146fa8;color:white;border-color:#146fa8}.edit-panel h3{margin:18px 0 12px}.edit-panel .document{padding:16px;margin:12px 0}.edit-panel input,.edit-panel textarea,.edit-panel select{font-size:14px}.edit-panel select{display:block;max-width:100%;width:100%;background:white;color:#172033;padding:10px;border:1px solid #cbd5e1;border-radius:7px;margin-top:6px}.edit-panel input[type=file]{font-size:12px;padding:8px}.edit-panel .actions{gap:8px;font-size:13px}.edit-panel .actions button{padding:9px 12px}.file-url{font-size:11px;margin-bottom:12px;color:#526173}.file-url summary{cursor:pointer;margin-bottom:8px}.edit-panel>small{display:block;font-size:11px;margin-top:18px}.design-card-heading button{flex-shrink:0}.preview-modal{position:fixed;inset:0;z-index:1000;box-sizing:border-box;height:100dvh;padding:min(24px,4dvh) 24px;background:rgba(15,23,42,.72);display:grid;grid-template-rows:minmax(0,1fr);place-items:center}.preview-modal-window{width:min(1480px,100%);height:min(940px,100%);min-height:0;overflow:hidden;background:white;border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.35);display:flex;flex-direction:column}.preview-modal-heading{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid #e2e8f0}.preview-modal-heading strong,.preview-modal-heading span{display:block}.preview-modal-heading span{font-size:12px;color:#526173;margin-top:3px}.preview-modal-heading button{flex:none}.preview-modal-body{flex:1;min-height:0;overflow:auto}@media(max-width:650px){.design-card-heading{align-items:stretch;flex-direction:column}.header-actions{width:100%}.header-actions button{flex:1}.edit-panel{padding:16px}.preview-modal{padding:0}.preview-modal-window{height:100%;border-radius:0}.preview-modal-heading{align-items:flex-start}}`}</style>
   </div>
 }
