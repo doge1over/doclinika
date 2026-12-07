@@ -7,7 +7,7 @@ import { publicationPasteNodes } from '@/lib/publication-paste'
 
 type Doc = EducationDocument & { title: string }
 const hoverUnderlineClass = 'hover:underline'
-const hoverUnderlineSelector = 'span[class~="hover:underline"]'
+const hoverUnderlineSelector = '[class~="hover:underline"]'
 const paintStyleKeys = ['color', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle'] as const
 type PaintStyle = { style: Partial<CSSStyleDeclaration>; hoverUnderline: boolean }
 
@@ -27,10 +27,10 @@ function selectedTextRanges(root: HTMLElement, range: Range) {
 function hoverUnderlinesInRange(root: HTMLElement, range: Range) {
   if (range.collapsed) {
     const node = range.startContainer
-    const span = (node instanceof Element ? node : node.parentElement)?.closest<HTMLSpanElement>(hoverUnderlineSelector)
-    return span && root.contains(span) ? [span] : []
+    const element = (node instanceof Element ? node : node.parentElement)?.closest<HTMLElement>(hoverUnderlineSelector)
+    return element && root.contains(element) ? [element] : []
   }
-  return Array.from(root.querySelectorAll<HTMLSpanElement>(hoverUnderlineSelector)).filter(span => range.intersectsNode(span))
+  return Array.from(root.querySelectorAll<HTMLElement>(hoverUnderlineSelector)).filter(element => range.intersectsNode(element))
 }
 
 export default function EducationRichEditor({ label, value, text = '', documents, availableFiles, disabled, onChange, onFiles, inline = false }: { label: string; value?: string; text?: string; documents: Doc[]; availableFiles?: Doc[]; inline?: boolean; disabled: boolean; onChange: (value: { text: string; richText: string }) => void; onFiles?: (files: File[]) => Promise<Doc[]> }) {
@@ -204,7 +204,7 @@ export default function EducationRichEditor({ label, value, text = '', documents
       after.selectNodeContents(span)
       after.setStart(middle.endContainer, middle.endOffset)
       const parts = [before, middle, after].map(part => {
-        const copy = span.cloneNode(false) as HTMLSpanElement
+        const copy = span.cloneNode(false) as HTMLElement
         if (!part.collapsed) copy.append(part.cloneContents())
         return copy
       })
