@@ -32,19 +32,43 @@ const menuItems = [
     { href: '/kontakty', title: 'Контакты' },
 ]
 
-const events = [
-    { year: '1991', title: 'Межрегиональный центр «Адаптоген»', text: 'На базе кафедры биохимии СПбГМА им. И.И. Мечникова создаётся Межрегиональный центр «Адаптоген», который занимался химико-аналитическими исследованиями, разработкой нормативной документации на лекарственные препараты, технологией лекарственных средств.', color: '#F28F20' },
-    { year: '1997', title: 'Конференция «Фитофарм»', text: 'Межрегиональный центр «Адаптоген» начинает проводить ежегодную конференцию «Фитофарм».', color: '#14B7E0' },
-    { year: '2007', title: 'Санкт-Петербургский институт фармации', text: 'Создание «Санкт-Петербургского института фармации».', color: '#146FA8' },
-    { year: '2010', title: 'НПО «Дом Фармации»', text: 'Создание НПО «Дом Фармации» и начало строительства собственного здания.', color: '#F28F20' },
-    { year: '2010', title: 'Это Миса пробник', text: 'Она забавная', color: '#F28F20', image: '/images/timeline/5221983279462949067.jpg', caption: 'Миса' },
-    { year: '2011', title: 'Институт экспериментальной фармакологии', text: 'Создание «Института экспериментальной фармакологии».', color: '#14B7E0' },
-    { year: '2013', title: 'Объединение институтов', text: 'Четыре организации объединены в группу научно-исследовательских институтов.', color: '#146FA8' },
-    { year: '2013', title: 'Это Тиша', text: 'Она больше Мисы, но это не вся информация', color: '#14B7E0', image: '/images/timeline/5221983279462949070.jpg', caption: 'Тиша' },
-]
-
 type TimelineCategory = 'animals' | 'administrative' | 'publications' | 'quality'
-type TimelineEvent = (typeof events)[number] & { id?: string; category?: TimelineCategory }
+type TimelineEvent = {
+    id?: string
+    year: string
+    title: string
+    text: string
+    color: string
+    category?: TimelineCategory
+    image?: string
+    caption?: string
+}
+
+const events: TimelineEvent[] = [
+    { year: "1991", title: "Межрегиональный центр «Адаптоген»", text: "На базе кафедры биохимии СПбГМА им. И.И. Мечникова создаётся Межрегиональный центр «Адаптоген», который занимался химико-аналитическими исследованиями, разработкой нормативной документации на лекарственные препараты и технологией лекарственных средств.", color: "#F28F20", category: "administrative" },
+    { year: "1993", title: "Фармацевтическое предприятие «Мелиген»", text: "Закрытое акционерное общество «Фармацевтическое предприятие „Мелиген“» упоминается в примечаниях к хронологии.", color: "#F28F20", category: "administrative" },
+    { year: "1997", title: "Конференция Phytopharm", text: "Межрегиональный центр «Адаптоген» проводит первую конференцию Phytopharm, которая становится ежегодной.", color: "#14B7E0", category: "publications" },
+    { year: "1997", title: "«Фармаген»", text: "Закрытое акционерное общество «Фармаген» упоминается в примечаниях к хронологии.", color: "#F28F20", category: "administrative" },
+    { year: "2007", title: "Санкт-Петербургский институт фармации", text: "Создание Санкт-Петербургского института фармации.", color: "#F28F20", category: "administrative" },
+    { year: "2010", title: "НПО «ДОМ ФАРМАЦИИ»", text: "Создание НПО «ДОМ ФАРМАЦИИ» и начало строительства собственного здания, в котором запланирован виварий.", color: "#F28F20", category: "administrative" },
+    { year: "2011", title: "Институт экспериментальной фармакологии", text: "Создание Института экспериментальной фармакологии.", color: "#F28F20", category: "administrative" },
+    { year: "2013", title: "Карликовые свиньи", text: "26 апреля 2013 года в питомнике лабораторных животных появились карликовые свиньи.", color: "#F28F20", category: "animals" },
+    { year: "2015", title: "Институт доклинических исследований", text: "Создание Института доклинических исследований.", color: "#F28F20", category: "administrative" },
+    { year: "2016", title: "Сертификат соответствия ГОСТ 33044-2014", text: "Система менеджмента качества становится фундаментом всех процессов.", color: "#146FA8", category: "quality" },
+    { year: "2016", title: "Ввод здания в эксплуатацию", text: "Здание НПО «ДОМ ФАРМАЦИИ» введено в эксплуатацию.", color: "#F28F20", category: "administrative" },
+    { year: "2018", title: "Журнал «Лабораторные животные для научных исследований»", text: "Учреждён научный журнал для повышения качества экспериментальных исследований. Журнал распространяет передовые знания о лабораторных животных и их использовании в научных целях.", color: "#14B7E0", category: "publications" },
+    { year: "2019", title: "Запуск образовательного центра", text: "Образовательный центр предлагает программы повышения квалификации и переподготовки. Лицензия получена в 2018 году.", color: "#F28F20", category: "administrative" },
+    { year: "2019", title: "Кошки", text: "19 августа 2019 года в питомнике лабораторных животных появились кошки.", color: "#F28F20", category: "animals" },
+    { year: "2020", title: "Конференция GLP-PLANET", text: "НПО «ДОМ ФАРМАЦИИ» проводит первую конференцию GLP-PLANET, которая становится ежегодной.", color: "#14B7E0", category: "publications" },
+    { year: "2020", title: "Премия Олсона", text: "Сотрудники получили премию Олсона за статью «A new tridecapeptide with an octaarginine vector has analgesic therapeutic potential and prevents morphine-induced tolerance».", color: "#14B7E0", category: "publications" },
+    { year: "2020", title: "Собаки", text: "5 февраля 2020 года в питомнике лабораторных животных появились собаки.", color: "#F28F20", category: "animals" },
+    { year: "2021", title: "Объединение институтов", text: "Научно-исследовательские центры объединились в НПО «ДОМ ФАРМАЦИИ».", color: "#F28F20", category: "administrative" },
+    { year: "2021", title: "Яванские макаки и обыкновенные игрунки", text: "7 июня и 17 сентября 2021 года в питомнике появились лабораторные приматы — яванские макаки и обыкновенные игрунки.", color: "#F28F20", category: "animals" },
+    { year: "2022", title: "Открытие микробиологической лаборатории", text: "Получена лицензия на работу с микроорганизмами III–IV групп патогенности.", color: "#F28F20", category: "administrative" },
+    { year: "2023", title: "Сертификаты соответствия", text: "Сертификаты соответствия ГОСТ Р ИСО 9001-2015, ГОСТ Р ИСО 14001-2016 и ГОСТ Р 54934-2012 укрепили позиции компании в области качества.", color: "#146FA8", category: "quality" },
+    { year: "2025", title: "Сертификация в системе «Эй Джей Эй Регистрарс»", text: "Успешно пройдена сертификация в системе добровольной сертификации «Эй Джей Эй Регистрарс».", color: "#146FA8", category: "quality" },
+    { year: "2025", title: "Открытие лаборатории онкофармакологии и канцерогенеза", text: "Открытие лаборатории расширило научные компетенции компании и добавило новое социально значимое направление исследований.", color: "#F28F20", category: "administrative" },
+]
 
 const eventCategory = (event: TimelineEvent): TimelineCategory => {
     if ('category' in event && ['animals', 'administrative', 'publications', 'quality'].includes(String(event.category))) return event.category as TimelineCategory
@@ -72,8 +96,8 @@ function AlternatingTimeline({ items = events }: { items?: TimelineEvent[] }) {
     const [activeFilter, setActiveFilter] = useState<TimelineCategory | 'all'>('all')
     const [openedPhoto, setOpenedPhoto] = useState<{ src: string; alt: string } | null>(null)
     const orderedEvents = [...items].sort((a, b) => {
-        const yearDifference = Number(a.year || 0) - Number(b.year || 0)
-        return yearDifference || items.indexOf(a) - items.indexOf(b)
+        if (!a.year || !b.year) return Number(Boolean(b.year)) - Number(Boolean(a.year))
+        return Number(a.year) - Number(b.year)
     })
     const visibleEvents = activeFilter === 'all'
         ? orderedEvents
@@ -107,6 +131,7 @@ function AlternatingTimeline({ items = events }: { items?: TimelineEvent[] }) {
                     const timelineIndex = orderedEvents.indexOf(event)
                     const previousVisibleEvent = visibleEvents[visibleIndex - 1]
                     const showYear = Boolean(event.year) && (!previousVisibleEvent || previousVisibleEvent.year !== event.year)
+                    const { image } = event
                     return (
                     <article className={`company-history__event company-history__event--${eventCategory(event)}`} key={event.id || `${event.year}-${timelineIndex}-${event.title}`} style={{ '--event-color': event.color } as React.CSSProperties}>
                         {showYear && <div className="company-history__year" aria-hidden="true"><span>{event.year}</span></div>}
@@ -117,8 +142,8 @@ function AlternatingTimeline({ items = events }: { items?: TimelineEvent[] }) {
                         </div>
                         <div className="company-history__content">
                             <span className="company-history__number">{String(timelineIndex + 1).padStart(2, '0')}</span>
-                            {'image' in event && event.image && <button type="button" className="company-history__photo-button" onClick={() => setOpenedPhoto({ src: event.image, alt: event.caption || event.title })} aria-label={`Открыть фотографию: ${event.caption || event.title}`}>
-                                <img className="company-history__event-image" src={event.image} alt={event.caption} />
+                            {image && <button type="button" className="company-history__photo-button" onClick={() => setOpenedPhoto({ src: image, alt: event.caption || event.title })} aria-label={`Открыть фотографию: ${event.caption || event.title}`}>
+                                <img className="company-history__event-image" src={image} alt={event.caption || event.title} />
                                 <span className="company-history__photo-hint">Увеличить</span>
                             </button>}
                             <h3>{event.title}</h3>
