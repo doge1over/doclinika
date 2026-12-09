@@ -7,7 +7,7 @@ import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
 import ResearchServiceCard from '@/components/ResearchServiceCard'
 
-const links = [undefined, '/toksikologiya/toksichnost-pri-mnogokratnom-vvedenii', '/toksikologiya/mestnaya-perenosimost', '/toksikologiya/genotoksichnost', '/toksikologiya/kantserogennost', '/toksikologiya/reproduktivnaya-toksichnost', '/toksikologiya/immunotoksichnost-antigennost']
+const links = ['/toksikologiya/toksichnost-pri-odnokratnom-vvedenii', '/toksikologiya/toksichnost-pri-mnogokratnom-vvedenii', '/toksikologiya/mestnaya-perenosimost', '/toksikologiya/genotoksichnost', '/toksikologiya/kantserogennost', '/toksikologiya/reproduktivnaya-toksichnost', '/toksikologiya/immunotoksichnost-antigennost']
 const colors = ['#F28F20', '#14B7E0', '#146FA8']
 const items = ["Токсичность при однократном введении","Токсичность при повторных введениях","Местная переносимость","Генотоксичность","Канцерогенность","Репродуктивная токсичность","Антигенность, иммунотоксичность"]
 const descriptions = [

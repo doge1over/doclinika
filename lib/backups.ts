@@ -81,6 +81,12 @@ export function listBackups(): BackupInfo[] {
   }).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
+export function readContentSnapshotBefore(timestamp: string) {
+  const backup = listBackups().find(item => item.createdAt <= timestamp && item.sections.includes('managed-content.json'))
+  if (!backup) return undefined
+  return readPayload(backupPath(backup.id)).files['managed-content.json']
+}
+
 function weekKey(date: Date) {
   const utc = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()))
   const day = utc.getUTCDay() || 7

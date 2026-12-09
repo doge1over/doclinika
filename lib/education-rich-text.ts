@@ -1,6 +1,5 @@
 export type EducationInline = { text: string; url?: string; documentId?: string; bold?: boolean }
 export type EducationDocument = { id: string; title?: string; url?: string }
-export const documentDragType = 'application/x-doclinika-document'
 export function safeEducationUrl(value: unknown): value is string {
   return typeof value === 'string' && /^(https?:\/\/|\/(?!\/))/.test(value) && !/[\u0000-\u0020]/.test(value)
 }

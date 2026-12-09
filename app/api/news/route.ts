@@ -1,32 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
-import fs from 'fs'
-import path from 'path'
 import { getSession, getTokenFromHeaders, hasPermission } from '@/lib/auth'
 import { writeAudit } from '@/lib/audit'
 import { createBackup, ensureDailyBackup } from '@/lib/backups'
 import { diffAuditRecords } from '@/lib/audit-diff'
-
-const NEWS_FILE = path.join(process.cwd(), 'data', 'news.json')
-
-interface NewsItem {
-    id: string
-    date: string
-    title: string
-    excerpt: string
-    content: string
-}
-
-function parseDate(dateStr: string): number {
-    const parts = dateStr.split('.')
-    if (parts.length === 3) {
-        return new Date(`${parts[2]}-${parts[1]}-${parts[0]}`).getTime()
-    }
-    return new Date(dateStr).getTime()
-}
-
-function sortByDate(news: NewsItem[]): NewsItem[] {
-    return news.sort((a, b) => parseDate(b.date) - parseDate(a.date))
-}
+import { getNews, saveNews, sortByDate, type NewsItem } from '@/lib/news-storage'
 
 function cleanContent(content: string): string {
     return content.replace(/<!--more-->/g, '')
@@ -40,21 +17,6 @@ function formatContent(content: string): string {
         .filter(Boolean)
         .map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`)
         .join('\n')
-}
-
-function getNews(): NewsItem[] {
-    try {
-        const data = fs.readFileSync(NEWS_FILE, 'utf-8')
-        return JSON.parse(data)
-    } catch {
-        return []
-    }
-}
-
-function saveNews(news: NewsItem[]) {
-    const dir = path.dirname(NEWS_FILE)
-    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
-    fs.writeFileSync(NEWS_FILE, JSON.stringify(sortByDate(news), null, 2), 'utf-8')
 }
 
 function requireAuth(req: NextRequest): NextResponse | null {

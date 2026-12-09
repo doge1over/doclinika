@@ -4,331 +4,815 @@
       "id": "seed-education-0",
       "title": "Программа профессиональной переподготовки",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Programma_perepodgotovka-dlya-sajta-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Programma_perepodgotovka-dlya-sajta-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Programma_perepodgotovka-dlya-sajta-2026.pdf",
+      "page": "center"
     },
     {
       "id": "seed-education-1",
       "title": "ДОГОВОР-ОФЕРТА →",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-perepodgotovka-2024-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-perepodgotovka-2024-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-perepodgotovka-2024-s-EP.pdf",
+      "page": "center"
     },
     {
       "id": "seed-education-2",
       "title": "Программа повышения квалификации",
       "url": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-Specialist-dlya-sajta-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-Specialist-dlya-sajta-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-Specialist-dlya-sajta-2026.pdf",
+      "page": "center"
     },
     {
       "id": "seed-education-3",
       "title": "ДОГОВОР-ОФЕРТА →",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-kurs-soglasovannyj.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-kurs-soglasovannyj.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Dogovor-oferta-kurs-soglasovannyj.pdf",
+      "page": "center"
     },
     {
       "id": "seed-education-4",
       "title": "Программа повышения квалификации",
       "url": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-Auditor-dlya-sajta.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-Auditor-dlya-sajta.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-Auditor-dlya-sajta.pdf",
+      "page": "center"
     },
     {
       "id": "seed-education-5",
       "title": "Программа повышения квалификации",
       "url": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-ARRIVE-dlya-sajta-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-ARRIVE-dlya-sajta-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/12/Programma-ARRIVE-dlya-sajta-2026.pdf",
+      "page": "center"
     },
     {
       "id": "seed-education-6",
       "title": "12 ноября 2018",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Licenziya-na-osushh.obrazovatelnoj-deyatelnosti-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Licenziya-na-osushh.obrazovatelnoj-deyatelnosti-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Licenziya-na-osushh.obrazovatelnoj-deyatelnosti-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-0",
+      "sectionIds": [
+        "education-section-0",
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-7",
       "title": "Структура и органы управления образовательной организацией",
       "url": "https://doclinika.ru/wp-content/uploads/2023/12/2.-Struktura-i-organy-upravleniya-obrazovatelnoj-organizaciej-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/12/2.-Struktura-i-organy-upravleniya-obrazovatelnoj-organizaciej-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/12/2.-Struktura-i-organy-upravleniya-obrazovatelnoj-organizaciej-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-1",
+      "sectionIds": [
+        "education-section-1"
+      ]
     },
     {
       "id": "seed-education-8",
       "title": "Устав организации АО «НПО «ДОМ ФАРМАЦИИ»",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/1.-Ustav-DF.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/1.-Ustav-DF.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/1.-Ustav-DF.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-9",
       "title": "Правила внутреннего распорядка слушателей",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/14.-Pravila-vnutrennego-rasporyadka-slushatelej.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/14.-Pravila-vnutrennego-rasporyadka-slushatelej.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/14.-Pravila-vnutrennego-rasporyadka-slushatelej.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-10",
       "title": "Отчет о самообследовании за 2021 год",
       "url": "https://doclinika.ru/wp-content/uploads/2022/04/Otchet-o-samoobsledovanii-uchebnogo-centra-za-2021-god.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2022/04/Otchet-o-samoobsledovanii-uchebnogo-centra-za-2021-god.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2022/04/Otchet-o-samoobsledovanii-uchebnogo-centra-za-2021-god.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-11",
       "title": "Отчет о самообследовании за 2022 год",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/Otchjot-o-rezultatah-samoobsledovaniya-za-2022-god.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/Otchjot-o-rezultatah-samoobsledovaniya-za-2022-god.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/Otchjot-o-rezultatah-samoobsledovaniya-za-2022-god.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-12",
       "title": "Отчет о самообследовании за 2023 год",
       "url": "https://doclinika.ru/wp-content/uploads/2024/05/Otchet-o-rezultatah-samoobsledovaniya-2023-god-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/05/Otchet-o-rezultatah-samoobsledovaniya-2023-god-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/05/Otchet-o-rezultatah-samoobsledovaniya-2023-god-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-13",
       "title": "Отчет о самообследовании за 2024 год",
       "url": "https://doclinika.ru/wp-content/uploads/2025/09/Otchet-o-rezultatah-samoobsledovaniya-2024-god-S-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/09/Otchet-o-rezultatah-samoobsledovaniya-2024-god-S-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2025/09/Otchet-o-rezultatah-samoobsledovaniya-2024-god-S-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-14",
       "title": "1. Правила приема граждан на обучение",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/15.-Pravila-priema-grazhdan-na-obuchenie.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/15.-Pravila-priema-grazhdan-na-obuchenie.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/15.-Pravila-priema-grazhdan-na-obuchenie.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-15",
       "title": "2. Положение о контроле успеваемости слушателей",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/4.-Polozhenie-o-kontrole-uspevaemosti.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/4.-Polozhenie-o-kontrole-uspevaemosti.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/4.-Polozhenie-o-kontrole-uspevaemosti.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-16",
       "title": "3. Положение об Учебном центре",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/13.-Polozhenie-ob-Uchebnom-centre.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/13.-Polozhenie-ob-Uchebnom-centre.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/13.-Polozhenie-ob-Uchebnom-centre.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-17",
       "title": "4. Положение о ФИС ФРДО",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/3.-Polozhenie-o-vnesenii-dannyh-v-FIS-FRDO.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/3.-Polozhenie-o-vnesenii-dannyh-v-FIS-FRDO.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/3.-Polozhenie-o-vnesenii-dannyh-v-FIS-FRDO.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-18",
       "title": "5. Положение о персональных данных",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/5.-Polozhenie-o-personalnyh-dannyh.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/5.-Polozhenie-o-personalnyh-dannyh.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/5.-Polozhenie-o-personalnyh-dannyh.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-19",
       "title": "6. Положение о журнале учета",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/6.-Polozhenie-o-poryadke-vedeniya-zhurnala-ucheta-uchebnoj-raboty.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/6.-Polozhenie-o-poryadke-vedeniya-zhurnala-ucheta-uchebnoj-raboty.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/6.-Polozhenie-o-poryadke-vedeniya-zhurnala-ucheta-uchebnoj-raboty.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-20",
       "title": "7. Положение о выдаче документов",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/7.-Polozhenie-o-poryadke-vydachizapolneniyahraneniyaunichtozheniya-udostoverenij.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/7.-Polozhenie-o-poryadke-vydachizapolneniyahraneniyaunichtozheniya-udostoverenij.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/7.-Polozhenie-o-poryadke-vydachizapolneniyahraneniyaunichtozheniya-udostoverenij.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-21",
       "title": "8. Положение о программе ДПП ПК",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/8.-Polozhenie-o-programme-DPP-PK.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/8.-Polozhenie-o-programme-DPP-PK.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/8.-Polozhenie-o-programme-DPP-PK.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-22",
       "title": "9. Положение о сайте",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/9.-Polozhenie-o-sajte-1-1.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/9.-Polozhenie-o-sajte-1-1.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/9.-Polozhenie-o-sajte-1-1.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-23",
       "title": "10. Положение о самообследовании",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/10.-Polozhenie-o-samoobsledovanii.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/10.-Polozhenie-o-samoobsledovanii.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/10.-Polozhenie-o-samoobsledovanii.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-24",
       "title": "11. Положение об электронном обучении",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/11.-Polozhenie-o-EO-i-DOT.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/11.-Polozhenie-o-EO-i-DOT.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/11.-Polozhenie-o-EO-i-DOT.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2"
+      ]
     },
     {
       "id": "seed-education-25",
       "title": "12. Положение о платных услугах",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/12.-Polozhenie-ob-okazanii-platnyh-obrazovatelnyh-uslug.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/12.-Polozhenie-ob-okazanii-platnyh-obrazovatelnyh-uslug.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/12.-Polozhenie-ob-okazanii-platnyh-obrazovatelnyh-uslug.pdf",
+      "page": "organization",
+      "parentId": "education-section-2",
+      "sectionIds": [
+        "education-section-2",
+        "education-section-8"
+      ]
     },
     {
       "id": "seed-education-26",
       "title": "Реализуемая образовательная программа",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-kurs-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-kurs-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-kurs-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-27",
       "title": "Описание образовательной программы",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Programma-kursa-sokrashhennaya-dlya-sajta-podpisannyj.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Programma-kursa-sokrashhennaya-dlya-sajta-podpisannyj.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Programma-kursa-sokrashhennaya-dlya-sajta-podpisannyj.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-28",
       "title": "Учебный план на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Programma-Specialist-dlya-sajta-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Programma-Specialist-dlya-sajta-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Programma-Specialist-dlya-sajta-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-29",
       "title": "Календарный учебный график на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-Specialist-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-Specialist-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-Specialist-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-30",
       "title": "Численность обучающихся",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Chislennost-obuchajushhihsya-po-realizuemoj-programme-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Chislennost-obuchajushhihsya-po-realizuemoj-programme-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Chislennost-obuchajushhihsya-po-realizuemoj-programme-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-31",
       "title": "Реализуемая образовательная программа",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-po-perepodgotovke-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-po-perepodgotovke-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-po-perepodgotovke-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-32",
       "title": "Учебный план на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Uchebnyj-plan-po-programme-Perepodgotovka-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Uchebnyj-plan-po-programme-Perepodgotovka-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Uchebnyj-plan-po-programme-Perepodgotovka-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-33",
       "title": "Календарный учебный график на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uch-grafik-i-stoimost-2026-PEREPODGOTOVKA.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uch-grafik-i-stoimost-2026-PEREPODGOTOVKA.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uch-grafik-i-stoimost-2026-PEREPODGOTOVKA.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-34",
       "title": "Реализуемая образовательная программа",
       "url": "https://doclinika.ru/wp-content/uploads/2024/07/Realizuemaya-obrazovatelnaya-programma-Auditor.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/07/Realizuemaya-obrazovatelnaya-programma-Auditor.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/07/Realizuemaya-obrazovatelnaya-programma-Auditor.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-35",
       "title": "Календарный учебный график на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-obucheniya-Auditor-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-obucheniya-Auditor-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-obucheniya-Auditor-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-36",
       "title": "Реализуемая образовательная программа",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-ARRIVE-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-ARRIVE-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-ARRIVE-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-37",
       "title": "Календарный учебный график на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-ARRIVE-2026.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-ARRIVE-2026.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-ARRIVE-2026.pdf",
+      "page": "organization",
+      "parentId": "education-section-3",
+      "sectionIds": [
+        "education-section-3"
+      ]
     },
     {
       "id": "seed-education-38",
       "title": "Образовательные стандарты и требования",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Obrazovatelnye-standarty-i-trebovaniya-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Obrazovatelnye-standarty-i-trebovaniya-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Obrazovatelnye-standarty-i-trebovaniya-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-4",
+      "sectionIds": [
+        "education-section-4"
+      ]
     },
     {
       "id": "seed-education-39",
       "title": "Руководство. Педагогический состав",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Rukovodstvo.-Pedagogicheskij-sostav-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Rukovodstvo.-Pedagogicheskij-sostav-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Rukovodstvo.-Pedagogicheskij-sostav-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-5",
+      "sectionIds": [
+        "education-section-5"
+      ]
     },
     {
       "id": "seed-education-40",
       "title": "Персональный состав педагогических работников",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Personalnyj-sostav-pedagogicheskih-rabotnikov-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Personalnyj-sostav-pedagogicheskih-rabotnikov-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Personalnyj-sostav-pedagogicheskih-rabotnikov-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-5",
+      "sectionIds": [
+        "education-section-5"
+      ]
     },
     {
       "id": "seed-education-41",
       "title": "Материально-техническое обеспечение",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Materialno-tehnicheskoe-obespechenie-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Materialno-tehnicheskoe-obespechenie-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Materialno-tehnicheskoe-obespechenie-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-6",
+      "sectionIds": [
+        "education-section-6"
+      ]
     },
     {
       "id": "seed-education-42",
       "title": "Заключение МЧС",
       "url": "https://doclinika.ru/wp-content/uploads/2020/10/Protivopozharnaya-bezopasnost-1.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2020/10/Protivopozharnaya-bezopasnost-1.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2020/10/Protivopozharnaya-bezopasnost-1.pdf",
+      "page": "organization",
+      "parentId": "education-section-6",
+      "sectionIds": [
+        "education-section-6"
+      ]
     },
     {
       "id": "seed-education-43",
       "title": "Санитарно-Эпидемиологическое заключение",
       "url": "https://doclinika.ru/wp-content/uploads/2020/10/San-epid-zakljuchenie.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2020/10/San-epid-zakljuchenie.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2020/10/San-epid-zakljuchenie.pdf",
+      "page": "organization",
+      "parentId": "education-section-6",
+      "sectionIds": [
+        "education-section-6"
+      ]
     },
     {
       "id": "seed-education-44",
       "title": "Специальные условия для слушателей с ОВЗ",
       "url": "https://doclinika.ru/wp-content/uploads/2020/10/Specialnye-usloviya-dlya-slushatelej-s-OVZ.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2020/10/Specialnye-usloviya-dlya-slushatelej-s-OVZ.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2020/10/Specialnye-usloviya-dlya-slushatelej-s-OVZ.pdf",
+      "page": "organization",
+      "parentId": "education-section-6",
+      "sectionIds": [
+        "education-section-6"
+      ]
     },
     {
       "id": "seed-education-45",
       "title": "Стипендии и меры поддержки обучающихся",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Stipendii-i-mery-podderzhki-obuchajushhihsya-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Stipendii-i-mery-podderzhki-obuchajushhihsya-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Stipendii-i-mery-podderzhki-obuchajushhihsya-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-7",
+      "sectionIds": [
+        "education-section-7"
+      ]
     },
     {
       "id": "seed-education-46",
       "title": "Приказ об утверждении стоимости обучения на 2026 год",
       "url": "https://doclinika.ru/wp-content/uploads/2026/01/prikaz-01-UC-26-na-kalendarnyj-uch-grafik-i-stoimost-na-2026-NOVYJ.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/prikaz-01-UC-26-na-kalendarnyj-uch-grafik-i-stoimost-na-2026-NOVYJ.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2026/01/prikaz-01-UC-26-na-kalendarnyj-uch-grafik-i-stoimost-na-2026-NOVYJ.pdf",
+      "page": "organization",
+      "parentId": "education-section-8",
+      "sectionIds": [
+        "education-section-8"
+      ]
     },
     {
       "id": "seed-education-47",
       "title": "Финансово-хозяйственная деятельность",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Finansovo-hozyajstvennaya-deyatelnost-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Finansovo-hozyajstvennaya-deyatelnost-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Finansovo-hozyajstvennaya-deyatelnost-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-9",
+      "sectionIds": [
+        "education-section-9"
+      ]
     },
     {
       "id": "seed-education-48",
       "title": "Результаты за 2021 год",
       "url": "https://doclinika.ru/wp-content/uploads/2022/04/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2021-god.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2022/04/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2021-god.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2022/04/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2021-god.pdf",
+      "page": "organization",
+      "parentId": "education-section-9",
+      "sectionIds": [
+        "education-section-9"
+      ]
     },
     {
       "id": "seed-education-49",
       "title": "Результаты за 2022 год",
       "url": "https://doclinika.ru/wp-content/uploads/2023/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2022-god.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2022-god.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2022-god.pdf",
+      "page": "organization",
+      "parentId": "education-section-9",
+      "sectionIds": [
+        "education-section-9"
+      ]
     },
     {
       "id": "seed-education-50",
       "title": "Результаты за 2023 год",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2023-god.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2023-god.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2023-god.pdf",
+      "page": "organization",
+      "parentId": "education-section-9",
+      "sectionIds": [
+        "education-section-9"
+      ]
     },
     {
       "id": "seed-education-51",
       "title": "Вакантные места для приема (перевода) обучающихся",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Vakantnye-mesta-dlya-priema-perevoda-obuchajushhihsya-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Vakantnye-mesta-dlya-priema-perevoda-obuchajushhihsya-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Vakantnye-mesta-dlya-priema-perevoda-obuchajushhihsya-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-10",
+      "sectionIds": [
+        "education-section-10"
+      ]
     },
     {
       "id": "seed-education-52",
       "title": "Доступная среда",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Dostupnaya-sreda-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Dostupnaya-sreda-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Dostupnaya-sreda-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-11",
+      "sectionIds": [
+        "education-section-11"
+      ]
     },
     {
       "id": "seed-education-53",
       "title": "Международное сотрудничество",
       "url": "https://doclinika.ru/wp-content/uploads/2024/03/Mezhdunarodnoe-sotrudnichestvo-s-EP.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Mezhdunarodnoe-sotrudnichestvo-s-EP.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2024/03/Mezhdunarodnoe-sotrudnichestvo-s-EP.pdf",
+      "page": "organization",
+      "parentId": "education-section-12",
+      "sectionIds": [
+        "education-section-12"
+      ]
     },
     {
       "id": "seed-education-54",
       "title": "Отзывы наших слушателей",
       "url": "https://doclinika.ru/wp-content/uploads/2023/05/Otzyvy-slushatelej.pdf",
-      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/Otzyvy-slushatelej.pdf"
+      "originalUrl": "https://doclinika.ru/wp-content/uploads/2023/05/Otzyvy-slushatelej.pdf",
+      "page": "organization",
+      "parentId": "education-section-14",
+      "sectionIds": [
+        "education-section-14"
+      ]
+    },
+    {
+      "id": "education-greeting",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Приветствие",
+      "text": "Уважаемые коллеги!",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"Уважаемые коллеги!\"}]}",
+      "originalText": "Уважаемые коллеги!"
+    },
+    {
+      "id": "education-introduction",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Вводный текст",
+      "text": "Предлагаем Вам программы для обучения:",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"Предлагаем Вам \"},{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{\"className\":\"text-[#F28F20]\"},\"children\":[{\"type\":\"text\",\"text\":\"программы\"}]},{\"type\":\"text\",\"text\":\" для обучения:\"}]}",
+      "originalText": "Предлагаем Вам программыдля обучения:"
+    },
+    {
+      "id": "education-hours-0",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Длительность программы 1",
+      "text": "540 ч.",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"540 ч.\"}]}",
+      "originalText": "540 ч."
+    },
+    {
+      "id": "education-description-0",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Описание программы 1",
+      "text": "«Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)»",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"«Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)»\"}]}",
+      "originalText": "«Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)»"
+    },
+    {
+      "id": "education-hours-1",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Длительность программы 2",
+      "text": "122 ч.",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"122 ч.\"}]}",
+      "originalText": "122 ч."
+    },
+    {
+      "id": "education-description-1",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Описание программы 2",
+      "text": "«Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)»",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"«Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)»\"}]}",
+      "originalText": "«Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)»"
+    },
+    {
+      "id": "education-hours-2",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Длительность программы 3",
+      "text": "42 ч.",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"42 ч.\"}]}",
+      "originalText": "42 ч."
+    },
+    {
+      "id": "education-description-2",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Описание программы 3",
+      "text": "«Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)»",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"«Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)»\"}]}",
+      "originalText": "«Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)»"
+    },
+    {
+      "id": "education-hours-3",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Длительность программы 4",
+      "text": "28 ч.",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"28 ч.\"}]}",
+      "originalText": "28 ч."
+    },
+    {
+      "id": "education-description-3",
+      "_group": "education-text",
+      "page": "center",
+      "title": "Описание программы 4",
+      "text": "«Дизайн эксперимента в соответствии с принципами ARRIVE»",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"text\",\"text\":\"«Дизайн эксперимента в соответствии с принципами ARRIVE»\"}]}",
+      "originalText": "«Дизайн эксперимента в соответствии с принципами ARRIVE»"
+    },
+    {
+      "id": "education-section-0",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Основные сведения",
+      "text": "Полное наименование образовательной организации: Учебный центр Акционерное Общество «Научно – производственное Объединение «ДОМ ФАРМАЦИИ»\nСокращенное наименование образовательной организации: УЦ АО «НПО «ДОМ ФАРМАЦИИ»\nДата создания образовательной организации: 12 ноября 2019\nУчредители образовательной организации: Макаров Валерий Геннадьевич, Макарова Марина Николаевна, Гущина Светлана Валерьевна\nНаименование представительств и филиалов образовательной организации (при наличии): представительства и филиалы отсутствуют\nМесто нахождения образовательной организации: Ленинградская обл., Всеволожский район, г.п. Кузьмоловский, ул. Заводская, дом 3, корп. 245.\nФилиалы образовательной организации отсутствуют\nРежим работы пн.-пт. 9.00-17.00, сб, вс- выходной\nГрафик работы в соответствии с Почасовым планом на 2024 год\nКонтактный телефон: +7(812) 603-74-28, доб.424\nАдрес электронной почты: edu@doclinika.ru\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-3 text-gray-700\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Полное наименование\"}]},{\"type\":\"text\",\"text\":\" образовательной организации: \"},{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Учебный центр Акционерное Общество «Научно – производственное Объединение «ДОМ ФАРМАЦИИ»\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Сокращенное наименование\"}]},{\"type\":\"text\",\"text\":\" образовательной организации: \"},{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"УЦ АО «НПО «ДОМ ФАРМАЦИИ»\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Дата создания\"}]},{\"type\":\"text\",\"text\":\" образовательной организации: \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline font-semibold\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Licenziya-na-osushh.obrazovatelnoj-deyatelnosti-s-EP.pdf\",\"documentId\":\"seed-education-6\",\"followTitle\":true,\"originalDocumentTitle\":\"12 ноября 2018\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"12 ноября 2018\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Учредители\"}]},{\"type\":\"text\",\"text\":\" образовательной организации: Макаров Валерий Геннадьевич, Макарова Марина Николаевна, Гущина Светлана Валерьевна\"}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Наименование представительств\"}]},{\"type\":\"text\",\"text\":\" и филиалов образовательной организации (при наличии): представительства и филиалы отсутствуют\"}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Место нахождения\"}]},{\"type\":\"text\",\"text\":\" образовательной организации: Ленинградская обл., Всеволожский район, г.п. Кузьмоловский, ул. Заводская, дом 3, корп. 245.\"}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Филиалы\"}]},{\"type\":\"text\",\"text\":\" образовательной организации отсутствуют\"}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Режим работы\"}]},{\"type\":\"text\",\"text\":\" пн.-пт. 9.00-17.00, сб, вс- выходной\"}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"График работы\"}]},{\"type\":\"text\",\"text\":\" в соответствии с Почасовым планом на 2024 год\"}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Контактный телефон\"}]},{\"type\":\"text\",\"text\":\": \"},{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"+7(812) 603-74-28, доб.424\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"Адрес электронной почты\"}]},{\"type\":\"text\",\"text\":\": \"},{\"type\":\"element\",\"tag\":\"strong\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"edu@doclinika.ru\"}]}]}]}]}",
+      "originalText": "Полное наименование образовательной организации: Учебный центр Акционерное Общество «Научно – производственное Объединение «ДОМ ФАРМАЦИИ»\nСокращенное наименование образовательной организации: УЦ АО «НПО «ДОМ ФАРМАЦИИ»\nДата создания образовательной организации:\nУчредители образовательной организации: Макаров Валерий Геннадьевич, Макарова Марина Николаевна, Гущина Светлана Валерьевна\nНаименование представительств и филиалов образовательной организации (при наличии): представительства и филиалы отсутствуют\nМесто нахождения образовательной организации: Ленинградская обл., Всеволожский район, г.п. Кузьмоловский, ул. Заводская, дом 3, корп. 245.\nФилиалы образовательной организации отсутствуют\nРежим работы пн.-пт. 9.00-17.00, сб, вс- выходной\nГрафик работы в соответствии с Почасовым планом на 2024 год\nКонтактный телефон: +7(812) 603-74-28, доб.424\nАдрес электронной почты: edu@doclinika.ru"
+    },
+    {
+      "id": "education-section-1",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Структура и органы управления образовательной организацией",
+      "text": "Структура и органы управления образовательной организацией\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/12/2.-Struktura-i-organy-upravleniya-obrazovatelnoj-organizaciej-s-EP.pdf\",\"documentId\":\"seed-education-7\",\"followTitle\":true,\"originalDocumentTitle\":\"Структура и органы управления образовательной организацией\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Структура и органы управления образовательной организацией\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-2",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Документы",
+      "text": "Устав организации АО «НПО «ДОМ ФАРМАЦИИ»\nПравила внутреннего распорядка слушателей\nОтчет о самообследовании за 2021 год\nОтчет о самообследовании за 2022 год\nОтчет о самообследовании за 2023 год\nОтчет о самообследовании за 2024 год\nПредписаний организация не имеет\n1. Правила приема граждан на обучение\n2. Положение о контроле успеваемости слушателей\n3. Положение об Учебном центре\n4. Положение о ФИС ФРДО\n5. Положение о персональных данных\n6. Положение о журнале учета\n7. Положение о выдаче документов\n8. Положение о программе ДПП ПК\n9. Положение о сайте\n10. Положение о самообследовании\n11. Положение об электронном обучении\n12. Положение о платных услугах\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/1.-Ustav-DF.pdf\",\"documentId\":\"seed-education-8\",\"followTitle\":true,\"originalDocumentTitle\":\"Устав организации АО «НПО «ДОМ ФАРМАЦИИ»\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Устав организации АО «НПО «ДОМ ФАРМАЦИИ»\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/14.-Pravila-vnutrennego-rasporyadka-slushatelej.pdf\",\"documentId\":\"seed-education-9\",\"followTitle\":true,\"originalDocumentTitle\":\"Правила внутреннего распорядка слушателей\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Правила внутреннего распорядка слушателей\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2022/04/Otchet-o-samoobsledovanii-uchebnogo-centra-za-2021-god.pdf\",\"documentId\":\"seed-education-10\",\"followTitle\":true,\"originalDocumentTitle\":\"Отчет о самообследовании за 2021 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Отчет о самообследовании за 2021 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/Otchjot-o-rezultatah-samoobsledovaniya-za-2022-god.pdf\",\"documentId\":\"seed-education-11\",\"followTitle\":true,\"originalDocumentTitle\":\"Отчет о самообследовании за 2022 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Отчет о самообследовании за 2022 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/05/Otchet-o-rezultatah-samoobsledovaniya-2023-god-s-EP.pdf\",\"documentId\":\"seed-education-12\",\"followTitle\":true,\"originalDocumentTitle\":\"Отчет о самообследовании за 2023 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Отчет о самообследовании за 2023 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2025/09/Otchet-o-rezultatah-samoobsledovaniya-2024-god-S-EP.pdf\",\"documentId\":\"seed-education-13\",\"followTitle\":true,\"originalDocumentTitle\":\"Отчет о самообследовании за 2024 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Отчет о самообследовании за 2024 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"text-gray-600\"},\"children\":[{\"type\":\"text\",\"text\":\"Предписаний организация не имеет\"}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"mt-4 space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/15.-Pravila-priema-grazhdan-na-obuchenie.pdf\",\"documentId\":\"seed-education-14\",\"followTitle\":true,\"originalDocumentTitle\":\"1. Правила приема граждан на обучение\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"1. Правила приема граждан на обучение\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/4.-Polozhenie-o-kontrole-uspevaemosti.pdf\",\"documentId\":\"seed-education-15\",\"followTitle\":true,\"originalDocumentTitle\":\"2. Положение о контроле успеваемости слушателей\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"2. Положение о контроле успеваемости слушателей\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/13.-Polozhenie-ob-Uchebnom-centre.pdf\",\"documentId\":\"seed-education-16\",\"followTitle\":true,\"originalDocumentTitle\":\"3. Положение об Учебном центре\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"3. Положение об Учебном центре\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/3.-Polozhenie-o-vnesenii-dannyh-v-FIS-FRDO.pdf\",\"documentId\":\"seed-education-17\",\"followTitle\":true,\"originalDocumentTitle\":\"4. Положение о ФИС ФРДО\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"4. Положение о ФИС ФРДО\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/5.-Polozhenie-o-personalnyh-dannyh.pdf\",\"documentId\":\"seed-education-18\",\"followTitle\":true,\"originalDocumentTitle\":\"5. Положение о персональных данных\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"5. Положение о персональных данных\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/6.-Polozhenie-o-poryadke-vedeniya-zhurnala-ucheta-uchebnoj-raboty.pdf\",\"documentId\":\"seed-education-19\",\"followTitle\":true,\"originalDocumentTitle\":\"6. Положение о журнале учета\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"6. Положение о журнале учета\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/7.-Polozhenie-o-poryadke-vydachizapolneniyahraneniyaunichtozheniya-udostoverenij.pdf\",\"documentId\":\"seed-education-20\",\"followTitle\":true,\"originalDocumentTitle\":\"7. Положение о выдаче документов\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"7. Положение о выдаче документов\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/8.-Polozhenie-o-programme-DPP-PK.pdf\",\"documentId\":\"seed-education-21\",\"followTitle\":true,\"originalDocumentTitle\":\"8. Положение о программе ДПП ПК\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"8. Положение о программе ДПП ПК\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/9.-Polozhenie-o-sajte-1-1.pdf\",\"documentId\":\"seed-education-22\",\"followTitle\":true,\"originalDocumentTitle\":\"9. Положение о сайте\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"9. Положение о сайте\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/10.-Polozhenie-o-samoobsledovanii.pdf\",\"documentId\":\"seed-education-23\",\"followTitle\":true,\"originalDocumentTitle\":\"10. Положение о самообследовании\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"10. Положение о самообследовании\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/11.-Polozhenie-o-EO-i-DOT.pdf\",\"documentId\":\"seed-education-24\",\"followTitle\":true,\"originalDocumentTitle\":\"11. Положение об электронном обучении\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"11. Положение об электронном обучении\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/12.-Polozhenie-ob-okazanii-platnyh-obrazovatelnyh-uslug.pdf\",\"documentId\":\"seed-education-25\",\"followTitle\":true,\"originalDocumentTitle\":\"12. Положение о платных услугах\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"12. Положение о платных услугах\"}]}]}]}]}]}",
+      "originalText": "Предписаний организация не имеет"
+    },
+    {
+      "id": "education-section-3",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Образование",
+      "text": "Программа повышения квалификации «Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)», 122 часа\nа) Реализуемая образовательная программа\nб) Описание образовательной программы\nУчебный план на 2026 год\nКалендарный учебный график на 2026 год\nв) Численность обучающихся\nг) 12 ноября 2019\nПрограмма профессиональной переподготовки «Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)», 540 часов\nа) Реализуемая образовательная программа\nб) Учебный план на 2026 год\nКалендарный учебный график на 2026 год\nПрограмма повышения квалификации «Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)», 42 часа\nа) Реализуемая образовательная программа\nКалендарный учебный график на 2026 год\nПрограмма повышения квалификации «Дизайн эксперимента в соответствии с принципами ARRIVE», 28 часов\nа) Реализуемая образовательная программа\nКалендарный учебный график на 2026 год\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-6\"},\"children\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"border-l-4 border-[#F28F20] pl-4\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"font-bold text-gray-900\"},\"children\":[{\"type\":\"text\",\"text\":\"Программа повышения квалификации «Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)», 122 часа\"}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"mt-2 space-y-1\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"а) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-kurs-2026.pdf\",\"documentId\":\"seed-education-26\",\"followTitle\":true,\"originalDocumentTitle\":\"Реализуемая образовательная программа\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Реализуемая образовательная программа\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"б) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Programma-kursa-sokrashhennaya-dlya-sajta-podpisannyj.pdf\",\"documentId\":\"seed-education-27\",\"followTitle\":true,\"originalDocumentTitle\":\"Описание образовательной программы\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Описание образовательной программы\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Programma-Specialist-dlya-sajta-2026.pdf\",\"documentId\":\"seed-education-28\",\"followTitle\":true,\"originalDocumentTitle\":\"Учебный план на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Учебный план на 2026 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-Specialist-2026.pdf\",\"documentId\":\"seed-education-29\",\"followTitle\":true,\"originalDocumentTitle\":\"Календарный учебный график на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Календарный учебный график на 2026 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"в) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Chislennost-obuchajushhihsya-po-realizuemoj-programme-s-EP.pdf\",\"documentId\":\"seed-education-30\",\"followTitle\":true,\"originalDocumentTitle\":\"Численность обучающихся\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Численность обучающихся\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"г) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Licenziya-na-osushh.obrazovatelnoj-deyatelnosti-s-EP.pdf\",\"documentId\":\"seed-education-6\",\"followTitle\":true,\"originalDocumentTitle\":\"12 ноября 2018\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Лицензия на образовательную деятельность\"}]}]}]}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"border-l-4 border-[#14B7E0] pl-4\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"font-bold text-gray-900\"},\"children\":[{\"type\":\"text\",\"text\":\"Программа профессиональной переподготовки «Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)», 540 часов\"}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"mt-2 space-y-1\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"а) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-po-perepodgotovke-2026.pdf\",\"documentId\":\"seed-education-31\",\"followTitle\":true,\"originalDocumentTitle\":\"Реализуемая образовательная программа\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Реализуемая образовательная программа\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"б) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Uchebnyj-plan-po-programme-Perepodgotovka-2026.pdf\",\"documentId\":\"seed-education-32\",\"followTitle\":true,\"originalDocumentTitle\":\"Учебный план на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Учебный план на 2026 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#14B7E0] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uch-grafik-i-stoimost-2026-PEREPODGOTOVKA.pdf\",\"documentId\":\"seed-education-33\",\"followTitle\":true,\"originalDocumentTitle\":\"Календарный учебный график на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Календарный учебный график на 2026 год\"}]}]}]}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"border-l-4 border-[#146FA8] pl-4\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"font-bold text-gray-900\"},\"children\":[{\"type\":\"text\",\"text\":\"Программа повышения квалификации «Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)», 42 часа\"}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"mt-2 space-y-1\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"а) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#146FA8] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/07/Realizuemaya-obrazovatelnaya-programma-Auditor.pdf\",\"documentId\":\"seed-education-34\",\"followTitle\":true,\"originalDocumentTitle\":\"Реализуемая образовательная программа\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Реализуемая образовательная программа\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#146FA8] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-obucheniya-Auditor-2026.pdf\",\"documentId\":\"seed-education-35\",\"followTitle\":true,\"originalDocumentTitle\":\"Календарный учебный график на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Календарный учебный график на 2026 год\"}]}]}]}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"border-l-4 border-[#F28F20] pl-4\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"font-bold text-gray-900\"},\"children\":[{\"type\":\"text\",\"text\":\"Программа повышения квалификации «Дизайн эксперимента в соответствии с принципами ARRIVE», 28 часов\"}]},{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"mt-2 space-y-1\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"а) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Realizuemaya-obrazovatelnaya-programma-ARRIVE-2026.pdf\",\"documentId\":\"seed-education-36\",\"followTitle\":true,\"originalDocumentTitle\":\"Реализуемая образовательная программа\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Реализуемая образовательная программа\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/Kalendarnyj-uchebnyj-grafik-i-stoimost-ARRIVE-2026.pdf\",\"documentId\":\"seed-education-37\",\"followTitle\":true,\"originalDocumentTitle\":\"Календарный учебный график на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Календарный учебный график на 2026 год\"}]}]}]}]}]}]}",
+      "originalText": "Программа повышения квалификации «Специалист в области исследований лекарственных средств в соответствии с надлежащей лабораторной практикой (GLP)», 122 часа\nа)\nб)\nв)\nг)\nПрограмма профессиональной переподготовки «Токсикология и фармакология для специалиста в области надлежащей лабораторной практики (GLP)», 540 часов\nа)\nб)\nПрограмма повышения квалификации «Аудитор системы менеджмента качества в области надлежащей лабораторной практики (GLP)», 42 часа\nа)\nПрограмма повышения квалификации «Дизайн эксперимента в соответствии с принципами ARRIVE», 28 часов\nа)"
+    },
+    {
+      "id": "education-section-4",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Образовательные стандарты и требования",
+      "text": "Образовательные стандарты и требования\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Obrazovatelnye-standarty-i-trebovaniya-s-EP.pdf\",\"documentId\":\"seed-education-38\",\"followTitle\":true,\"originalDocumentTitle\":\"Образовательные стандарты и требования\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Образовательные стандарты и требования\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-5",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Руководство. Педагогический (научно-педагогический) состав",
+      "text": "Руководство. Педагогический состав\nПерсональный состав педагогических работников\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Rukovodstvo.-Pedagogicheskij-sostav-s-EP.pdf\",\"documentId\":\"seed-education-39\",\"followTitle\":true,\"originalDocumentTitle\":\"Руководство. Педагогический состав\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Руководство. Педагогический состав\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Personalnyj-sostav-pedagogicheskih-rabotnikov-s-EP.pdf\",\"documentId\":\"seed-education-40\",\"followTitle\":true,\"originalDocumentTitle\":\"Персональный состав педагогических работников\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Персональный состав педагогических работников\"}]}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-6",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Материально-техническое обеспечение и оснащенность образовательного процесса",
+      "text": "Материально-техническое обеспечение\nЗаключение МЧС\nСанитарно-Эпидемиологическое заключение\nСпециальные условия для слушателей с ОВЗ\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Materialno-tehnicheskoe-obespechenie-s-EP.pdf\",\"documentId\":\"seed-education-41\",\"followTitle\":true,\"originalDocumentTitle\":\"Материально-техническое обеспечение\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Материально-техническое обеспечение\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2020/10/Protivopozharnaya-bezopasnost-1.pdf\",\"documentId\":\"seed-education-42\",\"followTitle\":true,\"originalDocumentTitle\":\"Заключение МЧС\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Заключение МЧС\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2020/10/San-epid-zakljuchenie.pdf\",\"documentId\":\"seed-education-43\",\"followTitle\":true,\"originalDocumentTitle\":\"Санитарно-Эпидемиологическое заключение\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Санитарно-Эпидемиологическое заключение\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2020/10/Specialnye-usloviya-dlya-slushatelej-s-OVZ.pdf\",\"documentId\":\"seed-education-44\",\"followTitle\":true,\"originalDocumentTitle\":\"Специальные условия для слушателей с ОВЗ\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Специальные условия для слушателей с ОВЗ\"}]}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-7",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Стипендии и меры поддержки обучающихся",
+      "text": "Стипендии и меры поддержки обучающихся\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Stipendii-i-mery-podderzhki-obuchajushhihsya-s-EP.pdf\",\"documentId\":\"seed-education-45\",\"followTitle\":true,\"originalDocumentTitle\":\"Стипендии и меры поддержки обучающихся\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Стипендии и меры поддержки обучающихся\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-8",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Платные образовательные услуги",
+      "text": "а) Положение об оказании платных образовательных услуг\nб) Приказ об утверждении стоимости обучения на 2026 год\nв) Размер платы, взимаемой с родителей – не предусмотрено\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"а) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/12.-Polozhenie-ob-okazanii-platnyh-obrazovatelnyh-uslug.pdf\",\"documentId\":\"seed-education-25\",\"followTitle\":true,\"originalDocumentTitle\":\"12. Положение о платных услугах\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Положение об оказании платных образовательных услуг\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"text\",\"text\":\"б) \"},{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2026/01/prikaz-01-UC-26-na-kalendarnyj-uch-grafik-i-stoimost-na-2026-NOVYJ.pdf\",\"documentId\":\"seed-education-46\",\"followTitle\":true,\"originalDocumentTitle\":\"Приказ об утверждении стоимости обучения на 2026 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Приказ об утверждении стоимости обучения на 2026 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"text-gray-600\"},\"children\":[{\"type\":\"text\",\"text\":\"в) Размер платы, взимаемой с родителей – не предусмотрено\"}]}]}]}",
+      "originalText": "а)\nб)\nв) Размер платы, взимаемой с родителей – не предусмотрено"
+    },
+    {
+      "id": "education-section-9",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Финансово-хозяйственная деятельность",
+      "text": "Финансово-хозяйственная деятельность\nРезультаты за 2021 год\nРезультаты за 2022 год\nРезультаты за 2023 год\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Finansovo-hozyajstvennaya-deyatelnost-s-EP.pdf\",\"documentId\":\"seed-education-47\",\"followTitle\":true,\"originalDocumentTitle\":\"Финансово-хозяйственная деятельность\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Финансово-хозяйственная деятельность\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2022/04/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2021-god.pdf\",\"documentId\":\"seed-education-48\",\"followTitle\":true,\"originalDocumentTitle\":\"Результаты за 2021 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Результаты за 2021 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2022-god.pdf\",\"documentId\":\"seed-education-49\",\"followTitle\":true,\"originalDocumentTitle\":\"Результаты за 2022 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Результаты за 2022 год\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Rezultaty-finansovo-hozyajstvennoj-deyatelnosti-za-2023-god.pdf\",\"documentId\":\"seed-education-50\",\"followTitle\":true,\"originalDocumentTitle\":\"Результаты за 2023 год\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Результаты за 2023 год\"}]}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-10",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Вакантные места для приема (перевода) обучающихся",
+      "text": "Вакантные места для приема (перевода) обучающихся\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Vakantnye-mesta-dlya-priema-perevoda-obuchajushhihsya-s-EP.pdf\",\"documentId\":\"seed-education-51\",\"followTitle\":true,\"originalDocumentTitle\":\"Вакантные места для приема (перевода) обучающихся\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Вакантные места для приема (перевода) обучающихся\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-11",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Доступная среда",
+      "text": "Доступная среда\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Dostupnaya-sreda-s-EP.pdf\",\"documentId\":\"seed-education-52\",\"followTitle\":true,\"originalDocumentTitle\":\"Доступная среда\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Доступная среда\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-12",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Международное сотрудничество",
+      "text": "Международное сотрудничество\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2024/03/Mezhdunarodnoe-sotrudnichestvo-s-EP.pdf\",\"documentId\":\"seed-education-53\",\"followTitle\":true,\"originalDocumentTitle\":\"Международное сотрудничество\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Международное сотрудничество\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-section-13",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Обратная связь",
+      "text": "edu@doclinika.ru\n+7 (812) 603-74-28 доб. 424\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"div\",\"attrs\":{\"className\":\"space-y-2\"},\"children\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"mailto:edu@doclinika.ru\"},\"children\":[{\"type\":\"text\",\"text\":\"edu@doclinika.ru\"}]}]},{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{\"className\":\"text-gray-700\"},\"children\":[{\"type\":\"text\",\"text\":\"+7 (812) 603-74-28 доб. 424\"}]}]}]}",
+      "originalText": "edu@doclinika.ru\n+7 (812) 603-74-28 доб. 424"
+    },
+    {
+      "id": "education-section-14",
+      "_group": "education-section",
+      "page": "organization",
+      "title": "Отзывы",
+      "text": "Отзывы наших слушателей\n",
+      "richText": "{\"version\":2,\"nodes\":[{\"type\":\"element\",\"tag\":\"p\",\"attrs\":{},\"children\":[{\"type\":\"element\",\"tag\":\"a\",\"attrs\":{\"className\":\"text-[#F28F20] hover:underline\",\"href\":\"https://doclinika.ru/wp-content/uploads/2023/05/Otzyvy-slushatelej.pdf\",\"documentId\":\"seed-education-54\",\"followTitle\":true,\"originalDocumentTitle\":\"Отзывы наших слушателей\",\"sourceDocument\":true},\"children\":[{\"type\":\"text\",\"text\":\"Отзывы наших слушателей\"}]}]}]}",
+      "originalText": ""
+    },
+    {
+      "id": "education-settings",
+      "_group": "education-settings",
+      "version": 3,
+      "page": "organization"
     }
   ],
   "documents": [

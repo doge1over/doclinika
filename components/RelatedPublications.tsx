@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { publicationPages, type PublicationRecord } from '@/lib/publications'
 import RelatedPublicationsView from './RelatedPublicationsView'
-export default function RelatedPublications(props: { items: readonly ReactNode[]; title?: string; anchorPrefix?: string; className?: string }) {
+export default function RelatedPublications({ topicTitle, ...props }: { items: readonly ReactNode[]; title?: string; topicTitle?: string; anchorPrefix?: string; className?: string }) {
   const pathname=usePathname(),page=publicationPages.find(page=>page.path===pathname?.replace(/\/$/,''))
   const [records,setRecords]=useState<PublicationRecord[]|null>(null),[selectedId,setSelectedId]=useState<string>()
   const draft=useRef(false),preview=useRef(false)
@@ -18,5 +18,5 @@ export default function RelatedPublications(props: { items: readonly ReactNode[]
     fetch(`/api/publications/${page.id}`,{cache:'no-store'}).then(response=>response.ok?response.json():Promise.reject()).then(data=>{if(active&&!draft.current&&Array.isArray(data))setRecords(data)}).catch(()=>{})
     return()=>{active=false;window.removeEventListener('message',receive)}
   },[page])
-  return <RelatedPublicationsView {...props} records={records??undefined} open={preview.current?true:undefined} selectedId={selectedId} onSelect={preview.current?id=>{setSelectedId(id);window.parent.postMessage({type:'publication-select',id,pageId:page?.id},location.origin)}:undefined}/>
+  return <RelatedPublicationsView {...props} topicTitle={topicTitle ?? page?.title} records={records??undefined} open={preview.current?true:undefined} selectedId={selectedId} onSelect={preview.current?id=>{setSelectedId(id);window.parent.postMessage({type:'publication-select',id,pageId:page?.id},location.origin)}:undefined}/>
 }

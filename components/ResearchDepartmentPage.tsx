@@ -284,7 +284,7 @@ export default function ResearchDepartmentPage({ active, title, blocks, note, pa
                                             )
                                         }
                                         if (block.kind === 'publications') {
-                                            return <RelatedPublications key={index} title={block.title} items={block.items} anchorPrefix={block.anchorPrefix} />
+                                            return <RelatedPublications key={index} title={block.title} topicTitle={title} items={block.items} anchorPrefix={block.anchorPrefix} />
                                         }
                                         if (block.kind === 'diagnostics-services') {
                                             return (
