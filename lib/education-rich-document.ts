@@ -1,6 +1,6 @@
 import { readEducationRichText, safeEducationUrl, type EducationDocument, type EducationInline } from './education-rich-text'
 
-export type EducationRichNode = { type: 'text'; text: string } | { type: 'element'; tag: string; attrs?: { className?: string; style?: Record<string, string>; href?: string; documentId?: string; followTitle?: boolean; originalDocumentTitle?: string; sourceDocument?: boolean }; children: EducationRichNode[] }
+export type EducationRichNode = { type: 'text'; text: string } | { type: 'element'; tag: string; attrs?: { className?: string; style?: Record<string, string>; href?: string; documentId?: string; followTitle?: boolean; originalDocumentTitle?: string; sourceDocument?: boolean; image?: { src: string; alt: string; width?: string } }; children: EducationRichNode[] }
 export type EducationRichDocument = { version: 2; nodes: EducationRichNode[] }
 export const educationRichTags = new Set(['p','div','span','strong','b','em','i','u','s','strike','br','h2','h3','h4','ul','ol','li','blockquote','a','table','thead','tbody','tr','td','th','hr','sub','sup'])
 const styleKeys = new Set(['color','backgroundColor','fontSize','fontFamily','fontWeight','fontStyle','textDecoration','textAlign','lineHeight','whiteSpace','marginTop','marginBottom','marginLeft','paddingLeft','paddingRight','borderLeft','borderColor','listStyleType'])

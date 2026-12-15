@@ -37,7 +37,7 @@ export default function PublicationsAdminPage(){
     let skipped=0
     for(const value of imported){const key=publicationKey(value.text);if(skipDuplicates&&seen.has(key)){skipped++;continue}seen.add(key);const old=replace?existing.get(key):undefined;result.push({...value,id:old?.id||crypto.randomUUID(),pageId:page.id,...(old?.anchorId?{anchorId:old.anchorId}:{}),...(old?.documents?{documents:old.documents}:{})})}
     if(replace&&current.length&&!confirm(`Заменить ${current.length} публикаций страницы «${page.title}» на ${result.length}? Это пока изменит только черновик.${current.some(item=>item.anchorId&&publicationReferencedAnchors.includes(item.anchorId)&&!result.some(row=>row.id===item.id))?' Некоторые старые публикации используются в ссылках из текста страницы.':''}`))return
-    update(rows=>replace?result:[...rows,...result]);setSelectedId(result[0]?.id||'');setQuery('');setMessage(`В черновик ${replace?'перенесено':'добавлено'}: ${result.length}. Пропущено совпадений: ${skipped}. Для публикации нажмите «Сохранить страницу».`)
+    update(rows=>replace?result:[...result,...rows]);setSelectedId(result[0]?.id||'');setQuery('');setMessage(`В черновик ${replace?'перенесено':'добавлено'}: ${result.length}. Пропущено совпадений: ${skipped}. Для публикации нажмите «Сохранить страницу».`)
   }
   const [exporting,setExporting]=useState(false)
   const exportWord=async()=>{

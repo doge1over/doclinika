@@ -2,6 +2,7 @@ import { asEducationDocument, educationDocumentText, type EducationRichNode } fr
 import type { EducationDocument } from './education-rich-text'
 export type PublicationRecord = { id: string; pageId: string; text: string; richText?: string; anchorId?: string; documents?: EducationDocument[] }
 export const publicationPages = [
+  {id:'histology',path:'/gruppa-gistologii-i-patomorfologii',title:'Отдел гистологии и патоморфологии'},
   {id:'development',path:'/farmacevticheskaya-razrabotka',title:'Разработка лекарственных форм'},
   {id:'pharmacokinetics',path:'/farmakokinetika',title:'Фармакокинетика'},
   {id:'immunogenicity',path:'/immunogennost-aktivnost',title:'Иммуноактивность'},

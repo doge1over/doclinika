@@ -6,7 +6,7 @@ import EducationFileEditor from './EducationFileEditor'
 import EducationRichEditor from './EducationRichEditor'
 import { useDragAutoScroll } from '@/lib/useDragAutoScroll'
 import { matchesAdminTitle } from '@/lib/admin-content-filters'
-import { withEducationAttachments } from '@/lib/education-rich-document'
+import { asEducationDocument, educationDocumentIds, withEducationAttachments } from '@/lib/education-rich-document'
 import { safeEducationUrl } from '@/lib/education-rich-text'
 
 type Item = { id: string; [key: string]: any }
@@ -43,6 +43,12 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
   const selectedSectionFiles = selectedBlock
     ? sectionDocuments(selectedBlock.id).filter(item => item._group !== 'education-section')
     : []
+  const sectionFileOrder = new Map(
+    Array.from(educationDocumentIds(asEducationDocument(selectedBlock?.richText).nodes), (id, index) => [id, index]),
+  )
+  const orderedSectionFiles = [...selectedSectionFiles].sort((first, second) =>
+    (sectionFileOrder.get(first.id) ?? sectionFileOrder.size) - (sectionFileOrder.get(second.id) ?? sectionFileOrder.size),
+  )
   const programFiles = [ ['Programma_perepodgotovka', 'Dogovor-oferta-perepodgotovka'], ['Programma-Specialist', 'Dogovor-oferta-kurs'], ['Programma-Auditor'], ['Programma-ARRIVE'] ]
   const selectedTexts = items.filter(item => item._group === 'education-text' && (program === 'intro' ? ['education-greeting', 'education-introduction'].includes(item.id) : [ `education-hours-${program}`, `education-description-${program}` ].includes(item.id)))
   const selectedFiles = items.filter(item => item.page === 'center' && item.url && (item.programId === program || programFiles[Number(program)]?.some(key => String(item.originalUrl || item.url).includes(key))))
@@ -142,7 +148,7 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
               <label>Заголовок раздела<input value={selectedBlock.title || ''} onChange={event => change(selectedBlock.id, 'title', event.target.value)} /></label>
               {richEditor(selectedBlock, selectedSectionFiles.filter(item => safeEducationUrl(item.url)))}
               <h3>Файлы раздела</h3>
-              {selectedSectionFiles.map(item => documentEditor(item, true))}
+              {orderedSectionFiles.map(item => documentEditor(item, true))}
               <div className="actions"><button type="button" className="danger" disabled={busy} onClick={() => remove(selectedBlock)}>Удалить раздел</button></div>
             </> : <p>{titleQuery ? 'Разделы и документы не найдены. Измените поисковый запрос.' : 'Добавьте первый раздел с заголовком и текстом.'}</p>}
           </>}

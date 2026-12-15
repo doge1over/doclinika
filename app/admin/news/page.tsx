@@ -1,8 +1,22 @@
 'use client'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
+import EducationRichEditor from '@/components/EducationRichEditor'
+import { safeEducationUrl } from '@/lib/education-rich-text'
 
 interface N { id: string; date: string; title: string; excerpt: string; content: string }
+type NewsFile = { id: string; title: string; url: string }
+
+function newsFiles(html: string): NewsFile[] {
+    const body = new DOMParser().parseFromString(html, 'text/html').body
+    const files = new Map<string, NewsFile>()
+    for (const link of body.querySelectorAll<HTMLAnchorElement>('a[data-document-id]')) {
+        const id = link.dataset.documentId
+        const url = link.getAttribute('href')
+        if (id && safeEducationUrl(url)) files.set(id, { id, url, title: link.textContent?.trim() || 'Документ' })
+    }
+    return [...files.values()]
+}
 
 function groupConsecutiveImages(html: string): string {
     return html.replace(
@@ -133,6 +147,8 @@ export default function NewsAdmin() {
     const [title, setTitle] = useState('')
     const [date, setDate] = useState('')
     const [content, setContent] = useState('')
+    const [files, setFiles] = useState<NewsFile[]>([])
+    const [editorKey, setEditorKey] = useState(0)
     const [loading, setLoading] = useState(false)
     const [uploading, setUploading] = useState(false)
     const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null)
@@ -146,10 +162,8 @@ export default function NewsAdmin() {
     const [lockoutSeconds, setLockoutSeconds] = useState(0)
     const [newsLoading, setNewsLoading] = useState(false)
     const [pendingImageUrl, setPendingImageUrl] = useState<string | null>(null)
-    const contentRef = useRef<HTMLTextAreaElement>(null)
-    const fileRef = useRef<HTMLInputElement>(null)
     const formRef = useRef<HTMLDivElement>(null)
-    const cursorPosRef = useRef<number>(0)
+    const insertImage = useRef<((src: string, width: number | null) => void) | null>(null)
 
     const showToast = useCallback((message: string, type: 'success' | 'error') => { setToast({ message, type }) }, [])
     useEffect(() => {
@@ -245,25 +259,36 @@ export default function NewsAdmin() {
         }
     }
 
-    const handleInsertImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        const file = e.target.files?.[0]; if (!file) return; setUploading(true)
-        cursorPosRef.current = contentRef.current?.selectionStart || content.length
+    const uploadDocuments = async (selected: File[]) => {
+        const uploaded: NewsFile[] = []
+        setUploading(true)
+        try {
+            for (const file of selected) {
+                const url = await uploadFile(file)
+                if (!safeEducationUrl(url)) {
+                    if (uploaded.length === 0) throw new Error(`Не удалось загрузить файл «${file.name}»`)
+                    showToast(`Не удалось загрузить файл «${file.name}»`, 'error')
+                    break
+                }
+                uploaded.push({ id: crypto.randomUUID(), title: file.name, url })
+            }
+            setFiles(current => [...current, ...uploaded])
+            return uploaded
+        } finally {
+            setUploading(false)
+        }
+    }
+
+    const handleInsertImage = async (file: File) => {
+        setUploading(true)
         const url = await uploadFile(file)
         if (url) { setPendingImageUrl(url) } else showToast('Ошибка загрузки', 'error')
-        setUploading(false); if (fileRef.current) fileRef.current.value = ''
+        setUploading(false)
     }
 
     const insertImageAtCursor = (widthPx: number | null) => {
         if (!pendingImageUrl) return
-        const pos = cursorPosRef.current
-        let styleAttr: string
-        if (widthPx === null) {
-            styleAttr = 'max-width:100%;width:100%;height:auto;border-radius:8px;margin:6px 0;cursor:pointer'
-        } else {
-            styleAttr = `max-width:${widthPx}px;width:${widthPx}px;height:auto;border-radius:8px;margin:6px 4px 6px 0;cursor:pointer`
-        }
-        const imgTag = `<img src="${pendingImageUrl}" alt="" style="${styleAttr}" />`
-        setContent(content.slice(0, pos) + imgTag + content.slice(pos))
+        insertImage.current?.(pendingImageUrl, widthPx)
         setPendingImageUrl(null)
     }
 
@@ -271,40 +296,33 @@ export default function NewsAdmin() {
     const isoToRuDate = (i: string) => { const p = i.split('-'); return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : '' }
     const getTodayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` }
 
-    const resetForm = () => { setTitle(''); setContent(''); setDate(''); setEditingId(null); setShowPreview(false) }
+    const resetForm = () => {
+        setTitle(''); setContent(''); setDate(''); setEditingId(null); setShowPreview(false)
+        setFiles([]); setEditorKey(key => key + 1)
+    }
 
     const startEdit = (item: N) => {
         setEditingId(item.id); setTitle(item.title); setContent(item.content)
+        setFiles(newsFiles(item.content)); setEditorKey(key => key + 1)
         setDate(ruDateToISO(item.date)); setShowPreview(false)
         formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
 
-    // Конвертация переносов строк в HTML если текст не содержит HTML-тегов
-    const formatContent = (text: string): string => {
-        const hasHtmlBlocks = /<(p|div|br|ul|ol|li|h[1-6]|table|blockquote)\b/i.test(text)
-        if (hasHtmlBlocks) return text
-        // Простой текст — оборачиваем абзацы
-        return text
-            .split(/\n\s*\n/) // двойной перенос = новый абзац
-            .map(para => `<p>${para.replace(/\n/g, '<br>')}</p>`)
-            .join('\n')
-    }
-
     const handleSubmit = async () => {
         if (!title.trim()) { showToast('Введите заголовок новости', 'error'); return }
-        if (!content.trim()) { showToast('Введите содержание новости', 'error'); return }
+        const body = new DOMParser().parseFromString(content, 'text/html').body
+        if (!body.textContent?.trim() && !body.querySelector('img')) { showToast('Введите содержание новости', 'error'); return }
         setLoading(true); const dateValue = date ? isoToRuDate(date) : undefined
-        const formattedContent = formatContent(content)
         try {
             if (editingId) {
-                const body: { id: string; title: string; content: string; date?: string } = { id: editingId, title, content: formattedContent }
+                const body: { id: string; title: string; content: string; date?: string } = { id: editingId, title, content }
                 if (dateValue) body.date = dateValue
                 const res = await authFetch('/api/news', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
                 const data = await res.json()
                 if (data.success) { resetForm(); showToast('Новость успешно обновлена', 'success'); loadNews() }
                 else showToast(data.error || 'Ошибка сохранения', 'error')
             } else {
-                const body: { title: string; content: string; date?: string } = { title, content: formattedContent }
+                const body: { title: string; content: string; date?: string } = { title, content }
                 if (dateValue) body.date = dateValue
                 const res = await authFetch('/api/news', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
                 const data = await res.json()
@@ -401,7 +419,7 @@ export default function NewsAdmin() {
                             <h2 className="adm-card-title">{editingId ? 'Редактирование' : 'Новая публикация'}</h2>
                             <p className="adm-card-sub">{editingId ? 'Внесите изменения и сохраните' : 'Заполните поля для публикации'}</p>
                         </div>
-                        {editingId && <button onClick={resetForm} className="adm-btn-ghost">Отменить</button>}
+                        {editingId && <button onClick={resetForm} disabled={loading || uploading} className="adm-btn-ghost">Отменить</button>}
                     </div>
                     <div className="adm-card-body">
                         <div className="adm-row">
@@ -416,19 +434,23 @@ export default function NewsAdmin() {
                         </div>
 
                         <div className="adm-field">
-                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-                                <label className="adm-label" style={{ margin: 0 }}>Содержание <span style={{ color: '#ef4444' }}>*</span></label>
-                                <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-                                    {uploading && <span style={{ fontSize: '12px', color: '#F28F20', fontWeight: 500 }}>Загрузка...</span>}
+                            <EducationRichEditor key={editorKey} label="Текст новости" html={content}
+                                documents={files} availableFiles={files} disabled={loading || uploading}
+                                onChange={value => setContent(value.html)} onFiles={uploadDocuments}
+                                imageControl={insert => (
                                     <label className="adm-insert-img">
                                         Вставить фото
-                                        <input type="file" accept="image/*" ref={fileRef} onChange={handleInsertImage} hidden />
+                                        <input type="file" accept="image/*" disabled={loading || uploading} hidden onChange={event => {
+                                            const file = event.target.files?.[0]
+                                            event.target.value = ''
+                                            if (!file) return
+                                            insertImage.current = insert
+                                            void handleInsertImage(file)
+                                        }} />
                                     </label>
-                                </div>
-                            </div>
-                            <textarea ref={contentRef} placeholder="Текст новости. Двойной перенос строки = новый абзац. Поддерживается HTML." value={content} onChange={e => setContent(e.target.value)} rows={12} className="adm-textarea" />
+                                )} />
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '4px' }}>
-                                <span style={{ fontSize: '12px', color: '#9ca3af' }}>{content.length} символов</span>
+                                {uploading && <span role="status">Загрузка файла…</span>}
                                 {content && <button onClick={() => setShowPreview(!showPreview)} className="adm-preview-btn">{showPreview ? 'Скрыть предпросмотр' : 'Предпросмотр'}</button>}
                             </div>
                         </div>
@@ -438,15 +460,15 @@ export default function NewsAdmin() {
                                 <div className="adm-preview-tag">Предпросмотр</div>
                                 <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#111827', margin: '0 0 6px' }}>{title || 'Без заголовка'}</h3>
                                 <p style={{ fontSize: '12px', color: '#9ca3af', margin: '0 0 12px' }}>{date ? isoToRuDate(date) : new Date().toLocaleDateString('ru-RU')}</p>
-                                <div className="adm-preview-content" dangerouslySetInnerHTML={{ __html: groupConsecutiveImages(formatContent(content)) }} />
+                                <div className="adm-preview-content" dangerouslySetInnerHTML={{ __html: groupConsecutiveImages(content) }} />
                             </div>
                         )}
 
                         <div style={{ display: 'flex', gap: '12px', alignItems: 'center', paddingTop: '4px' }}>
-                            <button onClick={handleSubmit} disabled={loading} className="adm-btn-primary" style={loading ? { opacity: 0.7, cursor: 'wait' } : {}}>
+                            <button onClick={handleSubmit} disabled={loading || uploading} className="adm-btn-primary" style={loading ? { opacity: 0.7, cursor: 'wait' } : {}}>
                                 {loading ? (<><div className="adm-spin-sm" /> {editingId ? 'Сохранение...' : 'Публикация...'}</>) : (editingId ? 'Сохранить изменения' : 'Опубликовать')}
                             </button>
-                            {editingId && <button onClick={resetForm} className="adm-btn-secondary">Отмена</button>}
+                            {editingId && <button onClick={resetForm} disabled={loading || uploading} className="adm-btn-secondary">Отмена</button>}
                         </div>
                     </div>
                 </div>
@@ -486,10 +508,10 @@ export default function NewsAdmin() {
                                     </div>
                                 </div>
                                 <div className="adm-item-acts">
-                                    <button onClick={() => startEdit(item)} className="adm-act adm-act-edit" title="Редактировать">
+                                    <button onClick={() => startEdit(item)} disabled={loading || uploading} className="adm-act adm-act-edit" title="Редактировать">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                                     </button>
-                                    <button onClick={() => setConfirmDelete(item.id)} className="adm-act adm-act-del" title="Удалить">
+                                    <button onClick={() => setConfirmDelete(item.id)} disabled={loading || uploading} className="adm-act adm-act-del" title="Удалить">
                                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
                                     </button>
                                 </div>
@@ -540,8 +562,6 @@ const CSS = `
 .adm-input:focus{border-color:#F28F20;box-shadow:0 0 0 3px rgba(242,143,32,.1)}
 .adm-input-lg{font-size:16px;font-weight:600;padding:12px 14px}
 .adm-input-err{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.1)!important}
-.adm-textarea{padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;font-size:14px;font-family:'Menlo','Consolas',monospace;outline:none;width:100%;resize:vertical;min-height:200px;line-height:1.6;transition:border-color .2s,box-shadow .2s;background:#fafafa;color:#111827}
-.adm-textarea:focus{border-color:#F28F20;box-shadow:0 0 0 3px rgba(242,143,32,.1);background:#fff}
 .adm-insert-img{display:flex;align-items:center;gap:5px;font-size:13px;color:#F28F20;cursor:pointer;font-weight:600;transition:opacity .2s}
 .adm-insert-img:hover{opacity:.8}
 .adm-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 28px;background:#F28F20;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}

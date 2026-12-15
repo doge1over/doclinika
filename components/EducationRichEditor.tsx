@@ -1,11 +1,25 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { safeEducationUrl, type EducationInline, type EducationDocument } from '@/lib/education-rich-text'
 import { asEducationDocument, educationDocumentText, legacyEducationNodes, type EducationRichNode } from '@/lib/education-rich-document'
 import { educationNodesFromDom, educationNodesToDom } from '@/lib/education-rich-dom'
 import { publicationPasteNodes } from '@/lib/publication-paste'
 
 type Doc = EducationDocument & { title: string }
+type ImageControl = (insert: (src: string, width: number | null) => void) => ReactNode
+type EditorProps = {
+  label: string
+  value?: string
+  text?: string
+  documents: Doc[]
+  availableFiles?: Doc[]
+  inline?: boolean
+  disabled: boolean
+  onFiles?: (files: File[]) => Promise<Doc[]>
+} & (
+  | { onChange: (value: { text: string; richText: string }) => void; html?: never; imageControl?: never }
+  | { html: string; onChange: (value: { text: string; html: string }) => void; imageControl?: ImageControl }
+)
 const hoverUnderlineClass = 'hover:underline'
 const hoverUnderlineSelector = '[class~="hover:underline"]'
 const paintStyleKeys = ['color', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle'] as const
@@ -33,7 +47,8 @@ function hoverUnderlinesInRange(root: HTMLElement, range: Range) {
   return Array.from(root.querySelectorAll<HTMLElement>(hoverUnderlineSelector)).filter(element => range.intersectsNode(element))
 }
 
-export default function EducationRichEditor({ label, value, text = '', documents, availableFiles, disabled, onChange, onFiles, inline = false }: { label: string; value?: string; text?: string; documents: Doc[]; availableFiles?: Doc[]; inline?: boolean; disabled: boolean; onChange: (value: { text: string; richText: string }) => void; onFiles?: (files: File[]) => Promise<Doc[]> }) {
+export default function EducationRichEditor(props: EditorProps) {
+  const { label, value, text = '', documents, availableFiles, disabled, onFiles, inline = false, html, imageControl } = props
   const linkedDocuments = availableFiles ?? documents
   const root = useRef<HTMLDivElement>(null)
   const savedRange = useRef<Range | null>(null)
@@ -62,7 +77,7 @@ export default function EducationRichEditor({ label, value, text = '', documents
   useEffect(() => {
     const element = root.current
     if (!element) return
-    const signature = value ?? text
+    const signature = html ?? value ?? text
     if (renderedValue.current === signature) {
       element.querySelectorAll<HTMLAnchorElement>('a[data-document-id]').forEach(link => {
         const doc = linkedDocuments.find(item => item.id === link.dataset.documentId)
@@ -76,11 +91,13 @@ export default function EducationRichEditor({ label, value, text = '', documents
       })
       return
     }
-    const rich = asEducationDocument(value,text)
-    element.replaceChildren(educationNodesToDom(rich.nodes,linkedDocuments))
+    const nodes = html === undefined
+      ? asEducationDocument(value,text).nodes
+      : educationNodesFromDom(new DOMParser().parseFromString(html,'text/html').body,true)
+    element.replaceChildren(educationNodesToDom(nodes,linkedDocuments))
     renderedValue.current = signature
     savedRange.current = null
-  }, [value, text, linkedDocuments])
+  }, [value, text, html, linkedDocuments])
   const remember = () => {
     const selection = window.getSelection()
     if (selection?.rangeCount && root.current?.contains(selection.anchorNode) && root.current.contains(selection.focusNode)) {
@@ -96,12 +113,36 @@ export default function EducationRichEditor({ label, value, text = '', documents
       setUnderlineActive(document.queryCommandState('underline'))
     }
   }
-  const publish = () => {
+  const publish = (uploaded: Doc[] = []) => {
     if (!root.current) return
-    const nodes = educationNodesFromDom(root.current)
-    const richText = JSON.stringify({version:2,nodes})
-    renderedValue.current = richText
-    onChange({ text: educationDocumentText(nodes,linkedDocuments), richText })
+    const nodes = educationNodesFromDom(root.current,html !== undefined)
+    const files = [...linkedDocuments,...uploaded]
+    const text = educationDocumentText(nodes,files)
+    if (props.html !== undefined) {
+      const output = document.createElement('div')
+      output.append(educationNodesToDom(nodes,files))
+      const walker = document.createTreeWalker(output, NodeFilter.SHOW_TEXT)
+      const multiline: Text[] = []
+      while (walker.nextNode()) {
+        const node = walker.currentNode as Text
+        if (node.data.includes('\n')) multiline.push(node)
+      }
+      for (const node of multiline) {
+        const lines = node.data.split('\n')
+        const fragment = document.createDocumentFragment()
+        lines.forEach((line, index) => {
+          if (index) fragment.append(document.createElement('br'))
+          fragment.append(line)
+        })
+        node.replaceWith(fragment)
+      }
+      renderedValue.current = output.innerHTML
+      props.onChange({ text, html: output.innerHTML })
+    } else {
+      const richText = JSON.stringify({version:2,nodes})
+      renderedValue.current = richText
+      props.onChange({ text, richText })
+    }
     remember()
   }
   const toggleBold = () => {
@@ -134,7 +175,7 @@ export default function EducationRichEditor({ label, value, text = '', documents
     range.collapse(true)
     window.getSelection()?.removeAllRanges(); window.getSelection()?.addRange(range)
     savedRange.current = range.cloneRange()
-    publish()
+    publish(uploaded)
   }
   const insert = (parts: EducationInline[]) => insertNodes(legacyEducationNodes(parts))
   const openLink = () => {
@@ -313,6 +354,9 @@ export default function EducationRichEditor({ label, value, text = '', documents
         </button>
       )}
       {paintStyle && <button type="button" onMouseDown={event => event.preventDefault()} onClick={() => setPaintStyle(null)}>Отменить копирование стиля</button>}
+      {imageControl?.((src, width) => insertNodes([{
+        type: 'element', tag: 'img', attrs: { image: { src, alt: '', width: width === null ? '100%' : `${width}px` } }, children: [],
+      }]))}
     </div>
     {filePickerOpen && <div className="link-tools" style={{ flexWrap: 'wrap' }}>
       {sectionFiles.length ? <>
@@ -329,7 +373,7 @@ export default function EducationRichEditor({ label, value, text = '', documents
       <button type="button" onClick={() => setFilePickerOpen(false)}>Отмена</button>
     </div>}
     {linkOpen && <div className="link-tools" style={{flexWrap:'wrap'}} onKeyDown={event=>{if(event.key==='Enter'){event.preventDefault();applyLink()}if(event.key==='Escape')setLinkOpen(false)}}><input aria-label="Текст гиперссылки" value={linkText} onChange={event=>setLinkText(event.target.value)} placeholder="Текст, который станет ссылкой"/><input aria-label="Адрес гиперссылки" value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/><button type="button" disabled={disabled || !safeEducationUrl(url.trim())} onClick={applyLink}>Применить ссылку</button><button type="button" onClick={()=>setLinkOpen(false)}>Отмена</button></div>}
-    <div ref={root} role="textbox" aria-label={label} aria-multiline="true" contentEditable={!disabled} suppressContentEditableWarning className={inline?'editable':'editable space-y-3'} onMouseUp={remember} onKeyUp={remember} onBlur={remember} onInput={publish} onKeyDown={event => { if ((event.ctrlKey || event.metaKey) && event.code==='KeyK') { event.preventDefault(); openLink(); return } if ((event.ctrlKey || event.metaKey) && ['KeyB','KeyI','KeyU'].includes(event.code)) { event.preventDefault(); remember(); applyFormat(({KeyB:'bold',KeyI:'italic',KeyU:'underline'} as Record<string,string>)[event.code]) } }} onClick={event => { if ((event.target as Element).closest('a')) event.preventDefault() }} onDragStart={event => { if ((event.target as Element).closest('a[data-document-id]')) event.preventDefault() }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy' }} onDrop={event => {
+    <div ref={root} role="textbox" aria-label={label} aria-multiline="true" contentEditable={!disabled} suppressContentEditableWarning className={inline?'editable':'editable space-y-3'} onMouseUp={remember} onKeyUp={remember} onBlur={remember} onInput={() => publish()} onKeyDown={event => { if ((event.ctrlKey || event.metaKey) && event.code==='KeyK') { event.preventDefault(); openLink(); return } if ((event.ctrlKey || event.metaKey) && ['KeyB','KeyI','KeyU'].includes(event.code)) { event.preventDefault(); remember(); applyFormat(({KeyB:'bold',KeyI:'italic',KeyU:'underline'} as Record<string,string>)[event.code]) } }} onClick={event => { if ((event.target as Element).closest('a')) event.preventDefault() }} onDragStart={event => { if ((event.target as Element).closest('a[data-document-id]')) event.preventDefault() }} onDragOver={event => { event.preventDefault(); event.dataTransfer.dropEffect = 'copy' }} onDrop={event => {
       event.preventDefault(); if (disabled) return
       const doc = document as Document & { caretRangeFromPoint?: (x: number, y: number) => Range | null; caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null }
       const position = doc.caretPositionFromPoint?.(event.clientX, event.clientY)
@@ -344,7 +388,7 @@ export default function EducationRichEditor({ label, value, text = '', documents
       const value = event.clipboardData.getData('text/plain')
       if (inline) { insertNodes(publicationPasteNodes(value,event.clipboardData.getData('text/html'))); return }
       if (safeEducationUrl(value)) insert([{ text: savedRange.current?.toString() || value, url: value }])
-      else if(event.clipboardData.getData('text/html')) { const parsed = new DOMParser().parseFromString(event.clipboardData.getData('text/html'),'text/html'); insertNodes(educationNodesFromDom(parsed.body)) }
+      else if(event.clipboardData.getData('text/html')) { const parsed = new DOMParser().parseFromString(event.clipboardData.getData('text/html'),'text/html'); insertNodes(educationNodesFromDom(parsed.body,html !== undefined)) }
       else insert([{ text: value }])
     }} />
     {error && <p role="alert">{error}</p>}

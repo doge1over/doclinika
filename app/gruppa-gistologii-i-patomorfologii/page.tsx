@@ -74,6 +74,7 @@ export default function HistologyAndPathomorphologyPage() {
             active="histology"
             title="Отдел гистологии и патоморфологии"
             blocks={[
+                { kind: 'publications', title: 'Публикации по теме', items: [] },
                 blocks[0],
                 {
                     kind: 'external-link',
