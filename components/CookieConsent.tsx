@@ -18,7 +18,7 @@ export default function CookieConsent() {
 
     if (!visible) return null
 
-    return <aside className="fixed bottom-4 left-4 right-4 z-[100] mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl" aria-label="Настройки сторонних технологий">
+    return <aside className="cookie-consent fixed bottom-4 left-4 right-4 z-[100] mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl" aria-label="Настройки сторонних технологий">
         <p className="font-semibold text-gray-900">Сторонние функциональные технологии</p>
         <p className="mt-2 text-sm leading-relaxed text-gray-600">Сайт не использует рекламные или аналитические cookies. С вашего разрешения мы загружаем Яндекс.Карты, которые могут использовать собственные технологии хранения данных. <Link href="/politika-cookie" className="text-[#146FA8] underline">Подробнее</Link></p>
         <div className="mt-4 flex flex-wrap gap-3">

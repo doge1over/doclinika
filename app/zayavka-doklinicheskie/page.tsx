@@ -199,28 +199,28 @@ export default function ZayavkaDKI() {
                             <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#F28F20]">Информация о Спонсоре исследования</h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div className="md:col-span-2">
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Название организации *</label>
-                                    <input type="text" name="organizationName" value={formData.organizationName} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="organizationName" className="block text-sm font-medium text-gray-700 mb-1">Название организации *</label>
+                                    <input id="organizationName" type="text" name="organizationName" value={formData.organizationName} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Адрес организации *</label>
-                                    <input type="text" name="organizationAddress" value={formData.organizationAddress} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="organizationAddress" className="block text-sm font-medium text-gray-700 mb-1">Адрес организации *</label>
+                                    <input id="organizationAddress" type="text" name="organizationAddress" value={formData.organizationAddress} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">ФИО контактного лица *</label>
-                                    <input type="text" name="contactPerson" value={formData.contactPerson} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="contactPerson" className="block text-sm font-medium text-gray-700 mb-1">ФИО контактного лица *</label>
+                                    <input id="contactPerson" type="text" name="contactPerson" value={formData.contactPerson} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Электронная почта *</label>
-                                    <input type="email" name="contactEmail" value={formData.contactEmail} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="contactEmail" className="block text-sm font-medium text-gray-700 mb-1">Электронная почта *</label>
+                                    <input id="contactEmail" type="email" name="contactEmail" value={formData.contactEmail} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Телефон *</label>
-                                    <input type="tel" name="contactPhone" value={formData.contactPhone} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="contactPhone" className="block text-sm font-medium text-gray-700 mb-1">Телефон *</label>
+                                    <input id="contactPhone" type="tel" name="contactPhone" value={formData.contactPhone} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Дата оформления заявки</label>
-                                    <input type="date" name="applicationDate" value={formData.applicationDate} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="applicationDate" className="block text-sm font-medium text-gray-700 mb-1">Дата оформления заявки</label>
+                                    <input id="applicationDate" type="date" name="applicationDate" value={formData.applicationDate} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                             </div>
                         </section>
@@ -229,18 +229,18 @@ export default function ZayavkaDKI() {
                             <h2 className="text-xl font-bold text-gray-900 mb-4 pb-2 border-b-2 border-[#F28F20]">Цель исследования</h2>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Опишите цель исследования</label>
-                                    <textarea name="researchGoal" value={formData.researchGoal} onChange={handleInputChange} rows={3} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" placeholder="Заполните в произвольной форме или выберите тип ниже"></textarea>
+                                    <label htmlFor="researchGoal" className="block text-sm font-medium text-gray-700 mb-1">Опишите цель исследования</label>
+                                    <textarea id="researchGoal" name="researchGoal" value={formData.researchGoal} onChange={handleInputChange} rows={3} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" placeholder="Заполните в произвольной форме или выберите тип ниже"></textarea>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">Планируемое исследование</label>
-                                    <div className="flex flex-wrap gap-4">
+                                    <p id="researchType-label" className="block text-sm font-medium text-gray-700 mb-2">Планируемое исследование</p>
+                                    <div role="radiogroup" aria-labelledby="researchType-label" className="flex flex-wrap gap-4">
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="researchType" value="regulatory" checked={formData.researchType === 'regulatory'} onChange={handleInputChange} onFocus={(e) => e.target.blur()} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
+                                            <input type="radio" name="researchType" value="regulatory" checked={formData.researchType === 'regulatory'} onChange={handleInputChange} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
                                             <span className="text-gray-700">Регуляторное</span>
                                         </label>
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="researchType" value="exploratory" checked={formData.researchType === 'exploratory'} onChange={handleInputChange} onFocus={(e) => e.target.blur()} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
+                                            <input type="radio" name="researchType" value="exploratory" checked={formData.researchType === 'exploratory'} onChange={handleInputChange} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
                                             <span className="text-gray-700">Поисковое</span>
                                         </label>
                                     </div>
@@ -352,24 +352,24 @@ export default function ZayavkaDKI() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Пожелания по экспериментальной модели, дизайну исследования</label>
-                                    <textarea name="experimentalModelWishes" value={formData.experimentalModelWishes} onChange={handleInputChange} rows={3} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition"></textarea>
+                                    <label htmlFor="experimentalModelWishes" className="block text-sm font-medium text-gray-700 mb-1">Пожелания по экспериментальной модели, дизайну исследования</label>
+                                    <textarea id="experimentalModelWishes" name="experimentalModelWishes" value={formData.experimentalModelWishes} onChange={handleInputChange} rows={3} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition"></textarea>
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Индивидуальные пожелания (характеристика и количество тест-систем, методы оценки, сроки исследования, др.)</label>
-                                    <textarea name="individualWishes" value={formData.individualWishes} onChange={handleInputChange} rows={3} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition"></textarea>
+                                    <label htmlFor="individualWishes" className="block text-sm font-medium text-gray-700 mb-1">Индивидуальные пожелания (характеристика и количество тест-систем, методы оценки, сроки исследования, др.)</label>
+                                    <textarea id="individualWishes" name="individualWishes" value={formData.individualWishes} onChange={handleInputChange} rows={3} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition"></textarea>
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">Имеется ли у Вас информация о том, что аналогичные исследования уже проводились?</label>
-                                    <div className="flex gap-4">
+                                    <p id="previousStudiesExist-label" className="block text-sm font-medium text-gray-700 mb-2">Имеется ли у Вас информация о том, что аналогичные исследования уже проводились?</p>
+                                    <div role="radiogroup" aria-labelledby="previousStudiesExist-label" className="flex flex-wrap gap-4">
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="previousStudiesExist" value="yes" checked={formData.previousStudiesExist === 'yes'} onChange={handleInputChange} onFocus={(e) => e.target.blur()} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
+                                            <input type="radio" name="previousStudiesExist" value="yes" checked={formData.previousStudiesExist === 'yes'} onChange={handleInputChange} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
                                             <span className="text-gray-700">Да</span>
                                         </label>
                                         <label className="flex items-center gap-2 cursor-pointer">
-                                            <input type="radio" name="previousStudiesExist" value="no" checked={formData.previousStudiesExist === 'no'} onChange={handleInputChange} onFocus={(e) => e.target.blur()} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
+                                            <input type="radio" name="previousStudiesExist" value="no" checked={formData.previousStudiesExist === 'no'} onChange={handleInputChange} className="w-4 h-4 text-[#F28F20] focus:ring-[#F28F20] focus:ring-offset-0" />
                                             <span className="text-gray-700">Нет</span>
                                         </label>
                                     </div>
@@ -382,8 +382,8 @@ export default function ZayavkaDKI() {
 
                             <div className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">Степень инновативности исследуемого препарата *</label>
-                                    <select name="drugInnovativeness" value={formData.drugInnovativeness} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition">
+                                    <label htmlFor="drugInnovativeness" className="block text-sm font-medium text-gray-700 mb-2">Степень инновативности исследуемого препарата *</label>
+                                    <select id="drugInnovativeness" name="drugInnovativeness" value={formData.drugInnovativeness} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition">
                                         <option value="">Выберите из списка...</option>
                                         <option value="reference">Референтный лекарственный препарат</option>
                                         <option value="original">Оригинальный лекарственный препарат</option>
@@ -405,47 +405,47 @@ export default function ZayavkaDKI() {
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-1">Международное непатентованное наименование (МНН)</label>
-                                        <input type="text" name="innName" value={formData.innName} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                        <label htmlFor="innName" className="block text-sm font-medium text-gray-700 mb-1">Международное непатентованное наименование (МНН)</label>
+                                        <input id="innName" type="text" name="innName" value={formData.innName} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-1">Торговое наименование</label>
-                                        <input type="text" name="tradeName" value={formData.tradeName} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                        <label htmlFor="tradeName" className="block text-sm font-medium text-gray-700 mb-1">Торговое наименование</label>
+                                        <input id="tradeName" type="text" name="tradeName" value={formData.tradeName} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-1">Действующее вещество(а)</label>
-                                        <input type="text" name="activeSubstance" value={formData.activeSubstance} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                        <label htmlFor="activeSubstance" className="block text-sm font-medium text-gray-700 mb-1">Действующее вещество(а)</label>
+                                        <input id="activeSubstance" type="text" name="activeSubstance" value={formData.activeSubstance} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-1">Лекарственная форма(ы)</label>
-                                        <input type="text" name="dosageForm" value={formData.dosageForm} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                        <label htmlFor="dosageForm" className="block text-sm font-medium text-gray-700 mb-1">Лекарственная форма(ы)</label>
+                                        <input id="dosageForm" type="text" name="dosageForm" value={formData.dosageForm} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Химическая группа, химическая структура, формула(ы)</label>
-                                    <textarea name="chemicalStructure" value={formData.chemicalStructure} onChange={handleInputChange} rows={2} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition"></textarea>
+                                    <label htmlFor="chemicalStructure" className="block text-sm font-medium text-gray-700 mb-1">Химическая группа, химическая структура, формула(ы)</label>
+                                    <textarea id="chemicalStructure" name="chemicalStructure" value={formData.chemicalStructure} onChange={handleInputChange} rows={2} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition"></textarea>
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Состав готовой лекарственной формы</label>
-                                    <textarea name="composition" value={formData.composition} onChange={handleInputChange} rows={2} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition"></textarea>
+                                    <label htmlFor="composition" className="block text-sm font-medium text-gray-700 mb-1">Состав готовой лекарственной формы</label>
+                                    <textarea id="composition" name="composition" value={formData.composition} onChange={handleInputChange} rows={2} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition"></textarea>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-1">Фармакологическая группа</label>
-                                        <input type="text" name="pharmacologicalGroup" value={formData.pharmacologicalGroup} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                        <label htmlFor="pharmacologicalGroup" className="block text-sm font-medium text-gray-700 mb-1">Фармакологическая группа</label>
+                                        <input id="pharmacologicalGroup" type="text" name="pharmacologicalGroup" value={formData.pharmacologicalGroup} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 mb-1">Условия хранения</label>
-                                        <input type="text" name="storageConditions" value={formData.storageConditions} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                        <label htmlFor="storageConditions" className="block text-sm font-medium text-gray-700 mb-1">Условия хранения</label>
+                                        <input id="storageConditions" type="text" name="storageConditions" value={formData.storageConditions} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Показания к применению</label>
-                                    <textarea name="indications" value={formData.indications} onChange={handleInputChange} rows={2} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition"></textarea>
+                                    <label htmlFor="indications" className="block text-sm font-medium text-gray-700 mb-1">Показания к применению</label>
+                                    <textarea id="indications" name="indications" value={formData.indications} onChange={handleInputChange} rows={2} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition"></textarea>
                                 </div>
                             </div>
                         </section>

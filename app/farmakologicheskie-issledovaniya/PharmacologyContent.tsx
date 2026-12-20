@@ -67,36 +67,39 @@ export default function PharmacologyContent() {
                 </div>
             </div>
 
-            {/* Hero */}
-            <section className="pt-8 sm:pt-12 pb-2 text-center">
-                <div className="max-w-4xl mx-auto px-4">
-                    <Link href="/doklinicheskie-issledovaniya" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-500 hover:text-[#F28F20] hover:border-[#F28F20]/40 transition-all mb-6">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-                        К доклиническим исследованиям
-                    </Link>
-                    <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight leading-tight">Фармакологические исследования</h1>
-                    <p className="mt-4 text-gray-500 text-base sm:text-lg max-w-xl mx-auto">Изучение фармакологической активности и безопасности лекарственных средств</p>
-                </div>
-            </section>
-
-            <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-                <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-                    {items.map((item, index) => (
-                        <ResearchServiceCard key={item} title={item} description={descriptions[index]} icon={icons[index]} color={colors[index % colors.length]} href={links[index]} />
-                    ))}
-                </div>
-            </section>
-            {/* CTA */}
-            <section className="max-w-3xl mx-auto px-4 pb-16 sm:pb-24">
-                <div className="bg-gradient-to-r from-[#F28F20]/10 to-[#14B7E0]/10 rounded-xl p-6 text-center">
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Готовы начать исследование?</h3>
-                    <p className="text-sm text-gray-600 mb-4">Оставьте заявку и наши специалисты свяжутся с вами</p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                        <Link href="/zayavka-doklinicheskie" className="px-6 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на доклинические исследования</Link>
-                        <Link href="/zayavka-nir" className="px-6 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на фармразработку</Link>
+            <main>
+                {/* Hero */}
+                <section className="pt-8 sm:pt-12 pb-2 text-center">
+                    <div className="max-w-4xl mx-auto px-4">
+                        <Link href="/doklinicheskie-issledovaniya" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-500 hover:text-[#F28F20] hover:border-[#F28F20]/40 transition-all mb-6">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                            К доклиническим исследованиям
+                        </Link>
+                        <h1 className="text-3xl sm:text-5xl font-bold text-gray-900 tracking-tight leading-tight">Фармакологические исследования</h1>
+                        <p className="mt-4 text-gray-500 text-base sm:text-lg max-w-xl mx-auto">Изучение фармакологической активности и безопасности лекарственных средств</p>
                     </div>
-                </div>
-            </section>
+                </section>
+
+                <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+                    <div className="mx-auto grid max-w-4xl grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                        {items.map((item, index) => (
+                            <ResearchServiceCard key={item} title={item} description={descriptions[index]} icon={icons[index]} color={colors[index % colors.length]} href={links[index]} />
+                        ))}
+                    </div>
+                </section>
+                {/* CTA */}
+                <section className="max-w-3xl mx-auto px-4 pb-16 sm:pb-24">
+                    <div className="bg-gradient-to-r from-[#F28F20]/10 to-[#14B7E0]/10 rounded-xl p-6 text-center">
+                        <h3 className="text-lg font-bold text-gray-900 mb-2">Готовы начать исследование?</h3>
+                        <p className="text-sm text-gray-600 mb-4">Оставьте заявку и наши специалисты свяжутся с вами</p>
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                            <Link href="/zayavka-doklinicheskie" className="px-6 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на доклинические исследования</Link>
+                            <Link href="/zayavka-nir" className="px-6 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на фармразработку</Link>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
 
             {/* Footer — как на других страницах */}
             <SiteFooter lang={lang} />

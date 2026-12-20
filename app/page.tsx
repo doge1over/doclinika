@@ -51,7 +51,7 @@ export default function Home() {
                 
             </header>
 
-            <section className="relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #F28F20 0%, #F28F20 40%, #5BC0C4 70%, #14B7E0 100%)' }}>
+            <section aria-labelledby="home-heading" className="relative overflow-hidden" style={{ background: 'linear-gradient(to bottom right, #F28F20 0%, #F28F20 40%, #5BC0C4 70%, #14B7E0 100%)' }}>
                 <div className="absolute inset-0 opacity-20">
                     <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                         <defs><pattern id="hero-pattern" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="20" fill="none" stroke="white" strokeWidth="1"/><circle cx="75" cy="75" r="20" fill="none" stroke="white" strokeWidth="1"/><path d="M0 50 Q25 25 50 50 T100 50" fill="none" stroke="white" strokeWidth="1"/></pattern></defs>
@@ -61,7 +61,7 @@ export default function Home() {
                 <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 md:py-24">
                     <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-white text-center md:text-left">
-                            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 leading-tight drop-shadow-lg">{t.heroTitle}</h1>
+                            <h1 id="home-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-6 leading-tight drop-shadow-lg">{t.heroTitle}</h1>
                             <p className="text-sm sm:text-base md:text-lg text-white/90 mb-6 sm:mb-8 leading-relaxed">{t.heroDescription}</p>
                             <div className="flex flex-wrap gap-3 sm:gap-4 justify-center md:justify-start">
                                 <Link href="/o-nas" className="px-6 py-3 sm:px-8 sm:py-4 bg-white text-[#F28F20] rounded-full font-semibold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg text-sm sm:text-base text-center">{t.aboutButton}</Link>

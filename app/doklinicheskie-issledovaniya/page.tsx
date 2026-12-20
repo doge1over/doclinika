@@ -125,11 +125,11 @@ function MindMapMobile() {
                                         />
                                     </div>
                                     {item.href ? (
-                                        <Link href={item.href} className="py-2 text-[15px] text-gray-700 hover:text-[#03A9F4] leading-snug transition-colors">
+                                        <Link href={item.href} className="py-2 text-[0.9375rem] text-gray-700 hover:text-[#03A9F4] leading-snug transition-colors">
                                             {item.title}
                                         </Link>
                                     ) : (
-                                        <div className="py-2 text-[15px] text-gray-700 leading-snug">{item.title}</div>
+                                        <div className="py-2 text-[0.9375rem] text-gray-700 leading-snug">{item.title}</div>
                                     )}
                                 </div>
                             )
@@ -360,64 +360,67 @@ export default function DoklinicheskieIssledovaniya() {
                 </div>
             </div>
 
-            {/* Hero */}
-            <section className="pt-8 sm:pt-12 pb-2 text-center">
-                <div className="max-w-4xl mx-auto px-4">
-                    <Link href="/" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-500 hover:text-[#F28F20] hover:border-[#F28F20]/40 transition-all mb-6">
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-                        На главную
-                    </Link>
-                    <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight leading-tight">Доклинические исследования</h1>
-                    <p className="mt-4 text-gray-500 text-base sm:text-lg max-w-xl mx-auto">Полный цикл исследований лекарственных средств — от токсикологии до фармакокинетики</p>
-                </div>
-            </section>
-
-            {/* Основные направления */}
-            <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-                    <Link href="/farmakologicheskie-issledovaniya" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#F28F20]">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#F28F20] to-[#e07d10] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                        <svg className="w-12 h-12 text-[#F28F20] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                        </svg>
-                        <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#F28F20] transition-colors">Фармакологические исследования</h2>
-                        <p className="text-sm text-gray-600 leading-relaxed">Изучение специфической активности, фармакодинамики, дозозависимых эффектов и безопасности лекарственных средств.</p>
-                        <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F28F20]">Подробнее <span aria-hidden="true">→</span></span>
-                    </Link>
-
-                    <Link href="/toksikologiya" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#14B7E0]">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#14B7E0] to-[#0ea5cc] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                        <svg className="w-12 h-12 text-[#14B7E0] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                        </svg>
-                        <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#14B7E0] transition-colors">Токсикология</h2>
-                        <p className="text-sm text-gray-600 leading-relaxed">Исследования острой, субхронической и хронической токсичности, генотоксичности и фармакологической безопасности.</p>
-                        <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#14B7E0]">Подробнее <span aria-hidden="true">→</span></span>
-                    </Link>
-
-                    <Link href="/farmakokinetika" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#146FA8]">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#146FA8] to-[#0d5a8a] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-                        <svg className="w-12 h-12 text-[#146FA8] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
-                        <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#146FA8] transition-colors">Фармакокинетика</h2>
-                        <p className="text-sm text-gray-600 leading-relaxed">ADME-исследования, оценка биодоступности, распределения, метаболизма и выведения лекарственных средств.</p>
-                        <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#146FA8]">Подробнее <span aria-hidden="true">→</span></span>
-                    </Link>
-                </div>
-            </section>
-
-            {/* CTA */}
-            <section className="max-w-3xl mx-auto px-4 pb-16 sm:pb-24">
-                <div className="bg-gradient-to-r from-[#F28F20]/10 to-[#14B7E0]/10 rounded-xl p-6 text-center">
-                    <h3 className="text-lg font-bold text-gray-900 mb-2">Готовы начать исследование?</h3>
-                    <p className="text-sm text-gray-600 mb-4">Оставьте заявку и наши специалисты свяжутся с вами</p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                        <Link href="/zayavka-doklinicheskie" className="px-6 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на доклинические исследования</Link>
-                        <Link href="/zayavka-nir" className="px-6 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на фармразработку</Link>
+            <main>
+                {/* Hero */}
+                <section className="pt-8 sm:pt-12 pb-2 text-center">
+                    <div className="max-w-4xl mx-auto px-4">
+                        <Link href="/" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm text-gray-500 hover:text-[#F28F20] hover:border-[#F28F20]/40 transition-all mb-6">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                            На главную
+                        </Link>
+                        <h1 className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight leading-tight">Доклинические исследования</h1>
+                        <p className="mt-4 text-gray-500 text-base sm:text-lg max-w-xl mx-auto">Полный цикл исследований лекарственных средств — от токсикологии до фармакокинетики</p>
                     </div>
-                </div>
-            </section>
+                </section>
+
+                {/* Основные направления */}
+                <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                        <Link href="/farmakologicheskie-issledovaniya" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#F28F20]">
+                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#F28F20] to-[#e07d10] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                            <svg className="w-12 h-12 text-[#F28F20] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                            </svg>
+                            <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#F28F20] transition-colors">Фармакологические исследования</h2>
+                            <p className="text-sm text-gray-600 leading-relaxed">Изучение специфической активности, фармакодинамики, дозозависимых эффектов и безопасности лекарственных средств.</p>
+                            <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F28F20]">Подробнее <span aria-hidden="true">→</span></span>
+                        </Link>
+
+                        <Link href="/toksikologiya" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#14B7E0]">
+                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#14B7E0] to-[#0ea5cc] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                            <svg className="w-12 h-12 text-[#14B7E0] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                            <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#14B7E0] transition-colors">Токсикология</h2>
+                            <p className="text-sm text-gray-600 leading-relaxed">Исследования острой, субхронической и хронической токсичности, генотоксичности и фармакологической безопасности.</p>
+                            <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#14B7E0]">Подробнее <span aria-hidden="true">→</span></span>
+                        </Link>
+
+                        <Link href="/farmakokinetika" className="group relative min-h-64 bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden flex flex-col border border-gray-100 hover:border-[#146FA8]">
+                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#146FA8] to-[#0d5a8a] transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                            <svg className="w-12 h-12 text-[#146FA8] mb-5 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                            <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-[#146FA8] transition-colors">Фармакокинетика</h2>
+                            <p className="text-sm text-gray-600 leading-relaxed">ADME-исследования, оценка биодоступности, распределения, метаболизма и выведения лекарственных средств.</p>
+                            <span className="mt-auto pt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#146FA8]">Подробнее <span aria-hidden="true">→</span></span>
+                        </Link>
+                    </div>
+                </section>
+
+                {/* CTA */}
+                <section className="max-w-3xl mx-auto px-4 pb-16 sm:pb-24">
+                    <div className="bg-gradient-to-r from-[#F28F20]/10 to-[#14B7E0]/10 rounded-xl p-6 text-center">
+                        <h3 className="text-lg font-bold text-gray-900 mb-2">Готовы начать исследование?</h3>
+                        <p className="text-sm text-gray-600 mb-4">Оставьте заявку и наши специалисты свяжутся с вами</p>
+                        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                            <Link href="/zayavka-doklinicheskie" className="px-6 py-3 bg-[#F28F20] hover:bg-[#e07d10] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на доклинические исследования</Link>
+                            <Link href="/zayavka-nir" className="px-6 py-3 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white font-medium rounded-lg transition-all shadow-md hover:shadow-lg text-sm">Заявка на фармразработку</Link>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
 
             {/* Footer — как на других страницах */}
             <SiteFooter lang={lang} />
