@@ -1,5 +1,6 @@
 import { asEducationDocument, educationDocumentIds, educationDocumentText, readEducationDocument, withEducationAttachments, type EducationRichNode } from './education-rich-document'
 import { readEducationRichText } from './education-rich-text'
+import { educationPriceGroup } from './education-prices'
 type Item = { id: string; [key: string]: any }
 export function normalizeEducationRecords(stored: Item[], defaults: Item[]): Item[] {
   const hasSettings = stored.some(item => item.id === 'education-settings')
@@ -9,7 +10,7 @@ export function normalizeEducationRecords(stored: Item[], defaults: Item[]): Ite
   })
   if (!hasSettings) {
     for (const item of defaults) if ((item._group === 'education-section' || item._group === 'education-text' || item._group === 'education-settings') && !result.some(value => value.id === item.id)) result.push({ ...item })
-    const unattached = result.filter(item => item.url && !item.originalUrl && !item.parentId && item.programId === undefined)
+    const unattached = result.filter(item => item._group !== educationPriceGroup && item.url && !item.originalUrl && !item.parentId && item.programId === undefined)
     if (unattached.length) {
       const id = 'education-legacy-materials'
       result.push({ id, _group:'education-section', page:'organization', title:'Учебные материалы', text:'' })

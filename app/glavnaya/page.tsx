@@ -7,7 +7,7 @@ import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
 import { EnableAccessibilityButton } from '@/components/AccessibilityBar'
-import { EducationContentProvider, EducationDocumentLink, EducationText } from '@/components/EducationContentBridge'
+import { EducationContentProvider, EducationDocumentLink, EducationProgramPrices, EducationText } from '@/components/EducationContentBridge'
 
 const menuItems = [
     { href: '/o-nas', title: 'О нас' },
@@ -239,6 +239,7 @@ export default function Glavnaya() {
                                         Контакты
                                     </Link>
                                 </div>
+                                <EducationProgramPrices />
 
                                 <div className="border-t border-gray-200 pt-6">
                                     <EnableAccessibilityButton />

@@ -2,7 +2,8 @@
 import { Children, isValidElement, createContext, useContext, useEffect, useRef, useState, type ReactNode, type AnchorHTMLAttributes } from 'react'
 import EducationRichContent from './EducationRichContent'
 import { withEducationAttachments } from '@/lib/education-rich-document'
-type Entry = { id: string; title: string; url?: string; originalUrl?: string; page?: string; _group?: string; parentId?: string; text?: string; originalText?: string; richText?: string; inlineOnly?: boolean }
+import { educationPriceBorderColor, educationPriceGroup, educationPriceText, isEducationPriceCard } from '@/lib/education-prices'
+type Entry = { id: string; title: string; url?: string; originalUrl?: string; page?: string; _group?: string; parentId?: string; text?: string; originalText?: string; richText?: string; inlineOnly?: boolean; price?: string; color?: string }
 type EducationPage = 'center' | 'organization'
 const EducationContext = createContext<{ items: Entry[] | null; page: EducationPage }>({ items: null, page: 'center' })
 function safeDocumentUrl(value?: string) { return value && /^(https?:\/\/|\/(?!\/))/.test(value) ? value : undefined }
@@ -88,9 +89,33 @@ export function EducationOrganizationSections({ children }: { children: ReactNod
   const sections = items.filter(item => item._group === 'education-section')
   return <>{sections.map(item => <div key={item.id}>{original.get(item.id) || <EducationSection originalId={item.id} title={item.title} />}</div>)}</>
 }
+
+export function EducationProgramPrices() {
+  const { items } = useContext(EducationContext)
+  const cards = items?.filter((item): item is Entry & { price: string; url: string } => item._group === educationPriceGroup && isEducationPriceCard(item))
+  if (!cards?.length) return null
+
+  return <ul className="grid gap-4" aria-label="Программы с указанием стоимости">
+    {cards.map(card => {
+      const borderColor = educationPriceBorderColor(card.color)
+      return <li key={card.id} data-education-section={card.id}>
+        <a href={card.url} target="_blank" rel="noopener noreferrer" style={{ borderColor }} className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border-2 bg-white p-4 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#146FA8] sm:rounded-3xl sm:p-6">
+          <span aria-hidden="true" style={{ backgroundColor: borderColor }} className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 transition-transform group-hover:scale-x-100" />
+          <svg role="img" aria-label="Рубли" style={{ color: borderColor }} className="h-8 w-8 shrink-0 transition-transform group-hover:scale-110 sm:h-10 sm:w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.75} strokeLinecap="round" strokeLinejoin="round"><path d="M9 20V4h5a4 4 0 0 1 0 8H6m0 4h11" /></svg>
+          <span className="min-w-0 flex-1 break-words">
+            <span className="block font-bold text-gray-900">{card.title.trim()}</span>
+            <span className="mt-1 block text-xl leading-tight font-bold tracking-tight text-black tabular-nums sm:text-2xl">{educationPriceText(card.price)}</span>
+          </span>
+          <svg aria-hidden="true" style={{ color: borderColor }} className="size-6 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round"><path d="M6 18 18 6M8 6h10v10" /></svg>
+        </a>
+      </li>
+    })}
+  </ul>
+}
+
 export default function EducationContentBridge() {
   const { items, page } = useContext(EducationContext)
-  const added = items?.filter(item => !item.originalUrl && !item.parentId && (item.page || 'center') === page && safeDocumentUrl(item.url)) || []
+  const added = items?.filter(item => item._group !== educationPriceGroup && !item.originalUrl && !item.parentId && (item.page || 'center') === page && safeDocumentUrl(item.url)) || []
   if (!added.length) return null
   return <section className="mt-6 space-y-3" aria-label="Учебные материалы">
     <h2 className="text-xl font-bold text-gray-900">Дополнительные материалы</h2>

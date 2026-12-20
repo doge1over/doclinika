@@ -8,18 +8,20 @@ import { useDragAutoScroll } from '@/lib/useDragAutoScroll'
 import { matchesAdminTitle } from '@/lib/admin-content-filters'
 import { asEducationDocument, educationDocumentIds, withEducationAttachments } from '@/lib/education-rich-document'
 import { safeEducationUrl } from '@/lib/education-rich-text'
+import { educationPriceGroup, isEducationPriceCard } from '@/lib/education-prices'
 
 type Item = { id: string; [key: string]: any }
 const validUrl = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|\/(?!\/))/.test(value)
 export default function EducationEditor({ items, setItems }: { items: Item[]; setItems: Dispatch<SetStateAction<Item[]>> }) {
-  const [tab, setTab] = useState<'organization' | 'center'>('organization')
+  const [tab, setTab] = useState<'organization' | 'center' | 'prices'>('organization')
   const [editing, setEditing] = useState<string | null>(null)
+  const [priceSelection, setPriceSelection] = useState<string | null>(null)
   const [program, setProgram] = useState('intro')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [titleQuery, setTitleQuery] = useState('')
   const [previewOpen, setPreviewOpen] = useState(false)
-  const availableFiles = useMemo(() => items.filter(item => safeEducationUrl(item.url)).map(item => ({
+  const availableFiles = useMemo(() => items.filter(item => item._group !== educationPriceGroup && safeEducationUrl(item.url)).map(item => ({
     id: item.id,
     title: String(item.title || 'Документ'),
     url: item.url as string,
@@ -37,6 +39,8 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
   }, [previewOpen])
   const editPanel = useDragAutoScroll()
   const blocks = items.filter(item => item._group === 'education-section')
+  const priceCards = items.filter(item => item._group === educationPriceGroup)
+  const selectedPrice = priceCards.find(item => item.id === priceSelection) || priceCards[0]
   const sectionDocuments = (id: string) => items.filter(item => item.parentId === id || (Array.isArray(item.sectionIds) && item.sectionIds.includes(id)))
   const matchingBlocks = blocks.filter(block => matchesAdminTitle(block, titleQuery) || sectionDocuments(block.id).some(doc => matchesAdminTitle(doc, titleQuery)))
   const selectedBlock = matchingBlocks.find(item => item.id === editing) || matchingBlocks[0]
@@ -54,9 +58,15 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
   const selectedFiles = items.filter(item => item.page === 'center' && item.url && (item.programId === program || programFiles[Number(program)]?.some(key => String(item.originalUrl || item.url).includes(key))))
   const selectDesign = useCallback((selection: { id?: string; program?: string }) => {
     setTitleQuery('')
-    if (selection.id) setEditing(selection.id)
-    if (selection.program !== undefined) setProgram(selection.program)
-  }, [])
+    if (items.some(item => item.id === selection.id && item._group === educationPriceGroup)) {
+      setTab('prices')
+      setPriceSelection(selection.id ?? null)
+    } else if (selection.id) setEditing(selection.id)
+    if (selection.program !== undefined) {
+      setTab('center')
+      setProgram(selection.program)
+    }
+  }, [items])
   const change = (id: string, field: string, value: unknown) => setItems(current => current.map(item => item.id === id ? { ...item, [field]: value } : item))
   const richEditor = (item: Item, documents: Item[]) => <EducationRichEditor key={item.id} inline={item._group==='education-text'} label={item._group === 'education-section' ? 'Текст раздела' : item.title} value={item._group==='education-section'?JSON.stringify(withEducationAttachments(item.richText,item.text || '',documents.filter(doc=>!doc.originalUrl))):item.richText} text={item.text || ''} documents={documents.map(doc => ({ id: doc.id, title: String(doc.title || 'Документ'), url: doc.url }))} availableFiles={availableFiles} disabled={busy} onChange={value => setItems(current => current.map(record => record.id === item.id ? { ...record, ...value } : record))} onFiles={files => uploadInline(files, item)} />
   const uploadInline = async (files: File[], owner: Item) => {
@@ -87,8 +97,13 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
     setItems(current => [...current, { id, _group: 'education-section', page: 'organization', title: 'Новый раздел', text: '' }])
     setEditing(id)
   }
+  const addPrice = () => {
+    const id = crypto.randomUUID()
+    setItems(current => [...current, { id, _group: educationPriceGroup, page: 'center', title: '', price: '', url: '' }])
+    setPriceSelection(id)
+  }
   const remove = (item: Item) => {
-    if (!confirm(`Удалить «${item.title || 'Новый файл'}»? Изменение будет опубликовано после сохранения.`)) return
+    if (!confirm(`Удалить «${item.title || (item._group === educationPriceGroup ? 'Новая карточка' : 'Новый файл')}»? Изменение будет опубликовано после сохранения.`)) return
     setItems(current => current.flatMap(value => {
       if (value.id === item.id) return []
       if (item._group !== 'education-section' || (value.parentId !== item.id && !value.sectionIds?.includes(item.id))) return [value]
@@ -109,6 +124,7 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
     finally { setBusy(false) }
   }
   const save = async () => {
+    if (priceCards.some(item => !isEducationPriceCard(item))) return setMessage('Укажите название, стоимость и файл или корректную ссылку для каждой карточки стоимости.')
     if (items.some(item => item._group !== 'education-settings' && !String(item.title || '').trim())) return setMessage('Укажите заголовки разделов и названия файлов.')
     if (items.some(item => !['education-settings', 'education-section', 'education-text'].includes(item._group) && !validUrl(item.url))) return setMessage('Загрузите файл или укажите корректную ссылку у каждого документа.')
     setBusy(true)
@@ -120,20 +136,27 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Ошибка сохранения') }
     finally { setBusy(false) }
   }
-  const documentEditor = (item: Item, removable: boolean) => <EducationFileEditor key={item.id} item={item} busy={busy} onChange={(field, value) => change(item.id, field, value)} onUpload={file => { void upload(item.id, file) }} onRemove={removable ? () => remove(item) : undefined} />
+  const documentEditor = (item: Item, removable: boolean) => <EducationFileEditor key={item.id} item={item} priceCard={item._group === educationPriceGroup} busy={busy} onChange={(field, value) => change(item.id, field, value)} onUpload={file => { void upload(item.id, file) }} onRemove={removable ? () => remove(item) : undefined} />
+  const selectedPreviewId = tab === 'organization' ? selectedBlock?.id : tab === 'prices'
+    ? (selectedPrice && isEducationPriceCard(selectedPrice) ? selectedPrice : priceCards.find(isEducationPriceCard))?.id
+    : undefined
   return <div className="education-editor">
-    <header><div><h1>Учебный центр</h1><p>Редактирование двух страниц учебного центра</p></div><div className="header-actions"><button type="button" disabled={!items.length} onClick={() => setPreviewOpen(true)}>Предпросмотр</button><button type="button" className="primary" disabled={busy || !items.length} onClick={save}>Сохранить всё</button></div></header>
-    <nav aria-label="Страницы учебного центра"><button type="button" className={tab === 'organization' ? 'active' : ''} onClick={() => setTab('organization')}>Сведения об образовательной организации</button><button type="button" className={tab === 'center' ? 'active' : ''} onClick={() => setTab('center')}>Программы для обучения:</button></nav>
+    <header><div><h1>Учебный центр</h1></div><div className="header-actions"><button type="button" disabled={!items.length} onClick={() => setPreviewOpen(true)}>Предпросмотр</button><button type="button" className="primary" disabled={busy || !items.length} onClick={save}>Сохранить всё</button></div></header>
+    <nav aria-label="Разделы учебного центра"><button type="button" aria-pressed={tab === 'organization'} className={tab === 'organization' ? 'active' : ''} onClick={() => setTab('organization')}>Сведения об образовательной организации</button><button type="button" aria-pressed={tab === 'center'} className={tab === 'center' ? 'active' : ''} onClick={() => setTab('center')}>Программы обучения</button><button type="button" aria-pressed={tab === 'prices'} className={tab === 'prices' ? 'active' : ''} onClick={() => setTab('prices')}>Стоимость программ</button></nav>
     {message && <p role="status" className="message">{message}</p>}
     <section className="design-card">
       <div className="design-card-heading">
-        <div><h2>{tab === 'center' ? 'Программы обучения' : 'Сведения об образовательной организации'}</h2><p>Выберите блок в готовом дизайне или в списке. Правки видны сразу.</p></div>
+        <div><h2>{tab === 'prices' ? 'Стоимость программ' : tab === 'center' ? 'Программы обучения' : 'Сведения об образовательной организации'}</h2>{tab !== 'prices' && <p>Выберите блок в готовом дизайне или в списке. Правки видны сразу.</p>}</div>
         {tab === 'organization' && <button type="button" disabled={busy} className="primary" onClick={addSection}>+ Добавить раздел</button>}
+        {tab === 'prices' && <button type="button" disabled={busy || !items.length} className="primary" onClick={addPrice}>+ Добавить карточку</button>}
       </div>
       <div className="design-workspace">
         <div ref={editPanel} className="edit-panel">
           <div className="panel-label">Редактирование</div>
-          {tab === 'center' ? <>
+          {tab === 'prices' ? <>
+            {priceCards.length > 1 && <label>Карточка<select aria-label="Карточка" value={selectedPrice?.id || ''} onChange={event => setPriceSelection(event.target.value)}>{priceCards.map(item => <option key={item.id} value={item.id}>{item.title || 'Новая карточка'}</option>)}</select></label>}
+            {selectedPrice ? documentEditor(selectedPrice, true) : <p>Добавьте карточку с названием программы, стоимостью и документом.</p>}
+          </> : tab === 'center' ? <>
             <div className="program-selector" aria-label="Выбор программы">
               {['intro', '0', '1', '2', '3'].map(value => <button type="button" className={program === value ? 'active' : ''} key={value} onClick={() => setProgram(value)}>{value === 'intro' ? 'Приветствие' : `Программа ${Number(value) + 1}`}</button>)}
             </div>
@@ -161,7 +184,7 @@ export default function EducationEditor({ items, setItems }: { items: Item[]; se
       <div className="preview-modal-window">
         <div className="preview-modal-heading"><div><strong>Предпросмотр страницы</strong><span>Изменения отображаются до сохранения</span></div><button type="button" aria-label="Закрыть предпросмотр" onClick={() => setPreviewOpen(false)}>Закрыть ×</button></div>
         <div className="preview-modal-body">
-          <EducationPagePreview key={`${tab}-${previewOpen}`} items={items} embedded onSelect={selectDesign} selectedId={tab === 'organization' ? selectedBlock?.id : undefined} selectedProgram={tab === 'center' ? program : undefined} initialPage={tab === 'center' ? '/glavnaya' : '/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii'} />
+          <EducationPagePreview key={tab === 'organization' ? 'organization' : 'center'} items={items} embedded onSelect={selectDesign} selectedId={selectedPreviewId} selectedProgram={tab === 'center' ? program : undefined} initialPage={tab === 'organization' ? '/glavnaya/svedeniya-ob-obrazovatelnoj-organizacii' : '/glavnaya'} />
         </div>
       </div>
     </div>, document.body)}

@@ -6,6 +6,7 @@ import { createBackup, ensureDailyBackup } from '@/lib/backups'
 import { readEducationRichText } from '@/lib/education-rich-text'
 import { diffAuditRecords, auditChangeSummary } from '@/lib/audit-diff'
 import { readEducationDocument } from '@/lib/education-rich-document'
+import { educationPriceGroup, isEducationPriceCard } from '@/lib/education-prices'
 
 export async function GET(_req: NextRequest, context: { params: Promise<{ section: string }> }) {
     const { section } = await context.params
@@ -24,6 +25,9 @@ export async function PUT(req: NextRequest, context: { params: Promise<{ section
     if (!Array.isArray(body) || body.length > 1000) return NextResponse.json({ error: 'Некорректные данные' }, { status: 400 })
     if (body.some(item => !item || typeof item !== 'object' || Array.isArray(item))) return NextResponse.json({ error: 'Некорректная запись' }, { status: 400 })
     if (section === 'education') {
+        if (body.some(item => item._group === educationPriceGroup && !isEducationPriceCard(item))) {
+            return NextResponse.json({ error: 'Укажите название, стоимость и файл или корректную ссылку для каждой карточки стоимости.' }, { status: 400 })
+        }
         const invalid = body.some(item => {
             if (item.richText !== undefined && (typeof item.richText !== 'string' || item.richText.length > 200000 || (!readEducationRichText(item.richText) && !readEducationDocument(item.richText)))) return true
             if (item._group === 'education-settings') return item.id !== 'education-settings'
