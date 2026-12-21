@@ -25,7 +25,7 @@ export function isEducationPriceUrl(value: unknown): value is string {
   }
 }
 
-export function isEducationPriceCard(item: Record<string, unknown>): item is { title: string; price: string; url: string } {
+export function isEducationPriceCard(item: Record<string, unknown>): item is Record<string, unknown> & { title: string; price: string; url: string } {
   return typeof item.title === 'string' && !!item.title.trim()
     && typeof item.price === 'string' && !!educationPriceText(item.price) && isEducationPriceUrl(item.url)
 }
