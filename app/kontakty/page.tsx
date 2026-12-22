@@ -6,6 +6,7 @@ import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
+import ConsentAwareMap from '@/components/ConsentAwareMap'
 
 const menuItems = [
     { href: '/o-nas', title: 'О нас' },
@@ -172,15 +173,7 @@ export default function Kontakty() {
 
                                 {/* Карта */}
                                 <div className="rounded-xl overflow-hidden shadow-lg border border-gray-200">
-                                    <iframe
-                                        src="https://yandex.ru/map-widget/v1/?lang=ru_RU&scroll=true&source=constructor-api&um=constructor%3Add11db73d48b910b6c6a8b4490cba311c656fae20a8b3825475cb9db163f5abd"
-                                        width="100%"
-                                        height="400"
-                                        frameBorder="0"
-                                        allowFullScreen={true}
-                                        title="Карта"
-                                        className="w-full"
-                                    />
+                                    <ConsentAwareMap height={400} mapId="dd11db73d48b910b6c6a8b4490cba311c656fae20a8b3825475cb9db163f5abd" />
                                 </div>
 
                                 {/* Контактная информация */}

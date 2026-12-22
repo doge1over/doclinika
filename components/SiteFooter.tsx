@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { translations, type Language } from '@/translations/translations'
 import ConsentAwareMap from '@/components/ConsentAwareMap'
+import { CookieSettingsButton } from '@/components/CookieConsent'
 
 export default function SiteFooter({ lang }: { lang: Language }) {
     const t = translations[lang]
@@ -18,6 +19,7 @@ export default function SiteFooter({ lang }: { lang: Language }) {
                             <li><Link href="/politika-obrabotki-personalnyh-dannyh" className="hover:text-[#F28F20] transition flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#F28F20] rounded-full" />Политика обработки персональных данных</Link></li>
                             <li><Link href="/soglasie-na-obrabotku-personalnyh-dannyh" className="hover:text-[#F28F20] transition flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#F28F20] rounded-full" />Согласие на обработку персональных данных</Link></li>
                             <li><Link href="/politika-cookie" className="hover:text-[#F28F20] transition flex items-center gap-2"><span className="w-1.5 h-1.5 bg-[#F28F20] rounded-full" />Политика cookies</Link></li>
+                            <li><CookieSettingsButton className="flex items-center gap-2 text-left hover:text-[#F28F20] transition before:h-1.5 before:w-1.5 before:rounded-full before:bg-[#F28F20]" /></li>
                         </ul>
                     </div>
                     <div>

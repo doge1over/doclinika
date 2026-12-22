@@ -240,6 +240,7 @@ export default function Glavnaya() {
                                     </Link>
                                 </div>
                                 <EducationProgramPrices />
+                                <p className="rounded-xl bg-gray-50 p-4 text-sm leading-relaxed text-gray-700">Перед отправкой документов на зачисление уточните их перечень и способ передачи у Учебного центра. Для первого обращения достаточно имени, контакта для ответа и вашего вопроса. <Link href="/politika-obrabotki-personalnyh-dannyh#education" className="font-medium text-[#146FA8] underline">Обработка данных при обращении по обучению</Link></p>
 
                                 <div className="border-t border-gray-200 pt-6">
                                     <EnableAccessibilityButton />

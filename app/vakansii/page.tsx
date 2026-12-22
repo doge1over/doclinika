@@ -1,7 +1,7 @@
 'use client'
 
 import MobileNavigation from '@/components/MobileNavigation'
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
@@ -34,14 +34,54 @@ const menuItems = [
 // HH виджет — пересоздаётся при изменении ширины экрана
 function getHHSize(containerWidth: number) {
     const w = containerWidth - 4 // border
-    if (w < 350) return { width: w, height: 560, perPage: 6, logo: false, region: false }
     if (w < 500) return { width: w, height: 560, perPage: 6, logo: false, region: false }
     if (w < 650) return { width: w, height: 560, perPage: 6, logo: false, region: true }
     return { width: w, height: 560, perPage: 6, logo: true, region: true }
 }
 
 function buildSrcDoc(config: { width: number; height: number; perPage: number; logo: boolean; region: boolean }) {
-    return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;padding:0;overflow:hidden;background:#f1f4f9;}</style></head><body><script type="module" class="widgetHhScript">import initVacanciesWidget from 'https://widgets.hh.ru/vacanciesWidget/vacanciesWidget.js';initVacanciesWidget({"country":"RU","searchParams":{"employerId":["2543983"],"host":"hh.ru","locale":"RU","perPage":${config.perPage}},"settings":{"locale":"RU","theme":"LIGHT","size":{"width":${config.width},"height":${config.height}},"elementsOrder":"NAME_SALARY_AREA_EMPLOYER","isLogoVisible":${config.logo},"isRegionVisible":${config.region},"isRegionSearchEnabled":false,"isProfRolesSearchEnabled":false,"isSalaryVisible":true},"version":"1"});<\/script></body></html>`
+    const options = {
+        country: 'RU',
+        searchParams: { employerId: ['2543983'], host: 'hh.ru', locale: 'RU', perPage: config.perPage },
+        settings: {
+            locale: 'RU',
+            theme: 'LIGHT',
+            size: { width: config.width, height: config.height },
+            elementsOrder: 'NAME_SALARY_AREA_EMPLOYER',
+            isLogoVisible: config.logo,
+            isRegionVisible: config.region,
+            isRegionSearchEnabled: false,
+            isProfRolesSearchEnabled: false,
+            isSalaryVisible: true,
+        },
+        version: '1',
+    }
+
+    return `<!DOCTYPE html>
+<html><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>body{margin:0;padding:0;overflow:hidden;background:#f1f4f9}</style>
+</head><body>
+    <script>
+        // A sandboxed frame cannot use browser storage. Give the widget per-frame storage.
+        for (const name of ['localStorage', 'sessionStorage']) {
+            const items = new Map();
+            Object.defineProperty(window, name, { value: {
+                get length() { return items.size; },
+                key: index => Array.from(items.keys())[index] ?? null,
+                getItem: key => items.get(String(key)) ?? null,
+                setItem: (key, value) => items.set(String(key), String(value)),
+                removeItem: key => items.delete(String(key)),
+                clear: () => items.clear(),
+            } });
+        }
+    </script>
+    <script type="module" class="widgetHhScript">
+        import initVacanciesWidget from 'https://widgets.hh.ru/vacanciesWidget/vacanciesWidget.js';
+        initVacanciesWidget(${JSON.stringify(options)});
+    </script>
+</body></html>`
 }
 
 function HHWidget() {
@@ -65,7 +105,7 @@ function HHWidget() {
             setHeight(config.height)
         }
 
-        requestAnimationFrame(apply)
+        const initialRender = requestAnimationFrame(apply)
 
         const handleResize = () => {
             if (timerRef.current) clearTimeout(timerRef.current)
@@ -73,6 +113,7 @@ function HHWidget() {
         }
         window.addEventListener('resize', handleResize)
         return () => {
+            cancelAnimationFrame(initialRender)
             window.removeEventListener('resize', handleResize)
             if (timerRef.current) clearTimeout(timerRef.current)
         }
@@ -87,6 +128,8 @@ function HHWidget() {
             ) : (
                 <iframe
                     srcDoc={srcDoc}
+                    sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation"
+                    referrerPolicy="no-referrer"
                     className="border-0 w-full"
                     style={{ height: `${height}px`, display: 'block' }}
                     title="Вакансии hh.ru"
@@ -99,6 +142,7 @@ function HHWidget() {
 export default function Vakansii() {
     const lang: Language = 'ru'
     const [sidebarOpen, setSidebarOpen] = useState(false)
+    const [vacanciesAllowed, setVacanciesAllowed] = useState(false)
     const t = translations[lang]
 
     return (
@@ -224,8 +268,20 @@ export default function Vakansii() {
                                     <p className="text-sm text-gray-700 font-medium">Выбирайте место, где ваш талант будет по‑настоящему оценён!</p>
                                 </div>
 
-                                {/* HH Widget */}
-                                <HHWidget />
+                                <div>
+                                    {vacanciesAllowed ? (
+                                        <>
+                                            <HHWidget />
+                                            <button type="button" onClick={() => setVacanciesAllowed(false)} className="mt-2 text-sm font-medium text-[#146FA8] underline">Отключить виджет hh.ru</button>
+                                        </>
+                                    ) : (
+                                        <div className="flex min-h-[240px] flex-col items-center justify-center gap-3 rounded-xl border border-gray-200 bg-[#f1f4f9] p-6 text-center shadow-md sm:rounded-2xl">
+                                            <p className="max-w-md text-sm leading-relaxed text-gray-700">Чтобы показать вакансии здесь, браузер подключится к hh.ru и передаст IP-адрес и сведения о браузере. <Link href="/politika-cookie#vacancies-widget" className="text-[#146FA8] underline">Подробнее</Link></p>
+                                            <button type="button" onClick={() => setVacanciesAllowed(true)} className="rounded-xl bg-[#146FA8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0f5886]">Показать вакансии hh.ru</button>
+                                            <a href="https://hh.ru/employer/2543983" target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-[#146FA8] underline">Перейти на hh.ru</a>
+                                        </div>
+                                    )}
+                                </div>
 
                                 {/* Наши гарантии */}
                                 <div className="bg-[#146FA8]/5 border border-[#146FA8]/20 rounded-xl p-4 sm:p-6">
@@ -260,7 +316,7 @@ export default function Vakansii() {
                                         Контакты для соискателей
                                     </h3>
                                     <p className="text-gray-700 mb-4">
-                                        Если у вас есть вопросы или вы хотите отправить резюме напрямую, свяжитесь с нами:
+                                        По вопросам трудоустройства напишите или позвоните нам. Отклик с резюме можно отправить на hh.ru.
                                     </p>
                                     <div className="flex flex-wrap gap-3">
                                         <a href="mailto:career@doclinika.ru" className="px-4 py-2 bg-[#14B7E0] hover:bg-[#0ea5cc] text-white text-sm font-medium rounded-lg transition-all whitespace-nowrap shadow-md hover:shadow-lg">
@@ -270,6 +326,7 @@ export default function Vakansii() {
                                             +7 (812) 603-74-28
                                         </a>
                                     </div>
+                                    <p className="mt-4 text-sm text-gray-700">В первом письме достаточно вопроса и ваших контактных данных. <Link href="/politika-obrabotki-personalnyh-dannyh#career" className="font-medium text-[#146FA8] underline">Обработка данных соискателей</Link></p>
                                 </div>
 
                             </div>

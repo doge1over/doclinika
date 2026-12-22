@@ -6,6 +6,8 @@ import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
+import ApplicationConsent from '@/components/ApplicationConsent'
+import { APPLICATION_CONSENT_VERSION, PRIVACY_POLICY_VERSION } from '@/lib/application-forms'
 
 const YesNoRadio = ({ name, label, value, onChange }: { name: string; label: string; value: string; onChange: ChangeEventHandler<HTMLInputElement> }) => (
     <div role="radiogroup" aria-labelledby={name + "-label"} className="flex flex-wrap items-center justify-between gap-2 p-4 bg-gray-50 rounded-lg hover:bg-[#14B7E0]/10 transition">
@@ -105,69 +107,25 @@ export default function ZayavkaNIR() {
 
     const [submitting, setSubmitting] = useState(false)
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+    const [submitError, setSubmitError] = useState('')
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setSubmitting(true)
         setSubmitStatus('idle')
+        setSubmitError('')
         try {
-            const labelMap: Record<string, string> = {
-                organizationName: 'Название организации',
-                organizationAddress: 'Адрес организации',
-                contactPerson: 'ФИО контактного лица',
-                contactEmail: 'Электронная почта',
-                contactPhone: 'Телефон',
-                applicationDate: 'Дата заявки',
-                drugType: 'Тип препарата',
-                dosageForm: 'Лекарственная форма',
-                dosage: 'Дозировка',
-                primaryPackaging: 'Первичная упаковка',
-                activeSubstance: 'Действующее вещество',
-                chemicalStructure: 'Химическая структура',
-                quantitativeAnalysisMethods: 'Методы количественного анализа',
-                physicochemicalProperties: 'Физико-химические свойства',
-                pharmacologicalGroup: 'Фармакологическая группа',
-                storageConditions: 'Условия хранения',
-                stabilityInfo: 'Информация о стабильности',
-                technologyStage: 'Стадия технологии',
-                productionSite: 'Производственная площадка',
-                productionEquipment: 'Оборудование производства',
-                pilotBatchEquipment: 'Оборудование опытных партий',
-                literatureAnalysis: 'Анализ литературных данных',
-                patentSearch: 'Патентный поиск',
-                stressTestStability: 'Стабильность в стресс-тестах',
-                biopharmaceuticalSolubility: 'Биофарм. растворимость',
-                compatibilityStudy: 'Совместимость АФС',
-                methodValidation: 'Разработка и валидация методик',
-                formulationDevelopment: 'Разработка состава',
-                documentationPreparation: 'Подготовка НД',
-                labSamplesProduction: 'Наработка лаб. образцов',
-                stabilitySamples: 'Изучение стабильности образцов',
-                technologyTransfer: 'Трансфер технологии',
-                apiProvided: 'АФС предоставляется',
-                apiCertificate: 'Аналитический паспорт АФС',
-                apiDocumentation: 'Нормативная документация АФС',
-                apiStandardGSO: 'Стандарт АФС: ГСО',
-                apiStandardForeign: 'Стандарт АФС: зарубежные ФП',
-                apiStandardOther: 'Стандарт АФС: иная квалификация',
-                impurityStandardGSO: 'Стандарт примесей: ГСО',
-                impurityStandardForeign: 'Стандарт примесей: зарубежные ФП',
-                impurityStandardOther: 'Стандарт примесей: иная квалификация',
-                excipients: 'Вспомогательные вещества',
-                primaryPackagingProvided: 'Первичная упаковка предоставляется',
-                referenceProduct: 'Образцы референтного объекта',
-            }
-            const labeledData = Object.fromEntries(
-                Object.entries(formData).filter(([k]) => k !== 'consent' && k !== 'website').map(([k, v]) => [labelMap[k] || k, v])
-            )
+            const { consent, website, ...data } = formData
             const res = await fetch('/api/send-email', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ formType: 'nir', data: labeledData, website: formData.website, consent: formData.consent, consentVersion: '2026-09-07', privacyVersion: '2026-09-07' }),
+                body: JSON.stringify({ formType: 'nir', data, website, consent, consentVersion: APPLICATION_CONSENT_VERSION, privacyVersion: PRIVACY_POLICY_VERSION }),
             })
             if (res.ok) {
                 setSubmitStatus('success')
             } else {
+                const result = await res.json().catch(() => null)
+                if (typeof result?.message === 'string') setSubmitError(result.message)
                 setSubmitStatus('error')
             }
         } catch {
@@ -235,11 +193,11 @@ export default function ZayavkaNIR() {
                                     <input id="organizationName" type="text" name="organizationName" value={formData.organizationName} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label htmlFor="organizationAddress" className="block text-sm font-medium text-gray-700 mb-1">Адрес организации *</label>
-                                    <input id="organizationAddress" type="text" name="organizationAddress" value={formData.organizationAddress} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                    <label htmlFor="organizationAddress" className="block text-sm font-medium text-gray-700 mb-1">Адрес организации</label>
+                                    <input id="organizationAddress" type="text" name="organizationAddress" value={formData.organizationAddress} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                 </div>
                                 <div>
-                                    <label htmlFor="contactPerson" className="block text-sm font-medium text-gray-700 mb-1">ФИО контактного лица *</label>
+                                    <label htmlFor="contactPerson" className="block text-sm font-medium text-gray-700 mb-1">Ваши ФИО *</label>
                                     <input id="contactPerson" type="text" name="contactPerson" value={formData.contactPerson} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                 </div>
                                 <div>
@@ -247,8 +205,8 @@ export default function ZayavkaNIR() {
                                     <input id="contactEmail" type="email" name="contactEmail" value={formData.contactEmail} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                 </div>
                                 <div>
-                                    <label htmlFor="contactPhone" className="block text-sm font-medium text-gray-700 mb-1">Телефон *</label>
-                                    <input id="contactPhone" type="tel" name="contactPhone" value={formData.contactPhone} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
+                                    <label htmlFor="contactPhone" className="block text-sm font-medium text-gray-700 mb-1">Телефон</label>
+                                    <input id="contactPhone" type="tel" name="contactPhone" value={formData.contactPhone} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#14B7E0] focus:border-[#14B7E0] transition" />
                                 </div>
                                 <div>
                                     <label htmlFor="applicationDate" className="block text-sm font-medium text-gray-700 mb-1">Дата оформления заявки</label>
@@ -409,10 +367,7 @@ export default function ZayavkaNIR() {
 
                         <div className="pt-6 border-t border-gray-100">
                             <input type="text" name="website" value={formData.website} onChange={handleInputChange} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                            <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
-                                <input type="checkbox" name="consent" checked={formData.consent} onChange={handleInputChange} required className="mt-1 h-5 w-5 flex-shrink-0 rounded text-[#14B7E0] focus:ring-[#14B7E0]" />
-                                <span className="text-sm leading-relaxed text-gray-700">Я даю АО «НПО «ДОМ ФАРМАЦИИ» <Link href="/soglasie-na-obrabotku-personalnyh-dannyh" target="_blank" className="font-medium text-[#146FA8] underline">согласие на обработку персональных данных</Link> и подтверждаю ознакомление с <Link href="/politika-obrabotki-personalnyh-dannyh" target="_blank" className="font-medium text-[#146FA8] underline">Политикой обработки персональных данных</Link>.</span>
-                            </label>
+                            <ApplicationConsent checked={formData.consent} onChange={handleInputChange} />
                             <button type="submit" disabled={submitting} className="w-full sm:w-auto px-8 py-4 bg-[#14B7E0] hover:bg-[#0ea5cc] disabled:opacity-60 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
                                 {submitting ? 'Отправка...' : 'Отправить заявку'}
                             </button>
@@ -420,7 +375,7 @@ export default function ZayavkaNIR() {
                                 <p className="mt-4 text-sm text-green-600 font-medium">Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.</p>
                             )}
                             {submitStatus === 'error' && (
-                                <p className="mt-4 text-sm text-red-600 font-medium">Ошибка при отправке. Пожалуйста, попробуйте ещё раз или свяжитесь с нами по телефону.</p>
+                                <p role="alert" className="mt-4 text-sm text-red-600 font-medium">{submitError || 'Ошибка при отправке. Пожалуйста, попробуйте ещё раз или свяжитесь с нами по телефону.'}</p>
                             )}
                             <p className="mt-4 text-sm text-gray-500">* — обязательные поля</p>
                         </div>

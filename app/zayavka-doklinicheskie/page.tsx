@@ -6,6 +6,8 @@ import ScrollToTop from '@/components/ScrollToTop'
 import { translations, Language } from '@/translations/translations'
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
+import ApplicationConsent from '@/components/ApplicationConsent'
+import { APPLICATION_CONSENT_VERSION, PRIVACY_POLICY_VERSION } from '@/lib/application-forms'
 
 export default function ZayavkaDKI() {
     const lang: Language = 'ru'
@@ -75,67 +77,25 @@ export default function ZayavkaDKI() {
 
     const [submitting, setSubmitting] = useState(false)
     const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle')
+    const [submitError, setSubmitError] = useState('')
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setSubmitting(true)
         setSubmitStatus('idle')
+        setSubmitError('')
         try {
-            const labelMap: Record<string, string> = {
-                organizationName: 'Название организации',
-                organizationAddress: 'Адрес организации',
-                contactPerson: 'ФИО контактного лица',
-                contactEmail: 'Электронная почта',
-                contactPhone: 'Телефон',
-                applicationDate: 'Дата заявки',
-                researchGoal: 'Цель исследования',
-                researchType: 'Тип исследования',
-                developProgram: 'Разработка программы ДКИ',
-                prepareLiteratureReview: 'Подготовка литературного обзора',
-                singleDoseToxicity: 'Токсичность при однократном введении',
-                doseRangingStudy: 'Поиск токсических доз',
-                repeatDoseToxicity: 'Токсичность при многократном введении',
-                chronicToxicity: 'Хроническая токсичность',
-                reproductiveToxicity: 'Репродуктивная токсичность',
-                immunotoxicity: 'Иммунотоксичность',
-                allergenicProperties: 'Аллергизующие свойства',
-                mutagenicity: 'Мутагенность',
-                carcinogenicity: 'Канцерогенность',
-                localTolerance: 'Местная переносимость',
-                phototoxicity: 'Фототоксичность',
-                addictivePotential: 'Аддиктивный потенциал',
-                additionalToxStudies: 'Доп. токсикологические исследования',
-                pharmacokinetics: 'Фармакокинетика',
-                pharmacodynamics: 'Фармакодинамика',
-                toxicokinetics: 'Токсикокинетика',
-                bioequivalence: 'Биоэквивалентность',
-                biopharmaceuticalStudies: 'Биофармацевтические исследования',
-                pharmacodynamicsStudy: 'Изучение фармакодинамики',
-                experimentalModelWishes: 'Пожелания по модели/дизайну',
-                individualWishes: 'Индивидуальные пожелания',
-                previousStudiesExist: 'Аналогичные исследования проводились',
-                drugInnovativeness: 'Степень инновативности',
-                innName: 'МНН',
-                tradeName: 'Торговое наименование',
-                activeSubstance: 'Действующее вещество',
-                chemicalStructure: 'Химическая структура',
-                dosageForm: 'Лекарственная форма',
-                composition: 'Состав лекарственной формы',
-                pharmacologicalGroup: 'Фармакологическая группа',
-                indications: 'Показания к применению',
-                storageConditions: 'Условия хранения',
-            }
-            const labeledData = Object.fromEntries(
-                Object.entries(formData).filter(([k]) => k !== 'consent' && k !== 'website').map(([k, v]) => [labelMap[k] || k, v])
-            )
+            const { consent, website, ...data } = formData
             const res = await fetch('/api/send-email', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ formType: 'doklinicheskie', data: labeledData, website: formData.website, consent: formData.consent, consentVersion: '2026-09-07', privacyVersion: '2026-09-07' }),
+                body: JSON.stringify({ formType: 'doklinicheskie', data, website, consent, consentVersion: APPLICATION_CONSENT_VERSION, privacyVersion: PRIVACY_POLICY_VERSION }),
             })
             if (res.ok) {
                 setSubmitStatus('success')
             } else {
+                const result = await res.json().catch(() => null)
+                if (typeof result?.message === 'string') setSubmitError(result.message)
                 setSubmitStatus('error')
             }
         } catch {
@@ -203,11 +163,11 @@ export default function ZayavkaDKI() {
                                     <input id="organizationName" type="text" name="organizationName" value={formData.organizationName} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label htmlFor="organizationAddress" className="block text-sm font-medium text-gray-700 mb-1">Адрес организации *</label>
-                                    <input id="organizationAddress" type="text" name="organizationAddress" value={formData.organizationAddress} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="organizationAddress" className="block text-sm font-medium text-gray-700 mb-1">Адрес организации</label>
+                                    <input id="organizationAddress" type="text" name="organizationAddress" value={formData.organizationAddress} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
-                                    <label htmlFor="contactPerson" className="block text-sm font-medium text-gray-700 mb-1">ФИО контактного лица *</label>
+                                    <label htmlFor="contactPerson" className="block text-sm font-medium text-gray-700 mb-1">Ваши ФИО *</label>
                                     <input id="contactPerson" type="text" name="contactPerson" value={formData.contactPerson} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
@@ -215,8 +175,8 @@ export default function ZayavkaDKI() {
                                     <input id="contactEmail" type="email" name="contactEmail" value={formData.contactEmail} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
-                                    <label htmlFor="contactPhone" className="block text-sm font-medium text-gray-700 mb-1">Телефон *</label>
-                                    <input id="contactPhone" type="tel" name="contactPhone" value={formData.contactPhone} onChange={handleInputChange} required className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
+                                    <label htmlFor="contactPhone" className="block text-sm font-medium text-gray-700 mb-1">Телефон</label>
+                                    <input id="contactPhone" type="tel" name="contactPhone" value={formData.contactPhone} onChange={handleInputChange} className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#F28F20] focus:border-[#F28F20] transition" />
                                 </div>
                                 <div>
                                     <label htmlFor="applicationDate" className="block text-sm font-medium text-gray-700 mb-1">Дата оформления заявки</label>
@@ -452,10 +412,7 @@ export default function ZayavkaDKI() {
 
                         <div className="pt-6 border-t border-gray-100">
                             <input type="text" name="website" value={formData.website} onChange={handleInputChange} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                            <label className="mb-5 flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
-                                <input type="checkbox" name="consent" checked={formData.consent} onChange={handleInputChange} required className="mt-1 h-5 w-5 flex-shrink-0 rounded text-[#F28F20] focus:ring-[#F28F20]" />
-                                <span className="text-sm leading-relaxed text-gray-700">Я даю АО «НПО «ДОМ ФАРМАЦИИ» <Link href="/soglasie-na-obrabotku-personalnyh-dannyh" target="_blank" className="font-medium text-[#146FA8] underline">согласие на обработку персональных данных</Link> и подтверждаю ознакомление с <Link href="/politika-obrabotki-personalnyh-dannyh" target="_blank" className="font-medium text-[#146FA8] underline">Политикой обработки персональных данных</Link>.</span>
-                            </label>
+                            <ApplicationConsent checked={formData.consent} onChange={handleInputChange} />
                             <button type="submit" disabled={submitting} className="w-full sm:w-auto px-8 py-4 bg-[#F28F20] hover:bg-[#e07d10] disabled:opacity-60 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
                                 {submitting ? 'Отправка...' : 'Отправить заявку'}
                             </button>
@@ -463,7 +420,7 @@ export default function ZayavkaDKI() {
                                 <p className="mt-4 text-sm text-green-600 font-medium">Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.</p>
                             )}
                             {submitStatus === 'error' && (
-                                <p className="mt-4 text-sm text-red-600 font-medium">Ошибка при отправке. Пожалуйста, попробуйте ещё раз или свяжитесь с нами по телефону.</p>
+                                <p role="alert" className="mt-4 text-sm text-red-600 font-medium">{submitError || 'Ошибка при отправке. Пожалуйста, попробуйте ещё раз или свяжитесь с нами по телефону.'}</p>
                             )}
                             <p className="mt-4 text-sm text-gray-500">* — обязательные поля</p>
                         </div>

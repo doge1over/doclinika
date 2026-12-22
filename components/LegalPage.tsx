@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import SiteFooter from '@/components/SiteFooter'
+import { LEGAL_REVISION_LABEL } from '@/lib/application-forms'
 
 export default function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
     return (
@@ -16,7 +17,7 @@ export default function LegalPage({ title, children }: { title: string; children
             <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
                 <article className="rounded-2xl border border-gray-200 bg-white px-6 py-8 shadow-lg sm:px-10">
                     <h1 className="mb-2 text-2xl font-bold text-gray-900 sm:text-3xl">{title}</h1>
-                    <p className="mb-8 text-sm text-gray-500">Редакция от 7 сентября 2026 года</p>
+                    <p className="mb-8 text-sm text-gray-500">Редакция от {LEGAL_REVISION_LABEL}</p>
                     <div className="space-y-5 leading-relaxed text-gray-700 [&_a]:text-[#146FA8] [&_a]:underline [&_h2]:pt-3 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-gray-900 [&_li]:ml-5 [&_li]:list-disc [&_ul]:space-y-2">
                         {children}
                     </div>
